@@ -92,7 +92,7 @@ $('#radius').innerHTML = ['sm','md','lg','xl','2xl','sheet','pill'].map(n => '<d
 
 $('#buttons').innerHTML = ['primary','accent','tint','ghost','text'].map(v =>
   Button({label:v, variant:v}) + Button({label:'disabled', variant:v, disabled:true})
-).join('') + Button({label:'With icon', variant:'accent', icon:'plus'}) + Button({label:'Block', block:true});
+).join('') + Button({label:'With icon', variant:'accent', icon:'plus'}) + Button({label:'Large (lg)', variant:'accent', size:'lg'}) + Button({label:'Block', block:true});
 
 $('#icons').innerHTML = ['home','crew','devices','me','back','down','check','plus','minus','close','heart','bell','search','settings'].map(n => IconButton({icon:n, ariaLabel:n})).join('') +
   Stepper({value:4, min:1, max:7, minusLabel:'Fewer', plusLabel:'More'}) + Stepper({value:1, min:1, max:7, minusLabel:'Fewer', plusLabel:'More'});

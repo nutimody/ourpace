@@ -104,8 +104,8 @@ export function OnboardingPage(){
     (last ? '' : Button({label:'Skip setup', variant:'text', act:'obskip'})) + '</div>';
 
   const foot = '<div class="onboarding__foot">' +
-    (s > 0 ? Button({label:'Back', variant:'ghost', act:'obback'}) : '') +
-    Button({label:step.cta, variant:'accent', act:last ? 'obfinish' : 'obnext'}) + '</div>';
+    (s > 0 ? Button({label:'Back', variant:'ghost', size:'lg', act:'obback'}) : '') +
+    Button({label:step.cta, variant:'accent', size:'lg', act:last ? 'obfinish' : 'obnext'}) + '</div>';
 
   return '<div class="onboarding">' + top + '<div class="onboarding__body">' + step.body + '</div>' + foot + '</div>';
 }

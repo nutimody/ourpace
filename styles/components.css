@@ -16,6 +16,8 @@
              --tint (blue, the page's main action in a calm context,
              e.g. Resume my week) · --ghost (outlined) · --text
    Modifiers: --block (full width) · --icon (icon only, 4px all round)
+              --lg (8px top/bottom, 40px tall: flow navigation like
+              onboarding Back / Continue)
    Every clickable button uses this: IconButton, the back link and the
    cheer toggle are .button too, so they share one size and shape.
    One size everywhere: 12px label, 4px / 16px padding, 4px icon gap,
@@ -42,6 +44,7 @@
 .button[disabled]{background:transparent;box-shadow:inset 0 0 0 var(--border-width-strong) var(--color-border);color:var(--color-text-muted);cursor:default}
 .button--block{width:100%;justify-content:center}
 .button--icon{padding:var(--button-pad-y)}   /* 4 + 24 icon + 4 = 32px square */
+.button--lg{padding-top:var(--space-8);padding-bottom:var(--space-8)}   /* 8 + 24 + 8 = 40px */
 
 /* ---- Card ----
    Flat: raised white on the gray page, no outline. --tint swaps to surface-tint. */
