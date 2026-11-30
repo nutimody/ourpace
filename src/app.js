@@ -15,5 +15,5 @@ if (!state.onboarded && !location.hash){
   try { history.replaceState(null, '', '#welcome'); } catch (e) { location.hash = 'welcome'; }
 }
 
-render(false);
-window.__crewWeekReady = true;
+render({initial:true});
+window.__appReady = true;

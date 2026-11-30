@@ -21,6 +21,16 @@ export function attr(name, value){
   return (value == null || value === false) ? '' : ' ' + name + '="' + esc(value) + '"';
 }
 
+/* Read a px token from styles/tokens.css (the single source of truth), cached.
+   Used where JS needs a number, like ring geometry. */
+const pxCache = {};
+export function cssPx(name){
+  if (!(name in pxCache)){
+    pxCache[name] = parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)) || 0;
+  }
+  return pxCache[name];
+}
+
 export function fmtDate(week, dayIndex){
   const date = new Date(WEEK_YEAR, WEEK_MONTH, WEEK_START_DAY[week] + dayIndex);
   return date.toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'});

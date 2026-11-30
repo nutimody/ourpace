@@ -1,265 +1,321 @@
 /* ==========================================================================
-   Crew Week · Component library
+   OurPace · Component library
    --------------------------------------------------------------------------
    Reusable pieces, each with a matching render function in src/components.js.
-   Naming is BEM: .block, .block__part, .block--variant. State that JS toggles
-   at runtime uses .is-* (for example .toast.is-visible).
+   Naming is BEM: .block, .block__part, .block--variant. Runtime state uses
+   ARIA attributes (aria-disabled, aria-pressed, aria-current, aria-invalid)
+   so the styling and the accessible state can never disagree.
 
    Index
-     Button · Back button · Icon button · Card · Avatar · Ring · Chip
-     Banner · List + List item · Tab bar · Toast · Sheet · Field + Input
-     Stepper · Progress · Cheer button · Disclosure
+     Button · Icon button · Card · Avatar · Ring · Status · Chip · Banner
+     List + List item · Tab bar · Toast · Sheet · Field + Input · Stepper
+     Progress · Disclosure
    ========================================================================== */
 
 /* ---- Button ----
-   Variants: (default) primary · --accent · --ghost · --text
-   Sizes:    --sm · (default) md · --lg     Modifier: --block */
+   Variants: (default) secondary · --primary · --accent      Modifier: --block
+   32px visible height (min-height, so labels can grow and wrap), 48px hit
+   area from the ::before layer extending --hit-extend past every edge.
+   Neighbouring buttons need at least 16px between them so hit areas never overlap. */
 .button{
-  min-height:var(--control-md);
-  padding:0 var(--space-16);
-  border-radius:var(--radius-pill);
-  font-weight:var(--weight-semibold);
-  font-size:var(--text-md);
-  background:var(--color-surface-inverse);
-  color:var(--color-text-inverse);
+  position:relative;
   display:inline-flex;
   align-items:center;
-  gap:var(--space-6);
-  white-space:nowrap;
-  flex:none;
-}
-.button--accent{background:var(--color-accent);color:var(--color-on-accent)}
-.button--ghost{background:transparent;border:var(--border-width-strong) solid var(--color-border);color:var(--color-text)}
-.button--text{background:transparent;color:var(--color-text-muted);padding:0 var(--space-4)}
-.button[disabled]{background:transparent;border:var(--border-width-strong) solid var(--color-border);color:var(--color-text-muted);cursor:default}
-.button--sm{min-height:var(--control-sm);padding:0 var(--space-12);font-size:var(--text-sm)}
-.button--lg{min-height:var(--control-lg)}
-.button--block{width:100%;justify-content:center}
-
-/* ---- Back button ---- */
-.back-button{
-  display:inline-flex;
-  align-items:center;
-  gap:var(--space-4);
-  min-height:var(--control-md);
-  padding:0 var(--space-12) 0 var(--space-6);
-  border-radius:var(--radius-pill);
+  justify-content:center;
+  gap:var(--space-1);
+  min-height:var(--button-height);
+  max-width:100%;
+  padding:0 var(--space-2);
+  border:var(--border-thick) solid var(--text-primary);
+  border-radius:var(--radius-md);
+  background:var(--surface-base);
+  color:var(--text-primary);
+  font-family:var(--font-body);
+  font-size:var(--text-body);
+  line-height:var(--leading-body);
   font-weight:var(--weight-semibold);
-  font-size:var(--text-md);
-  margin-left:calc(-1 * var(--space-6));
-}
-
-/* ---- Icon button (round, icon only) ---- */
-.icon-button{
-  width:var(--control-xl);
-  height:var(--control-xl);
-  border-radius:50%;
-  border:var(--border-width-strong) solid var(--color-border);
-  background:var(--color-surface-raised);
-  display:grid;
-  place-items:center;
+  text-align:center;
+  text-decoration:none;
   flex:none;
 }
-.icon-button[disabled]{opacity:.4;cursor:default}
-
-/* ---- Card ---- */
-.card{
-  background:var(--color-surface-raised);
-  border:var(--border-width) solid var(--color-border);
-  border-radius:var(--radius-2xl);
-  padding:var(--space-18);
+.button::before{
+  content:"";
+  position:absolute;
+  inset:calc(-1 * (var(--hit-extend) + var(--border-thick)));
 }
-
-/* ---- Avatar (reads --tone) ---- */
-.avatar{
-  width:30px;
-  height:30px;
-  border-radius:50%;
-  flex:none;
-  display:grid;
-  place-items:center;
-  font-family:var(--font-display);
+.button--primary{
+  background:var(--blue);
+  padding:0 var(--space-3);
+  font-size:var(--text-button-primary);
+  line-height:var(--leading-button-primary);
   font-weight:var(--weight-bold);
-  font-size:var(--text-sm);
-  background:color-mix(in srgb,var(--tone,var(--color-text-muted)) 24%,var(--color-surface-raised));
-  color:var(--color-text);
-  border:var(--border-width-avatar) solid var(--tone,var(--color-text-muted));
 }
-.avatar--lg{width:56px;height:56px;font-size:var(--display-sm)}
+.button--accent{background:var(--accent-pink);font-weight:var(--weight-bold)}
+.button:active:not([aria-disabled="true"]){background:var(--blue-soft)}
+.button[aria-disabled="true"]{
+  background:var(--surface-muted);
+  border-style:dashed;
+  border-color:var(--text-secondary);
+  color:var(--text-secondary);
+  cursor:not-allowed;
+}
+.button--block{width:100%}
 
-/* ---- Ring: one arc per goal workout (reads --tone) ---- */
-.ring{display:block}
-.ring text{font-family:var(--font-display);font-weight:var(--weight-black);fill:var(--color-text)}
-.ring__total{fill:var(--color-text-muted);font-weight:var(--weight-semibold)}
-.ring__seg{fill:none;stroke-linecap:round}
-.ring__seg--off{stroke:var(--color-track)}
-.ring__seg--on{stroke:var(--tone,var(--color-accent))}
-.ring__seg--paused{stroke:var(--color-track);stroke-dasharray:.5 7}
+/* Selected toggle: the --blue fill sits on a check badge, so no text is ever on --blue */
+.button__badge{
+  display:grid;
+  place-items:center;
+  width:var(--icon-md);
+  height:var(--icon-md);
+  border-radius:var(--radius-pill);
+  background:var(--blue);
+}
 
-/* ---- Chip (tinted by --tone, neutral without one) ---- */
+/* ---- Icon button: 32x32, same 48px hit area ---- */
+.icon-button{
+  position:relative;
+  display:inline-grid;
+  place-items:center;
+  width:var(--button-height);
+  height:var(--button-height);
+  border:var(--border-thick) solid var(--text-primary);
+  border-radius:var(--radius-pill);
+  background:var(--surface-base);
+  flex:none;
+}
+.icon-button::before{
+  content:"";
+  position:absolute;
+  inset:calc(-1 * (var(--hit-extend) + var(--border-thick)));
+}
+.icon-button:active:not([aria-disabled="true"]){background:var(--blue-soft)}
+.icon-button[aria-disabled="true"]{background:var(--surface-muted);border-style:dashed;border-color:var(--text-secondary);cursor:not-allowed}
+
+/* ---- Card ----
+   --blue-soft fill. Non-interactive cards are borderless; tappable ones get .card--tappable. */
+.card{background:var(--blue-soft);border-radius:var(--radius-md);padding:var(--space-2)}
+.card--lg{padding:var(--space-3)}
+.card--tappable{border:var(--border-thin) solid var(--text-primary)}
+
+/* ---- Avatar ----
+   Friends --blue-soft, you --highlight-cream, pending invites dashed on --surface-muted. */
+.avatar{
+  width:var(--avatar-sm);
+  height:var(--avatar-sm);
+  border-radius:var(--radius-pill);
+  border:var(--border-thick) solid var(--text-primary);
+  background:var(--blue-soft);
+  flex:none;
+  display:grid;
+  place-items:center;
+  font-weight:var(--weight-bold);
+  font-size:var(--text-body);
+  line-height:var(--leading-body);
+}
+.avatar--me{background:var(--highlight-cream)}
+.avatar--pending{background:var(--surface-muted);border-style:dashed}
+.avatar--lg{
+  width:var(--avatar-lg);
+  height:var(--avatar-lg);
+  font-size:var(--text-section-title);
+  line-height:var(--leading-section-title);
+}
+
+/* ---- Ring: one arc per goal workout ----
+   Track --surface-muted, fill --blue, every arc outlined in --text-primary.
+   The count is real HTML text in the middle, so it scales with text size. */
+.ring{
+  position:relative;
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+.ring--sm{width:var(--ring-sm);height:var(--ring-sm)}
+.ring--md{width:var(--ring-md);height:var(--ring-md)}
+.ring--xl{width:var(--ring-xl);height:var(--ring-xl)}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;fill:none}
+.ring__outline{fill:none;stroke:var(--text-primary)}
+.ring__seg{fill:none}
+.ring__seg--off{stroke:var(--surface-muted)}
+.ring__seg--on{stroke:var(--blue)}
+.ring__label{position:relative;font-weight:var(--weight-bold);font-size:var(--text-section-title);line-height:var(--leading-section-title)}
+.ring--md .ring__label,.ring--xl .ring__label{font-size:var(--text-screen-title);line-height:var(--leading-screen-title)}
+.ring__total{font-size:var(--text-card-title);line-height:var(--leading-card-title);font-weight:var(--weight-semibold)}
+
+/* ---- Status: icon + text, never colour alone ---- */
+.status{display:inline-flex;align-items:flex-start;gap:var(--space-1);font-weight:var(--weight-semibold);text-align:start}
+
+/* ---- Chip (tag) ---- */
 .chip{
   display:inline-flex;
   align-items:center;
-  gap:5px;
-  font-size:var(--text-xs);
+  gap:var(--space-1);
+  padding:0 var(--space-1);
+  border:var(--border-thin) solid var(--text-primary);
+  border-radius:var(--radius-sm);
+  background:var(--surface-base);
   font-weight:var(--weight-semibold);
-  padding:3px 9px;
-  border-radius:var(--radius-pill);
-  background:color-mix(in srgb,var(--tone,var(--color-text-muted)) 16%,var(--color-surface-raised));
-  color:var(--color-text);
 }
-.chip--ok{--tone:var(--color-success)}
-.chip__remove{
-  width:24px;
-  height:24px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  background:color-mix(in srgb,var(--color-text) 10%,transparent);
-}
-.chip-group{display:flex;flex-wrap:wrap;gap:var(--space-8)}
-.chip-group .chip{padding:var(--space-6) var(--space-6) var(--space-6) var(--space-12);font-size:var(--text-md);gap:var(--space-6)}
+.chip--removable{padding-inline-end:0;border-radius:var(--radius-md)}
+.chip-group{display:flex;flex-wrap:wrap;gap:var(--space-2)}
 
-/* ---- Banner (tinted by --tone) ---- */
+/* Badge: the 10% accent. --celebrate for goal hit, --streak / --you for highlights */
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:var(--space-1);
+  padding:0 var(--space-1);
+  border-radius:var(--radius-pill);
+  font-weight:var(--weight-bold);
+  align-self:flex-start;
+}
+.badge--celebrate{background:var(--accent-pink)}
+.badge--streak{background:var(--highlight-yellow)}
+.badge--you{background:var(--highlight-cream)}
+
+/* ---- Banner ---- */
 .banner{
   display:flex;
-  gap:var(--space-10);
-  align-items:flex-start;
-  background:color-mix(in srgb,var(--tone,var(--color-accent)) 14%,var(--color-surface-raised));
-  border:var(--border-width) solid color-mix(in srgb,var(--tone,var(--color-accent)) 40%,var(--color-border));
-  border-radius:var(--radius-lg);
-  padding:var(--space-12) var(--space-14);
-  font-size:var(--text-md);
-}
-.banner--action{align-items:center;justify-content:space-between}
-
-/* ---- List + list item ---- */
-.list{display:flex;flex-direction:column;gap:var(--space-10)}
-.list-item{
-  background:var(--color-surface-raised);
-  border:var(--border-width) solid var(--color-border);
-  border-radius:var(--radius-xl);
-  padding:var(--space-12) var(--space-12) var(--space-12) var(--space-14);
-  display:flex;
+  flex-wrap:wrap;
   align-items:center;
-  gap:var(--space-12);
+  gap:var(--space-2);
+  padding:var(--space-2);
+  border-radius:var(--radius-md);
+  background:var(--blue-soft);
+}
+.banner--muted{background:var(--surface-muted)}
+.banner__text{flex:1 1 auto;min-width:0;display:flex;gap:var(--space-1);align-items:flex-start}
+
+/* ---- List + list item (rows on --surface-muted) ---- */
+.list{display:flex;flex-direction:column;gap:var(--space-1)}
+.list-item{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:var(--space-2);
+  padding:var(--space-2);
+  border-radius:var(--radius-md);
+  background:var(--surface-muted);
   min-width:0;
 }
-.list-item__body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
-.list-item__title{font-weight:var(--weight-semibold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.list-item__title--display{font-family:var(--font-display);font-size:var(--display-xs);font-weight:var(--weight-bold)}
-.list-item__subtitle{font-size:var(--text-sm);color:var(--color-text-muted)}
+.list-item__body{flex:1 1 0;min-width:min(100%,8rem);display:flex;flex-direction:column}
+.list-item__title{font-weight:var(--weight-semibold);overflow-wrap:anywhere}
 
-/* ---- Tab bar ---- */
+/* ---- Tab bar (nav, --blue-soft) ----
+   Selected tab: --blue pill behind the icon (icons may sit on --blue, text may
+   not), bold label, aria-current="page". */
 .tab-bar{
   flex:none;
   display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:var(--space-4);
-  padding:var(--space-8) var(--space-10) max(var(--space-10),env(safe-area-inset-bottom));
-  background:var(--color-surface-raised);
-  border-top:var(--border-width) solid var(--color-border);
+  /* four across normally; reflows to 2x2 at large text sizes instead of breaking words */
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,4.5rem),1fr));
+  gap:var(--space-1);
+  padding:var(--space-1) max(var(--space-1),env(safe-area-inset-right)) max(var(--space-1),env(safe-area-inset-bottom)) max(var(--space-1),env(safe-area-inset-left));
+  background:var(--blue-soft);
+  border-top:var(--border-thin) solid var(--text-primary);
 }
 .tab{
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:3px;
-  padding:7px 0;
-  min-height:52px;
+  min-width:0;
+  padding:0;
   border-radius:var(--radius-md);
-  font-size:var(--text-xs);
   font-weight:var(--weight-semibold);
-  color:var(--color-text-muted);
+  text-decoration:none;
+  text-align:center;
 }
-.tab[aria-current="page"]{color:var(--color-on-accent);background:var(--color-accent)}
+.tab__indicator{
+  display:grid;
+  place-items:center;
+  width:var(--tab-indicator);
+  height:var(--button-height);
+  border-radius:var(--radius-pill);
+}
+.tab[aria-current="page"]{font-weight:var(--weight-bold)}
+.tab[aria-current="page"] .tab__indicator{background:var(--blue);border:var(--border-thick) solid var(--text-primary)}
 
-/* ---- Toast ---- */
+/* ---- Toast ----
+   In the layout flow above the tab bar, so it never covers content or focus.
+   --surface-base text on --text-primary. */
+.toast-region{flex:none}
 .toast{
-  position:absolute;
-  left:var(--gutter);
-  right:var(--gutter);
-  bottom:var(--toast-offset);
-  background:var(--color-surface-inverse);
-  color:var(--color-text-inverse);
-  padding:var(--space-12) var(--space-16);
-  border-radius:var(--radius-lg);
-  font-weight:var(--weight-medium);
-  font-size:var(--text-md);
-  opacity:0;
-  transform:translateY(8px);
-  pointer-events:none;
-  transition:opacity var(--duration-base),transform var(--duration-base);
-  z-index:var(--z-toast);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--space-2);
+  margin:0 var(--space-2) var(--space-2);
+  padding:var(--space-2);
+  border-radius:var(--radius-md);
+  background:var(--text-primary);
+  color:var(--surface-base);
+  font-weight:var(--weight-semibold);
 }
-.toast.is-visible{opacity:1;transform:none}
+.toast__message{flex:1 1 0;min-width:min(100%,10rem)}
 
-/* ---- Sheet (bottom dialog over a scrim) ---- */
-.scrim{position:absolute;inset:0;background:var(--color-scrim);display:none;align-items:flex-end;z-index:var(--z-sheet)}
+/* ---- Sheet (bottom dialog) ----
+   The backdrop is solid --surface-muted: the palette has no translucent scrim. */
+.scrim{position:absolute;inset:0;background:var(--surface-muted);display:none;align-items:flex-end;z-index:var(--z-sheet)}
 .scrim.is-visible{display:flex}
 .sheet{
   width:100%;
-  background:var(--color-surface-raised);
-  border-radius:var(--radius-sheet) var(--radius-sheet) 0 0;
-  padding:var(--space-22) var(--space-18) max(var(--space-22),env(safe-area-inset-bottom));
+  max-height:100%;
+  overflow-y:auto;
+  background:var(--surface-base);
+  border-top:var(--border-thick) solid var(--text-primary);
+  border-radius:var(--radius-md) var(--radius-md) 0 0;
+  padding:var(--space-3) var(--space-2) max(var(--space-3),env(safe-area-inset-bottom));
   display:flex;
   flex-direction:column;
-  gap:var(--space-14);
+  gap:var(--space-2);
 }
-.sheet__actions{display:flex;flex-direction:column;gap:var(--space-8)}
-.sheet__actions .button{justify-content:center;min-height:var(--control-lg)}
+.sheet__actions{display:flex;flex-direction:column;gap:var(--space-2)}
 
 /* ---- Field + input ---- */
-.field{display:flex;flex-direction:column;gap:var(--space-8)}
-.field label{font-weight:var(--weight-semibold);font-size:var(--text-md)}
+.field{display:flex;flex-direction:column;gap:var(--space-1)}
+.field__label{font-weight:var(--weight-semibold)}
 .input{
   width:100%;
-  min-height:var(--control-xl);
-  border-radius:var(--radius-lg);
-  border:var(--border-width-strong) solid var(--color-border);
-  background:var(--color-surface-raised);
-  color:var(--color-text);
-  padding:0 var(--space-16);
-  font:inherit;
-  font-size:var(--text-lg);
+  min-width:0;
+  padding:var(--space-1) var(--space-2);
+  border:var(--border-thick) solid var(--text-primary);
+  border-radius:var(--radius-sm);
+  background:var(--surface-base);
+  color:var(--text-primary);
+  font-size:var(--text-body);
+  line-height:var(--leading-body);
 }
-.input:focus{outline:2px solid var(--color-accent);outline-offset:1px;border-color:var(--color-accent)}
-.input--compact{min-height:var(--control-lg);border-radius:var(--radius-md);padding:0 var(--space-14);font-size:var(--text-md)}
-.input-group{display:flex;gap:var(--space-8)}
-.input-group .input{flex:1;min-width:0}
+.input::placeholder{color:var(--text-secondary);opacity:1}
+.input-group{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
+.input-group .input{flex:1 1 0;min-width:min(100%,10rem)}
+.field__error{display:flex;align-items:flex-start;gap:var(--space-1);font-weight:var(--weight-semibold)}
+/* A 16px icon drawn in a 24px-tall box lines up with the first line of 24px text */
+.banner__text .icon,.field__error .icon,.status .icon,.badge .icon{height:var(--leading-body)}
 
 /* ---- Stepper ---- */
-.stepper{display:flex;align-items:center;justify-content:center;gap:26px}
+.stepper{display:flex;align-items:center;justify-content:center;gap:var(--space-3)}
 .stepper__value{
-  font-family:var(--font-display);
-  font-weight:var(--weight-black);
-  font-size:var(--display-2xl);
   min-width:2ch;
   text-align:center;
-  letter-spacing:var(--tracking-tight);
+  font-weight:var(--weight-bold);
+  font-size:var(--text-screen-title);
+  line-height:var(--leading-screen-title);
 }
 
-/* ---- Progress (segmented steps) ---- */
-.progress{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--space-6)}
-.progress__step{height:6px;border-radius:3px;background:var(--color-track)}
-.progress__step--on{background:var(--color-accent)}
-
-/* ---- Cheer button (toggle) ---- */
-.cheer-button{
-  display:inline-flex;
-  align-items:center;
-  gap:var(--space-6);
-  min-height:var(--control-sm);
-  padding:0 var(--space-12);
+/* ---- Progress (segmented steps + visible label) ---- */
+.progress{flex:1 1 0;min-width:min(100%,8rem);display:flex;flex-direction:column;gap:var(--space-1)}
+.progress__track{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--space-1)}
+.progress__step{
+  height:calc(var(--progress-height) + 2 * var(--border-thick));
+  border:var(--border-thick) solid var(--text-primary);
   border-radius:var(--radius-pill);
-  border:var(--border-width-strong) solid var(--color-border);
-  font-size:var(--text-sm);
-  font-weight:var(--weight-semibold);
+  background:var(--surface-muted);
 }
-.cheer-button--on{background:color-mix(in srgb,var(--color-cheer) 16%,var(--color-surface-raised));border-color:var(--color-cheer)}
-.cheer-button--on svg{fill:var(--color-cheer);stroke:var(--color-cheer)}
+.progress__step--on{background:var(--blue)}
 
 /* ---- Disclosure label ("Details" + chevron) ---- */
-.disclosure{display:inline-flex;align-items:center;gap:var(--space-4);font-size:var(--text-sm);color:var(--color-text-muted);font-weight:var(--weight-semibold)}
-.disclosure svg{transition:transform .15s var(--ease)}
+.disclosure{display:inline-flex;align-items:center;gap:var(--space-1);font-weight:var(--weight-semibold)}
+.disclosure svg{transition:transform var(--duration-fast) var(--ease)}
+[aria-expanded="true"] .disclosure svg{transform:rotate(180deg)}

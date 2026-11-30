@@ -8,6 +8,6 @@ export function DevicesPage(){
       title: 'Devices',
       lead: 'Workouts from every connected device land in your week automatically. ' + connectedDevices().length + ' connected.'
     }) +
-    '<div class="list">' + DEVICE_LIST.map(DeviceRow).join('') + '</div>' +
-    '<p class="footnote">Your crew sees workouts and totals only. Heart rate details stay private to you unless you open a workout to share it.</p>';
+    '<ul class="list">' + DEVICE_LIST.map(DeviceRow).join('') + '</ul>' +
+    '<p class="caption">Your crew sees workouts and totals only. Heart rate details stay private to you unless you open a workout to share it.</p>';
 }
