@@ -22,6 +22,7 @@ Then open:
 ```
 index.html            App shell. Loads the styles and src/app.js.
 serve.py              Local dev server with caching off.
+check_grid.py         Checks every spacing and size is on the 8-point grid.
 assets/
   icons/              Tab bar icons (SVG, drawn as CSS masks).
 docs/
@@ -50,6 +51,7 @@ CLAUDE.md             Instructions for Claude Code in this repo.
 
 - The demo is frozen on Sunday, Nov 29, 2026 (see `src/data.js`).
 - Styling goes through the tokens in `styles/tokens.css`. Change a token there rather than hardcoding values.
+- Spacing and sizes follow an 8-point grid (8, 16, 24, 32). Check with `python3 check_grid.py`.
 
 ## Personal notes
 

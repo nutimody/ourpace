@@ -85,7 +85,7 @@ function stepRecap(){
   return {
     cta: 'Open my week',
     body: '<span class="eyebrow">All set</span><h1 class="h1">You\'re in, ' + esc(ob.name.trim() || 'friend') + '.</h1>' +
-      '<div class="preview">' + previewRing(150, 14, 50) + '</div>' +
+      '<div class="preview">' + previewRing(152, 14, 50) + '</div>' +
       '<div class="card recap">' +
         '<div><span>Weekly goal</span><b class="num">' + ob.goal + ' workouts</b></div>' +
         '<div><span>Devices</span><b>' + esc(devices.length ? devices.join(', ') : 'None yet') + '</b></div>' +

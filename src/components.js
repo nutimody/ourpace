@@ -45,7 +45,7 @@ export function Button(o){
 /* ---- IconButton ---- {icon, act, id, ariaLabel, disabled} */
 export function IconButton(o){
   return '<button class="icon-button" type="button"' + attr('data-act', o.act) + attr('data-id', o.id) +
-    attr('aria-label', o.ariaLabel) + (o.disabled ? ' disabled' : '') + '>' + icon(o.icon, 20) + '</button>';
+    attr('aria-label', o.ariaLabel) + (o.disabled ? ' disabled' : '') + '>' + icon(o.icon, 24) + '</button>';
 }
 
 /* ---- Avatar ---- person needs a name; colour comes from the surrounding --tone.
@@ -86,7 +86,7 @@ export function Ring(person, size, stroke, labelSize){
 export function Chip(o){
   const remove = o.remove
     ? '<button class="chip__remove" type="button"' + attr('data-act', o.remove.act) + attr('data-id', o.remove.id) +
-      attr('aria-label', o.remove.label) + '>' + icon('close', 12, 3) + '</button>'
+      attr('aria-label', o.remove.label) + '>' + icon('close', 16, 3) + '</button>'
     : '';
   return '<span class="' + cx('chip', o.ok && 'chip--ok', o.variant && 'chip--' + o.variant) + '"' + toneStyle(o.tone) + '>' + esc(o.label) + remove + '</span>';
 }

@@ -18,7 +18,7 @@ export function ProfilePage(pid){
   const p = PEOPLE[pid], mine = pid === 'me', s = statusOf(pid), hit = s.kind === 'hit';
 
   const back = mine ? '' :
-    '<div class="top-bar"><button class="back-button" type="button" data-go="home" aria-label="Back to home">' + icon('back', 20) + 'Home</button></div>';
+    '<div class="top-bar"><button class="back-button" type="button" data-go="home" aria-label="Back to home">' + icon('back', 24) + 'Home</button></div>';
 
   const identity = '<header class="identity"' + toneAttr(p) + '>' + Avatar(p, {size:'lg'}) +
     '<div class="identity__meta"><h1 class="h1">' + esc(p.name) + '</h1>' +
@@ -41,7 +41,7 @@ export function ProfilePage(pid){
     '<div class="cta-dock">' + Button({
       label: (hit ? 'Cheer ' : 'Nudge ') + p.name,
       variant: 'accent', size: 'lg', block: true,
-      icon: hit ? 'heart' : 'bell', iconSize: 18,
+      icon: hit ? 'heart' : 'bell', iconSize: 16,
       act: hit ? 'cheerfriend' : 'nudge', id: pid
     }) + '</div>';
 

@@ -12,9 +12,15 @@
      colour     semantic roles built from the palette: surfaces, text, lines,
                 meaning (accent/selected/success), people
      type       families, size scale, weights, leading, tracking
-     space      4px grid, named by pixel value (--space-12 = 12px)
+     space      8-point grid: 8, 16, 24, 32 only (named by px, --space-16 = 16px)
+     size       fixed component sizes, all multiples of 8
      shape      radii, border widths
-     controls   touch-target heights
+     controls   touch-target heights (multiples of 8)
+
+   8-point grid
+     Every padding, margin, gap and component size is a multiple of 8.
+     Exempt: type (font size, line height, tracking), border and stroke
+     widths, radii, focus-ring offsets, and the phone frame.
      motion     durations, easing
      layout     app frame
 
@@ -116,9 +122,18 @@
   --tracking-caps:.06em;
 
   /* ---- Space (named by px) ---- */
-  --space-2:2px;  --space-4:4px;   --space-6:6px;   --space-8:8px;
-  --space-10:10px; --space-12:12px; --space-14:14px; --space-16:16px;
-  --space-18:18px; --space-20:20px; --space-22:22px; --space-24:24px;
+  --space-8:8px;
+  --space-16:16px;
+  --space-24:24px;
+  --space-32:32px;
+
+  /* ---- Size (fixed component dimensions, multiples of 8) ---- */
+  --size-bullet:8px;       /* list bullets */
+  --size-progress:8px;     /* progress step height */
+  --size-chip:24px;        /* chip height, chip remove button */
+  --size-avatar:32px;
+  --size-day-dot:40px;     /* max width of a day dot in the week strip */
+  --size-avatar-lg:56px;
 
   /* ---- Shape ---- */
   --radius-sm:8px;      /* focus rings */
@@ -133,12 +148,13 @@
   --border-width:1px;
   --border-width-strong:1.5px;
   --border-width-avatar:2px;
+  --border-width-accent:4px;   /* person-coloured edge on workout cards */
 
   /* ---- Controls (min touch targets) ---- */
-  --control-sm:34px;
+  --control-sm:32px;
   --control-md:40px;
   --control-lg:48px;
-  --control-xl:52px;
+  --control-xl:56px;
 
   /* ---- Icons ---- */
   --icon-nav:24px;      /* tab-bar icon height; SVGs scale to it, widths stay proportional */
