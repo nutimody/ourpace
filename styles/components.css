@@ -17,7 +17,7 @@
    Modifiers: --block (full width) · --icon (icon only, 8px all round)
    Every clickable button uses this: IconButton, the back link and the
    cheer toggle are .button too, so they share one size and shape.
-   One size everywhere: 16px label, 8px / 16px padding, 10px radius, so
+   One size everywhere: 12px label, 8px / 16px padding, 10px radius, so
    every button is 40px tall (8 + 24 line + 8). Outlines are inset shadows
    so they don't add to that height. */
 .button{
