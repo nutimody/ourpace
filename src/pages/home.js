@@ -1,55 +1,59 @@
-/* Home · your week at the top, your crew's rings below. */
-import {PEOPLE, CREW, TODAY_LABEL, STREAK_BEFORE_THIS_WEEK} from '../data.js';
-import {anyDevice, statusOf, nudgeable} from '../state.js';
-import {Banner, Button, Chip, PageHeader, Ring, WeekCard, toneAttr} from '../components.js';
+/* Home · a short note on your week, then the whole circle's week in one grid. Your weekly card and month live on your profile. */
+import {PEOPLE, CREW, DAYS, TODAY_IDX, TODAY_LABEL} from '../data.js';
+import {anyDevice, statusOf, nudgeable, weekOf} from '../state.js';
+import {Avatar, Banner, Button, WeekNote} from '../components.js';
 import {cx, esc, listNames} from '../utils.js';
 
-/* Short two-line status shown beside the ring */
-const TILE_STATUS = {
-  hit:    function(){ return ['Goal hit!', 'workouts']; },
-  paused: function(){ return ['Paused', 'this week']; },
-  behind: function(s){ return [s.text, 'workouts']; }
-};
-
-/* One friend: name, ring, status. The tile colour says how their week is going. Opens their profile. */
-export function CrewTile(person){
-  const s = statusOf(person.id), lines = TILE_STATUS[s.kind](s);
-  return '<button class="' + cx('tile', s.kind === 'hit' && 'tile--hit', s.kind === 'paused' && 'tile--paused') + '" type="button"' + toneAttr(person) +
-    ' data-go="friend-' + person.id + '" aria-label="' + esc(person.name + ', ' + s.text + '. Open workouts') + '">' +
-    '<span class="tile__name">' + esc(person.name) + '</span>' +
-    '<div class="tile__body"><div class="tile__ring">' + Ring(person, 48, 5, 16) + '</div>' +
-    '<div class="' + cx('tile__status', s.kind === 'hit' && 'tile__status--hit') + '"><b>' + esc(lines[0]) + '</b><span>' + esc(lines[1]) + '</span></div></div>' +
-    '</button>';
+/* The circle's week in one grid: a row per person (you first), a column per day.
+   Ink = a workout, outline = still to come, dashed = paused. Yellow marks today once,
+   on the column header, and on your own empty cell (your move).
+   The count at the end turns green when the goal is hit. Rows open that person. */
+function CircleRow(person){
+  const mine = person.id === 'me', s = statusOf(person.id), w = weekOf(person.id);
+  const paused = s.kind === 'paused', hit = s.kind === 'hit';
+  let cells = '';
+  for (let i = 0; i < 7; i++){
+    const cls = paused ? 'paused' : w.days[i] ? 'on' : mine && i === TODAY_IDX ? 'now' : i > TODAY_IDX ? 'later' : '';
+    cells += '<i' + (cls ? ' class="' + cls + '"' : '') + '></i>';
+  }
+  const count = paused ? 'Paused' : w.done + '/' + person.goal;
+  const words = paused ? 'paused this week' : w.done + ' of ' + person.goal + ' workouts' + (hit ? ', goal hit' : '');
+  const name = mine ? 'You' : person.name;
+  return '<button class="' + cx('circle-row', mine && 'circle-row--me', paused && 'circle-row--paused') + '" type="button" data-go="' + (mine ? 'me' : 'friend-' + person.id) + '"' +
+    ' aria-label="' + esc(name + ', ' + words + '. Open workouts') + '">' +
+    Avatar(person, {size:'sm'}) + '<span class="circle-row__name">' + esc(name) + '</span>' +
+    '<span class="circle-row__days" aria-hidden="true">' + cells + '</span>' +
+    '<span class="circle-row__count num" aria-hidden="true">' + (hit ? '<b class="circle-row__hit">' + esc(count) + '</b>' : esc(count)) + '</span></button>';
 }
 
-/* Weeks in a row on goal, counting this week only once it is hit */
-function streakBadge(){
-  const weeks = STREAK_BEFORE_THIS_WEEK + (statusOf('me').kind === 'hit' ? 1 : 0);
-  return weeks > 1 ? Chip({label:weeks + '-week streak', variant:'accent-soft'}) : '';
+export function CircleWeek(){
+  const heads = DAYS.map(function(d, i){ return '<span' + (i === TODAY_IDX ? ' class="now"' : '') + '>' + d + '</span>'; }).join('');
+  return '<div class="circle-grid"><div class="circle-head" aria-hidden="true"><span class="circle-head__days">' + heads + '</span></div>' +
+    [].concat('me', CREW).map(function(id){ return CircleRow(PEOPLE[id]); }).join('') + '</div>';
 }
 
-/* One tap nudges every friend who is behind and not nudged today.
-   Once nobody is left, it settles into a disabled "Nudged". */
+/* One tap nudges every friend who is behind and not nudged today. Docked at the
+   bottom, in thumb reach. Its accessible name lists who it will nudge. Once
+   nobody is left, it settles into a disabled "Nudged". */
 function NudgeAll(){
-  const ids = nudgeable();
-  return ids.length
-    ? Button({label:'Nudge', variant:'ghost', icon:'bell', act:'nudgeall',
-        ariaLabel:'Nudge ' + listNames(ids.map(function(id){ return PEOPLE[id].name; }))})
-    : Button({label:'Nudged', icon:'check', iconWeight:3, disabled:true, ariaLabel:'Everyone who can be nudged has been'});
+  const ids = nudgeable(), names = ids.map(function(id){ return PEOPLE[id].name; });
+  return '<div class="cta-dock cta-dock--narrow">' + (ids.length
+    ? Button({label:'Nudge', variant:'action', size:'lg', block:true, icon:'bell', act:'nudgeall', ariaLabel:'Nudge ' + listNames(names)})
+    : Button({label:'Nudged', size:'lg', block:true, icon:'check', iconWeight:3, disabled:true, ariaLabel:'Everyone who can be nudged has been'})) + '</div>';
 }
 
 export function HomePage(){
   const noDevice = anyDevice() ? '' : Banner({
-    tone: '--color-selected',
     text: 'No device connected yet. Connect one and workouts appear here on their own.',
-    trailing: Button({label:'Connect', variant:'accent', go:'devices'})
+    trailing: Button({label:'Connect', variant:'action', go:'devices'})
   });
 
-  return PageHeader({eyebrow:TODAY_LABEL, title:'Your week', badge:streakBadge()}) +
+  return '<div class="app-bar"><h1 class="wordmark">OurPace</h1><span class="eyebrow">' + esc(TODAY_LABEL) + '</span></div>' +
     noDevice +
-    WeekCard(PEOPLE.me, true) +
-    '<section class="stack" aria-label="Your crew">' +
-      '<div class="row"><h2 class="h2">Your crew</h2>' + NudgeAll() + '</div>' +
-      '<div class="tile-grid">' + CREW.map(function(id){ return CrewTile(PEOPLE[id]); }).join('') + '</div>' +
-    '</section>';
+    WeekNote(PEOPLE.me) +
+    '<section class="stack" aria-label="Your circle">' +
+      '<h2 class="h2">Your circle</h2>' +
+      CircleWeek() +
+    '</section>' +
+    NudgeAll();
 }

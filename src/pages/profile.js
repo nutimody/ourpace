@@ -1,7 +1,7 @@
 /* Profile · a person's week and workout feed. Serves both "Me" and a friend. */
 import {PEOPLE, WORKOUTS} from '../data.js';
 import {statusOf, weekOf} from '../state.js';
-import {Avatar, Banner, Button, IconButton, WeekCard, WorkoutCard, toneAttr} from '../components.js';
+import {Avatar, Banner, Button, IconButton, Timeline, WeekCard, WorkoutCard, toneAttr} from '../components.js';
 import {esc} from '../utils.js';
 
 function WeekGroup(pid, week, mine){
@@ -30,7 +30,7 @@ export function ProfilePage(pid){
 
   const tools = mine
     ? '<div class="button-row">' +
-        Button({label:p.paused ? 'Resume my week' : 'Pause my week', variant:p.paused ? 'accent' : 'ghost', act:'pausetoggle'})   /* Resume is the primary CTA while paused */ +
+        Button({label:p.paused ? 'Resume my week' : 'Pause my week', variant:p.paused ? 'action' : 'ghost', act:'pausetoggle'})   /* Resume is the primary CTA while paused */ +
         Button({label:'Replay setup', variant:'ghost', act:'replay'}) +
       '</div>'
     : '';
@@ -40,12 +40,12 @@ export function ProfilePage(pid){
   const cta = (mine || s.kind === 'paused') ? '' :
     '<div class="cta-dock">' + Button({
       label: (hit ? 'Cheer ' : 'Nudge ') + p.name,
-      variant: 'accent', size: 'lg', block: true,
+      variant: 'action', size: 'lg', block: true,
       icon: hit ? 'heart' : 'bell', iconSize: 16,
       act: hit ? 'cheerfriend' : 'nudge', id: pid
     }) + '</div>';
 
-  return back + identity + pausedBanner + WeekCard(p, mine) + tools + empty +
+  return back + identity + pausedBanner + WeekCard(p, mine) + (mine ? Timeline(p) : '') + tools + empty +
     '<section class="stack stack--lg" aria-label="Workouts">' +
       (mine
         ? '<div class="row"><h2 class="h2">Your workouts</h2>' + Button({label:'Log', variant:'ghost', icon:'plus', go:'log', ariaLabel:'Log a workout'}) + '</div>'

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Crew Week · Design tokens
+   OurPace · Design tokens
    --------------------------------------------------------------------------
    Every token is named for what it MEANS, not what it looks like. Components
    never use a raw colour or pixel value; they ask for "surface", "text-muted",
@@ -10,7 +10,7 @@
      palette    the nine raw brand colours (+ white). The ONLY hex values in
                 the app. Nothing outside this file reads --palette-* directly.
      colour     semantic roles built from the palette: surfaces, text, lines,
-                meaning (accent/selected/success), people
+                meaning (accent/action/selected/success)
      type       families, size scale, weights, leading, tracking
      space      8-point grid: 8, 16, 24, 32 only (named by px, --space-16 = 16px)
      size       fixed component sizes, all multiples of 8
@@ -22,7 +22,8 @@
      Exempt: type (font size, line height, tracking), border and stroke
      widths, radii, focus-ring offsets, and the phone frame.
      Deliberate exceptions: --button-pad-y (4px top and bottom) and
-     --gap-icon (4px icon to label) inside buttons, --icon-nav (20px
+     --gap-icon (4px icon to label) inside buttons, --gap-tick and --pad-tick
+     (2px / 4px inside a timeline week cell), --icon-nav (20px
      tab-bar icon height) and --avatar-list (45px Crew list photo).
      Buttons still land on 32px.
      motion     durations, easing
@@ -33,10 +34,14 @@
    avatars, rings, dots and chips inside pick it up. It is deliberately NOT
    defined on :root, so components can fall back when no person is in scope.
 
-   60-30-10
-     60  neutral   surface, surface-raised, surface-inactive, text, text-muted
-     30  tint      surface-tint, selected, surface-celebrate
-     10  accent    accent, accent-soft (yellow: calls to action, celebration)
+   Colour roles (every colour means one thing; if it doesn't, it's ink)
+     ink      everything that happened or can be read: text, rules, workouts
+     blue     you can act or it's selected: primary button, active tab, switch on
+     yellow   now: today, the current week. Never a button, never decoration
+     green    goal hit. A completed week and nothing else
+     gray     paused or inactive
+     red      destructive
+     A person is a photo, not a colour.
    ========================================================================== */
 
 :root{
@@ -45,13 +50,9 @@
   --palette-ink:#191919;
   --palette-gray-600:#5A5A5A;
   --palette-gray-500:#747474;
-  --palette-blue-50:#E8F0FE;
   --palette-blue-200:#AECBFA;
-  --palette-pink-200:#FFC9C9;
   --palette-green-200:#B8D8BE;
   --palette-red-600:#D32F2F;     /* destructive actions only */
-  --palette-cream-100:#F6ECC3;
-  --palette-yellow-200:#F8E492;
   --palette-yellow-400:#FFCC00;
 
   /* ---- Colour · surfaces (60) ---- */
@@ -61,8 +62,7 @@
   --color-surface-inactive:color-mix(in srgb,var(--palette-ink) 10%,var(--palette-white));  /* paused, greyed out */
   --color-scrim:color-mix(in srgb,var(--palette-ink) 50%,transparent);
 
-  /* ---- Colour · tinted surfaces (30) ---- */
-  --color-surface-tint:var(--palette-blue-50);        /* week card, info banner */
+  /* ---- Colour · goal-hit surface ---- */
   --color-surface-celebrate:var(--palette-green-200); /* goal hit (muted text fails here, use text) */
 
   /* ---- Colour · text ---- */
@@ -77,24 +77,25 @@
   --color-focus:var(--palette-ink);
 
   /* ---- Colour · meaning ---- */
-  --color-accent:var(--palette-yellow-400);      /* (10) calls to action, celebration */
-  --color-accent-soft:var(--palette-yellow-200); /* quieter highlight chips */
+  --color-accent:var(--palette-yellow-400);      /* "now": today and the current week only */
   --color-on-accent:var(--palette-ink);
-  --color-selected:var(--palette-blue-200);      /* active tab, done day */
+  --color-action:var(--palette-blue-200);        /* primary button: "you can act here" (pastel blue, ink text 10.7:1) */
+  --color-on-action:var(--palette-ink);
+  --color-selected:var(--palette-blue-200);      /* selected / on: active tab, switch on */
   --color-on-selected:var(--palette-ink);
   --color-ring:var(--palette-ink);               /* filled ring segments, progress */
   --color-success:var(--palette-ink);            /* "goal hit" text */
   --color-success-ring:color-mix(in srgb,var(--palette-green-200) 60%,var(--palette-ink));  /* goal-hit ring, ~3.5:1 on white */
-  --color-cheer:var(--palette-pink-200);         /* cheered state */
   --color-danger:var(--palette-red-600);         /* destructive actions (delete), 4.98:1 on white */
   --color-on-danger:var(--palette-white);
   --color-on-tone:var(--palette-ink);            /* text on any person colour or pastel */
 
-  /* ---- Colour · people (a role, not an identity; always with on-tone text) ----
-     You are blue everywhere; every friend shares cream. Meaning colours stay
-     separate: green = goal hit, gray = paused, yellow = act, pink = cheer. */
-  --color-person-me:var(--palette-blue-200);
-  --color-person-friend:var(--palette-cream-100);
+  /* ---- Colour · people ----
+     A person is shown by their photo, never by a colour. --tone stays as a hook
+     (avatar fallback, chips, edges) but every person resolves to the same
+     neutral, so nothing implies one friend "is" a colour. */
+  --color-person-me:var(--color-track);
+  --color-person-friend:var(--color-track);
 
   /* ---- Type ---- */
   /* One family for the whole app. Two tokens stay so headings and body can
@@ -142,6 +143,8 @@
   --space-32:32px;
   --gap-icon:4px;       /* exception: icon to label inside a button */
   --button-pad-y:4px;   /* exception: button top/bottom padding (4 + 24 + 4 = 32) */
+  --gap-tick:2px;       /* exception: hairline gap between day segments in a timeline week */
+  --pad-tick:4px;       /* exception: inset of those segments inside the week cell */
 
   /* ---- Size (fixed component dimensions, multiples of 8) ---- */
   --size-bullet:8px;       /* list bullets */
@@ -149,25 +152,28 @@
   --size-chip:24px;        /* chip height, chip remove button */
   --size-switch-w:48px;    /* toggle track */
   --size-switch-h:24px;
+  --size-avatar-sm:32px;   /* photo in the circle grid */
   --size-avatar-lg:56px;   /* profile header photo */
   --size-day-dot:32px;     /* max width of a day dot in the week strip */
 
 
   /* ---- Shape ---- */
-  --radius-sm:8px;      /* focus rings */
-  --radius-button:10px; /* every .button */
-  --radius-md:14px;     /* tabs, compact inputs */
-  --radius-lg:16px;     /* banners, toast, inputs */
-  --radius-xl:18px;     /* list rows, workout cards */
-  --radius-2xl:22px;    /* cards, tiles */
-  --radius-sheet:26px;
-  --radius-phone:38px;
-  --radius-pill:999px;
+  /* Tight scale: instrument, not bubble. Two real steps (2 and 4); the other
+     names stay so components don't change. Circles (avatars, ring, dots) use 50%. */
+  --radius-sm:2px;      /* focus rings, chips, small marks */
+  --radius-button:2px;  /* every .button */
+  --radius-md:4px;      /* tabs, compact inputs */
+  --radius-lg:4px;      /* banners, toast, inputs */
+  --radius-xl:4px;      /* list rows, workout cards */
+  --radius-2xl:4px;     /* cards, tiles */
+  --radius-sheet:4px;
+  --radius-phone:38px;  /* device frame, not product UI */
+  --radius-pill:2px;    /* chips, progress steps */
+  --radius-round:999px; /* switch track and the goal-hit badge */
 
   --border-width:1px;
   --border-width-strong:1.5px;
   --border-width-avatar:2px;
-  --border-width-accent:4px;   /* person-coloured edge on workout cards */
 
   /* ---- Controls (min touch targets) ---- */
   --control-sm:32px;
@@ -206,13 +212,12 @@
 /* ---- Dark theme (opt-in) ----
    The app is light by default and does not follow the OS. Set
    data-theme="dark" on <html> to switch (the design-system page's toggle does).
-   Neutrals flip to ink; tinted surfaces become dark mixes of their pastel.
-   Accent, selected and person colours stay bright and keep ink text on top. */
+   Neutrals flip to ink; the goal-hit surface becomes a dark mix of green.
+   Accent and selected stay bright and keep ink text on top. */
 :root[data-theme="dark"]{
   --color-surface:var(--palette-ink);
   --color-surface-raised:color-mix(in srgb,var(--palette-white) 7%,var(--palette-ink));
-  --color-surface-inverse:var(--palette-blue-50);
-  --color-surface-tint:color-mix(in srgb,var(--palette-blue-200) 18%,var(--palette-ink));
+  --color-surface-inverse:var(--palette-white);
   --color-surface-celebrate:color-mix(in srgb,var(--palette-green-200) 24%,var(--palette-ink));
   --color-surface-inactive:color-mix(in srgb,var(--palette-white) 4%,var(--palette-ink));
   --color-text:var(--palette-white);

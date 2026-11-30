@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Crew Week · Component library
+   OurPace · Component library
    --------------------------------------------------------------------------
    Reusable pieces, each with a matching render function in src/components.js.
    Naming is BEM: .block, .block__part, .block--variant. State that JS toggles
@@ -12,10 +12,8 @@
    ========================================================================== */
 
 /* ---- Button ----
-   Variants: (default) primary (ink) · --accent (yellow call to action)
-             --tint (blue, the page's main action in a calm context,
-             e.g. Resume my week) · --danger (red, destructive: Delete)
-             · --ghost (outlined) · --text
+   Variants: (default) ink · --action (blue, the one primary action on a screen)
+             · --danger (red, destructive: Delete) · --ghost (outlined) · --text
    Modifiers: --block (full width) · --icon (icon only, 4px all round)
               --lg (8px top/bottom, 40px tall: flow navigation like
               onboarding Back / Continue)
@@ -38,8 +36,7 @@
   white-space:nowrap;
   flex:none;
 }
-.button--accent{background:var(--color-accent);color:var(--color-on-accent)}
-.button--tint{background:var(--color-selected);color:var(--color-on-selected)}
+.button--action{background:var(--color-action);color:var(--color-on-action)}
 .button--danger{background:var(--color-danger);color:var(--color-on-danger)}
 .button--ghost{background:var(--color-surface-raised);box-shadow:inset 0 0 0 var(--border-width-strong) var(--color-border);color:var(--color-text)}
 .button--text{background:transparent;color:var(--color-text-muted)}
@@ -50,14 +47,13 @@
 .button--lg{padding-top:var(--space-8);padding-bottom:var(--space-8)}   /* 8 + 24 + 8 = 40px */
 
 /* ---- Card ----
-   Flat: raised white on the gray page, no outline. --tint swaps to surface-tint. */
+   Flat: raised white on the gray page, no outline. */
 .card{
   background:var(--color-surface-raised);
   border:0;
   border-radius:var(--radius-2xl);
   padding:var(--space-16);
 }
-.card--tint{background:var(--color-surface-tint)}
 
 /* ---- Avatar (reads --tone) ---- */
 .avatar{
@@ -75,6 +71,7 @@
 }
 .avatar--photo{overflow:hidden;background:var(--color-track)}   /* gray while the photo loads */
 .avatar__img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar--sm{width:var(--size-avatar-sm);height:var(--size-avatar-sm);font-size:var(--text-sm)}
 .avatar--lg{width:var(--size-avatar-lg);height:var(--size-avatar-lg);font-size:var(--display-sm)}
 
 /* ---- Ring: one arc per goal workout (reads --tone) ---- */
@@ -86,8 +83,7 @@
 .ring__seg--on{stroke:var(--color-ring)}
 .ring__seg--paused{stroke:var(--color-track);stroke-dasharray:.5 7}
 
-/* ---- Chip (filled with --tone, neutral without one) ----
-   Variants: --ok (goal hit) · --accent (celebration, 10%) · --accent-soft */
+/* ---- Chip (neutral gray; --ok is goal hit green) ---- */
 .chip{
   display:inline-flex;
   align-items:center;
@@ -100,9 +96,7 @@
   background:var(--tone,var(--color-track));
   color:var(--color-on-tone);
 }
-.chip--ok{--tone:var(--color-surface-celebrate);color:var(--color-text)}
-.chip--accent{--tone:var(--color-accent)}
-.chip--accent-soft{--tone:var(--color-accent-soft)}
+.chip--ok{--tone:var(--color-surface-celebrate);color:var(--color-text);border-radius:var(--radius-round)}   /* goal-hit badge: the one rounded pill */
 .chip__remove{
   width:var(--size-chip);
   height:var(--size-chip);
@@ -114,13 +108,13 @@
 .chip-group{display:flex;flex-wrap:wrap;gap:var(--space-8)}
 .chip-group .chip{padding:var(--space-8) var(--space-8) var(--space-8) var(--space-16);font-size:var(--text-md);gap:var(--space-8)}
 
-/* ---- Banner (tint surface, edged with --tone) ---- */
+/* ---- Banner (raised, hairline edge) ---- */
 .banner{
   display:flex;
   gap:var(--space-8);
   align-items:flex-start;
-  background:var(--color-surface-tint);
-  border:var(--border-width-avatar) solid var(--tone,var(--color-selected));
+  background:var(--color-surface-raised);
+  border:var(--border-width) solid var(--color-border);
   border-radius:var(--radius-lg);
   padding:var(--space-16) var(--space-16);
   font-size:var(--text-md);
@@ -130,6 +124,10 @@
 
 /* ---- List + list item ---- */
 .list{display:flex;flex-direction:column;gap:var(--space-8)}
+.list--ruled{gap:0}
+.list--ruled .list-item{background:transparent;border-radius:0;padding:var(--space-16) 0;border-top:var(--border-width) solid var(--color-border)}
+.list--ruled .list-item:last-child{border-bottom:var(--border-width) solid var(--color-border)}
+.list--ruled .meter{margin-top:var(--space-8)}
 .list__empty{padding:var(--space-8);font-size:var(--text-md)}
 .list-item{
   background:var(--color-surface-raised);
@@ -205,7 +203,7 @@
   width:var(--size-switch-w);
   height:var(--size-switch-h);
   margin:0;
-  border-radius:var(--radius-pill);
+  border-radius:var(--radius-round);
   border:var(--border-width-strong) solid var(--color-text-subtle);
   background:transparent;
   cursor:pointer;
@@ -354,8 +352,8 @@
 .progress__step{height:var(--size-progress);border-radius:var(--radius-pill);background:var(--color-track)}
 .progress__step--on{background:var(--color-ring)}
 
-/* ---- Cheer toggle (a .button--ghost; when on, only the heart fills pink) ---- */
-.cheer-button--on svg{fill:var(--color-cheer);stroke:currentColor}
+/* ---- Cheer toggle (a .button--ghost; when on, the heart fills ink) ---- */
+.cheer-button--on svg{fill:currentColor;stroke:currentColor}
 
 /* ---- Disclosure label ("Details" + chevron) ---- */
 .disclosure{display:inline-flex;align-items:center;gap:var(--space-8);font-size:var(--text-sm);color:var(--color-text-muted);font-weight:var(--weight-semibold)}

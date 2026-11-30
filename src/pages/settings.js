@@ -30,7 +30,7 @@ function Header(title, lead){
   return '<header class="page-header"><h1 class="h1">' + esc(title) + '</h1>' + (lead ? '<p class="muted">' + esc(lead) + '</p>' : '') + '</header>';
 }
 function Save(){
-  return '<div class="cta-dock">' + Button({label:'Save', variant:'accent', size:'lg', block:true, act:'savesettings'}) + '</div>';
+  return '<div class="cta-dock">' + Button({label:'Save', variant:'action', size:'lg', block:true, act:'savesettings'}) + '</div>';
 }
 
 /* ---- main menu ---- */
@@ -92,7 +92,7 @@ export function SettingsHelpPage(){
 export function SettingsAboutPage(){
   return BackToSettings() + Header('About & legal') +
     '<div class="card faq-list">' +
-      QA('Crew Week', 'A prototype for staying active with friends. Version 0.1.') +
+      QA('OurPace', 'A prototype for staying active with friends. Version 0.1.') +
       QA('Your data', 'Everything you change is saved in this browser only. Nothing is sent anywhere.') +
       QA('Photos', 'Profile photos in this demo are sample portraits.') +
     '</div>';

@@ -6,7 +6,7 @@
      data-act="name" data-id="x"    actions[name](x)
    ========================================================================== */
 import {PEOPLE, DEFAULT_NAME} from './data.js';
-import {state, persist, todayKey, deviceById, nudgeable, addManual, removeManual} from './state.js';
+import {state, persist, todayKey, deviceById, nudgeable, addManual, removeManual, TIMELINE_MAX_BACK} from './state.js';
 import {render} from './router.js';
 import {toast, openSheet, closeSheet} from './ui.js';
 import {ob, STEPS, GOAL_MIN, GOAL_MAX, inviteLink, resetOnboarding} from './pages/onboarding.js';
@@ -25,6 +25,10 @@ export const actions = {
   /* ---- workouts ---- */
   toggle: function(id){ state.open[id] = !state.open[id]; render(true); },
   cheer: function(id){ state.cheered[id] = !state.cheered[id]; persist(); render(true); },
+
+  /* ---- timeline ---- */
+  tlback: function(){ if (state.timelineBack < TIMELINE_MAX_BACK){ state.timelineBack++; render(true); } },
+  tlforward: function(){ if (state.timelineBack > 0){ state.timelineBack--; render(true); } },
 
   /* ---- crew ---- */
   nudge: function(id){
@@ -88,7 +92,7 @@ export const actions = {
       '<h2 class="h2" id="sheet-title">' + esc(deviceName(id)) + '</h2>' +
       '<p class="muted">' + esc(lastSynced(state.devices[id])) + ' \u00b7 ' + deviceById(id).battery + '% battery</p>' +
       '<div class="sheet__actions">' +
-        Button({label:'Sync now', variant:'accent', act:'sync', id:id}) +
+        Button({label:'Sync now', variant:'action', act:'sync', id:id}) +
         Button({label:'Disconnect', variant:'ghost', act:'disconnect', id:id}) +
         Button({label:'Cancel', variant:'ghost', act:'close'}) +
       '</div>'

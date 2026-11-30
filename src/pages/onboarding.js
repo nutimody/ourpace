@@ -72,7 +72,7 @@ function stepInvite(){
       '<p class="lead">Friends join when they open your link. They bring their own goal and their own device.</p>' +
       '<div class="field"><label for="ob-link">Your invite link</label><div class="input-group">' +
         '<input id="ob-link" class="input input--compact" type="text" value="' + esc(inviteLink()) + '" readonly>' +
-        Button({label:'Copy', variant:'accent', act:'copyinvite'}) + '</div></div>' +
+        Button({label:'Copy', variant:'action', act:'copyinvite'}) + '</div></div>' +
       '<form class="field" id="invite-form"><label for="ob-invite">Or add a friend by name</label><div class="input-group">' +
         '<input id="ob-invite" class="input" type="text" value="' + esc(ob.invite) + '" maxlength="20" placeholder="Friend\'s name" autocomplete="off" enterkeyhint="done">' +
         Button({label:'Add', type:'submit'}) + '</div></form>' +
@@ -105,7 +105,7 @@ export function OnboardingPage(){
 
   const foot = '<div class="onboarding__foot">' +
     (s > 0 ? Button({label:'Back', variant:'ghost', size:'lg', act:'obback'}) : '') +
-    Button({label:step.cta, variant:'accent', size:'lg', act:last ? 'obfinish' : 'obnext'}) + '</div>';
+    Button({label:step.cta, variant:'action', size:'lg', act:last ? 'obfinish' : 'obnext'}) + '</div>';
 
   return '<div class="onboarding">' + top + '<div class="onboarding__body">' + step.body + '</div>' + foot + '</div>';
 }

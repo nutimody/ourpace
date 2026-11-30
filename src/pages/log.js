@@ -40,7 +40,7 @@ export function LogPage(){
   const note = '<section class="settings-group"><h2 class="h2"><label for="log-note">Note <span class="muted">(optional)</span></label></h2>' +
     '<input id="log-note" class="input input--compact" type="text" maxlength="60" value="' + esc(logDraft.note) + '" placeholder="How did it go?"></section>';
 
-  const save = '<div class="cta-dock">' + Button({label:'Save workout', variant:'accent', size:'lg', block:true, act:'savelog'}) + '</div>';
+  const save = '<div class="cta-dock">' + Button({label:'Save workout', variant:'action', size:'lg', block:true, act:'savelog'}) + '</div>';
 
   return back + '<header class="page-header"><h1 class="h1">Log a workout</h1>' +
     '<p class="muted">For workouts your devices missed. It counts toward your goal and shows as logged manually.</p></header>' +

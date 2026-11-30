@@ -1,12 +1,12 @@
 # CLAUDE.md
 
-Crew Week: a mobile-first prototype built with plain HTML, CSS and ES modules. No build step, no dependencies. See `README.md` for the folder map and how to run it.
+OurPace: a mobile-first prototype built with plain HTML, CSS and ES modules. No build step, no dependencies. See `README.md` for the folder map and how to run it.
 
 ## Conventions
 
 - Serve over http to test (`python3 serve.py`, a no-cache `http.server`). Modules don't load from `file://`.
 - Style through the tokens in `styles/tokens.css`. Don't hardcode colors, spacing or type values.
-- 8-point grid: padding, margins, gaps and component sizes use only 8, 16, 24, 32 (`--space-*`, `--size-*`, `--control-*`). Icons are 16 or 24. Type, borders, radii and focus outlines are exempt, plus named exceptions: `--button-pad-y` (4px top/bottom) and `--gap-icon` (4px icon to label) inside buttons, `--icon-nav` (20px tab icon height), `--avatar-list` (45px Crew list photo) and `--text-nav` (10px tab labels). Run `python3 check_grid.py` before committing.
+- 8-point grid: padding, margins, gaps and component sizes use only 8, 16, 24, 32 (`--space-*`, `--size-*`, `--control-*`). Icons are 16 or 24. Type, borders, radii and focus outlines are exempt, plus named exceptions: `--button-pad-y` (4px top/bottom) and `--gap-icon` (4px icon to label) inside buttons, `--gap-tick` and `--pad-tick` (2px / 4px inside a timeline week cell), `--icon-nav` (20px tab icon height), `--avatar-list` (45px Crew list photo) and `--text-nav` (10px tab labels). Run `python3 check_grid.py` before committing.
 - Keep `src/data.js` free of DOM code. One module per page in `src/pages/`.
 - Don't edit `archive/`. It is a frozen reference.
 - Design-system page lives at `docs/design-system.html` and shares the app's stylesheets. Update it when tokens or components change.

@@ -17,7 +17,7 @@
    ========================================================================== */
 import {icon} from './icons.js';
 import {PEOPLE, DAYS, TODAY_IDX, WEEK_LABEL, WEEKS_ON_GOAL} from './data.js';
-import {state, weekOf, statusOf} from './state.js';
+import {state, weekOf, statusOf, timelineWeeks, TIMELINE_MAX_BACK} from './state.js';
 import {esc, cx, attr, fmtDate} from './utils.js';
 
 /* ---- tone helpers ----
@@ -27,7 +27,7 @@ export function toneAttr(person){ return toneStyle(person.tone); }
 export function initial(person){ return (person.name || '?').charAt(0).toUpperCase(); }
 
 /* ---- Button ----
-   {label, variant:'primary'|'accent'|'tint'|'danger'|'ghost'|'text', size:'lg', block,
+   {label, variant:'primary'|'action'|'danger'|'ghost'|'text', size:'lg', block,
     icon, iconSize, iconWeight, act, id, go, disabled, ariaLabel, type} */
 export function Button(o){
   o = o || {};
@@ -54,14 +54,14 @@ export function IconButton(o){
 /* ---- Avatar ---- person needs a name; colour comes from the surrounding --tone.
    With person.photo it shows the picture (from assets/avatars/), otherwise the
    initial on the tone colour. Decorative: the name is always written next to it.
-   {size:'lg', tone:true} tone:true sets --tone on the avatar itself. */
+   {size:'lg'|'sm', tone:true} tone:true sets --tone on the avatar itself. */
 export function photoUrl(person){
   return person.photo ? new URL('../assets/avatars/' + person.photo, import.meta.url).href : '';
 }
 export function Avatar(person, o){
   o = o || {};
   const photo = photoUrl(person);
-  return '<span class="' + cx('avatar', o.size === 'lg' && 'avatar--lg', photo && 'avatar--photo') + '"' +
+  return '<span class="' + cx('avatar', o.size === 'lg' && 'avatar--lg', o.size === 'sm' && 'avatar--sm', photo && 'avatar--photo') + '"' +
     (o.tone ? toneAttr(person) : '') + ' aria-hidden="true">' +
     (photo ? '<img class="avatar__img" src="' + esc(photo) + '" alt="" decoding="async">' : esc(initial(person))) + '</span>';
 }
@@ -92,7 +92,7 @@ export function Ring(person, size, stroke, labelSize){
     '" role="img" aria-label="' + esc(person.name + ': ' + done + ' of ' + n + ' workouts this week') + '">' + segs + label + '</svg>';
 }
 
-/* ---- Chip ---- {label, tone, ok, variant:'accent'|'accent-soft', remove:{act, id, label}} */
+/* ---- Chip ---- {label, tone, ok, remove:{act, id, label}} */
 export function Chip(o){
   const remove = o.remove
     ? '<button class="chip__remove" type="button"' + attr('data-act', o.remove.act) + attr('data-id', o.remove.id) +
@@ -107,14 +107,15 @@ export function Banner(o){
   return '<div class="' + cx('banner', o.trailing && 'banner--action', o.inactive && 'banner--inactive') + '"' + toneStyle(o.tone) + '><span>' + esc(o.text) + '</span>' + (o.trailing || '') + '</div>';
 }
 
-/* ---- ListItem ---- {tone, leading, title, titleDisplay, subtitle, trailing, go, goLabel}
+/* ---- ListItem ---- {tone, leading, title, titleDisplay, subtitle, extra, trailing, go, goLabel}
+   extra is HTML shown under the subtitle (a Meter).
    leading and trailing are HTML (an Avatar, a Button). With go, the leading
    + text part becomes one button that navigates there; trailing stays its own
    button beside it (never nested). */
 export function ListItem(o){
   const main = (o.leading || '') +
     '<div class="list-item__body"><span class="' + cx('list-item__title', o.titleDisplay && 'list-item__title--display') + '">' + esc(o.title) + '</span>' +
-    (o.subtitle ? '<span class="list-item__subtitle">' + esc(o.subtitle) + '</span>' : '') + '</div>';
+    (o.subtitle ? '<span class="list-item__subtitle">' + esc(o.subtitle) + '</span>' : '') + (o.extra || '') + '</div>';
   return '<div class="list-item"' + toneStyle(o.tone) + '>' +
     (o.go ? '<button class="list-item__link" type="button"' + attr('data-go', o.go) + attr('aria-label', o.goLabel) + '>' + main + '</button>' : main) +
     (o.trailing || '') + '</div>';
@@ -211,27 +212,27 @@ export function DeviceRow(device){
   }
   const trailing = state.connecting[device.id]
     ? Button({label:'Connecting', disabled:true})
-    : Button({label:'Connect', variant:'accent', icon:'plus', iconWeight:2.5, act:'connect', id:device.id, ariaLabel:'Connect ' + device.name});
+    : Button({label:'Connect', variant:'action', icon:'plus', iconWeight:2.5, act:'connect', id:device.id, ariaLabel:'Connect ' + device.name});
   return ListItem({title:device.name, titleDisplay:true, subtitle:'Nearby \u00b7 Ready to pair', trailing:trailing});
 }
 
 /* ---- WeekCard ---- ring + headline, seven day dots, three stats.
    mine = true shows the signed-in person's own wording and today marker.
    A paused person's card is greyed out (week-card--paused), even if the
-   goal was already hit before they paused. Blue tint is yours only: a
-   friend's card is white, with a green ring when their goal is hit, and
-   gray when paused. */
+   goal was already hit before they paused. Every card is white, with a
+   green ring when the goal is hit and gray when paused. */
 function Stat(value, label){
   return '<div class="stat"><b class="stat__value num">' + esc(value) + '</b><span class="stat__label">' + esc(label) + '</span></div>';
 }
 function headline(big, small){
   return '<span class="week-card__headline">' + esc(big) + '</span><span class="muted">' + esc(small) + '</span>';
 }
-/* Goal hit: the headline earns the yellow accent chip instead of a muted line */
+/* Goal hit: the headline earns a green chip instead of a muted line */
 function celebration(big, label){
-  return '<span class="week-card__headline">' + esc(big) + '</span>' + Chip({label:label, variant:'accent'});
+  return '<span class="week-card__headline">' + esc(big) + '</span>' + Chip({label:label, ok:true});
 }
-export function WeekCard(person, mine){
+/* The week in words, shared by the WeekCard and the Home note */
+function weekCopy(person, mine){
   const w = weekOf(person.id), left = person.goal - w.done, paused = !!person.paused;
   let copy;
   if (mine && paused){
@@ -245,6 +246,23 @@ export function WeekCard(person, mine){
   } else {
     copy = headline(statusOf(person.id).text, 'Goal: ' + person.goal + ' workouts a week');
   }
+  return copy;
+}
+
+/* ---- WeekNote ---- your week condensed, centred and with room around it:
+   the date range, the count (4/5) in large type, then what is left and the
+   day (or "Weekly goal hit" and its badge). No card. Sits above the circle on Home. */
+export function WeekNote(person){
+  const w = weekOf(person.id);
+  return '<section class="week-note" aria-label="Your week">' +
+    '<span class="eyebrow">' + WEEK_LABEL + '</span>' +
+    '<b class="week-note__count num">' + w.done + '<span>/' + person.goal + '</span></b>' +
+    '<div class="week-note__copy">' + weekCopy(person, true) + '</div></section>';
+}
+
+export function WeekCard(person, mine){
+  const w = weekOf(person.id), paused = !!person.paused;
+  const copy = weekCopy(person, mine);
 
   let days = '';
   for (let i = 0; i < 7; i++){
@@ -255,7 +273,7 @@ export function WeekCard(person, mine){
   }
 
   const hit = statusOf(person.id).kind === 'hit';
-  return '<section class="' + cx('card', mine && 'card--tint', 'week-card', !mine && 'week-card--friend', !mine && hit && 'week-card--hit', paused && 'week-card--paused') + '"' + toneAttr(person) + ' aria-label="Weekly stats' + (paused ? ', paused' : '') + '">' +
+  return '<section class="' + cx('week-card', hit && 'week-card--hit', paused && 'week-card--paused') + '"' + toneAttr(person) + ' aria-label="Weekly stats' + (paused ? ', paused' : '') + '">' +
     '<div class="week-card__top"><div class="week-card__ring">' + Ring(person, 80, 6, 24) + '</div>' +
     '<div class="week-card__copy"><span class="eyebrow">' + WEEK_LABEL + '</span>' + copy + '</div></div>' +
     '<div class="day-strip">' + days + '</div>' +
@@ -264,6 +282,62 @@ export function WeekCard(person, mine){
       Stat(w.kcal.toLocaleString('en-US'), 'calories') +
       Stat(mine ? WEEKS_ON_GOAL : w.done + ' of ' + person.goal, mine ? 'weeks on goal' : 'workouts') +
     '</div></section>';
+}
+
+/* ---- Meter ---- last five weeks as five small bars, for lists.
+   Each bar fills with workouts / goal: gray when short, solid ink when the
+   goal is hit. Dashed = paused, outlined = this week. */
+export function Meter(person){
+  const weeks = timelineWeeks(person.id, 0);
+  const words = [];
+  const bars = weeks.map(function(w){
+    if (!w) return '';
+    const fill = w.kind === 'paused' ? 0 : Math.min(w.done / w.goal, 1);
+    words.push(w.kind === 'hit' ? 'goal hit' : w.kind === 'paused' ? 'paused' : w.done + ' of ' + w.goal);
+    return '<i class="meter__week meter__week--' + w.kind + (w.current ? ' meter__week--current' : '') + '" style="--fill:' + fill + '"></i>';
+  }).join('');
+  return '<span class="meter" role="img" aria-label="' + esc('Last five weeks, oldest first: ' + words.join(', ')) + '">' + bars + '</span>';
+}
+
+/* ---- Timeline ---- a month of weeks, one cell per week with seven day segments.
+   Ink = a workout, track = none, a hit week sits on green, paused is dashed,
+   today is the one yellow mark. Older months by scrolling back. */
+const MONTH = {month:'short', day:'numeric'};
+export function Timeline(person){
+  const back = state.timelineBack, weeks = timelineWeeks(person.id, back);
+  const real = weeks.filter(Boolean);
+  const first = real[0], last = real[real.length - 1];
+  const range = first.start.toLocaleDateString('en-US', MONTH) + ' to ' +
+    new Date(last.start.getFullYear(), last.start.getMonth(), last.start.getDate() + 6).toLocaleDateString('en-US', MONTH);
+  const hits = real.filter(function(w){ return w.kind === 'hit'; }).length;
+
+  const cells = weeks.map(function(w){
+    if (!w) return '<div class="tl-week tl-week--none" aria-hidden="true"></div>';
+    let segs = '';
+    for (let i = 0; i < 7; i++){
+      const cls = w.current && i === w.todayIdx ? 'now' : w.current && i > w.todayIdx ? 'later' : w.days[i] && w.kind !== 'paused' ? 'on' : '';
+      segs += '<i' + (cls ? ' class="' + cls + '"' : '') + '></i>';
+    }
+    const label = 'Week of ' + w.start.toLocaleDateString('en-US', MONTH) + ': ' + (w.kind === 'paused' ? 'paused' : w.done + ' of ' + w.goal + ' workouts' + (w.kind === 'hit' ? ', goal hit' : ''));
+    return '<div class="tl-week tl-week--' + w.kind + (w.current ? ' tl-week--current' : '') + '" role="img" aria-label="' + esc(label) + '">' + segs + '</div>';
+  }).join('');
+
+  const labels = weeks.map(function(w){
+    return '<span>' + (w ? w.start.toLocaleDateString('en-US', MONTH) : '') + '</span>';
+  }).join('');
+
+  const nav = '<div class="timeline__nav">' +
+      IconButton({icon:'back', iconSize:16, act:'tlback', ariaLabel:'Earlier month', disabled:back >= TIMELINE_MAX_BACK}) +
+      IconButton({icon:'chevron', iconSize:16, act:'tlforward', ariaLabel:'Later month', disabled:back === 0}) +
+    '</div>';
+
+  return '<section class="timeline" aria-label="Consistency, ' + esc(range) + '">' +
+    '<div class="row"><div class="timeline__head"><span class="eyebrow">Consistency</span><b class="num">' + esc(range) + '</b></div>' +
+    nav + '</div>' +
+    '<div class="timeline__grid">' + cells + '</div>' +
+    '<div class="timeline__labels num" aria-hidden="true">' + labels + '</div>' +
+    '<p class="timeline__summary num">' + hits + ' of ' + real.length + ' weeks on goal</p>' +
+  '</section>';
 }
 
 /* ---- WorkoutCard ---- tap to expand details; friends' workouts can be cheered */

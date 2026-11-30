@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Crew Week · Page compositions
+   OurPace · Page compositions
    Larger patterns built out of the component library. Each block belongs to
    one screen (or is the signature pattern of the app, like the week card).
 
@@ -9,8 +9,8 @@
    ========================================================================== */
 
 /* ---- Week card: ring + headline, seven day dots, three stats ----
-   Sits on surface-tint (the 30%). Done days fill with the person's --tone. */
-.week-card{display:flex;flex-direction:column;gap:var(--space-16)}
+   White. Done days are ink with a white check; today is yellow; a hit week turns the ring green. */
+.week-card{display:flex;flex-direction:column;gap:var(--space-16);padding-top:var(--space-16);border-top:var(--border-width) solid var(--color-border)}
 .week-card__top{display:flex;align-items:center;gap:var(--space-16)}
 .week-card__ring{flex:none}
 .week-card__copy{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-8);min-width:0}
@@ -22,18 +22,9 @@
   line-height:var(--leading-snug);
 }
 
-/* Friend's card: colour means status, not identity (blue is yours only).
-   Always white; when their goal is hit the ring turns green. Day dots: filled with the
-   friend colour plus a dark check when done, an empty outlined circle when
-   not. The check carries the meaning (about 15:1), so the soft fill is fine. */
-.week-card--friend{background:var(--color-surface-raised)}
-.week-card--friend .stat{border-left-color:var(--color-border)}
-.week-card--friend .day__dot{background:transparent;border-color:var(--color-border)}
-.week-card--friend .day__dot--done{background:var(--tone);border-color:transparent;color:var(--color-on-tone)}
 .week-card--hit .ring__seg--on{stroke:var(--color-success-ring)}
 
-/* Paused: same layout, greyed out like a paused crew tile */
-.week-card--paused{background:var(--color-surface-inactive)}
+/* Paused: same layout, greyed out */
 .week-card--paused .week-card__headline,
 .week-card--paused .stat__value,
 .week-card--paused .ring text{color:var(--color-text-muted);fill:var(--color-text-muted)}
@@ -47,45 +38,83 @@
 .day{display:flex;flex-direction:column;align-items:center;gap:var(--space-8);font-size:var(--text-xs);font-weight:var(--weight-semibold);color:var(--color-text-muted)}
 .day--today{color:var(--color-text)}
 .day__dot{width:100%;max-width:var(--size-day-dot);aspect-ratio:1;border-radius:50%;border:var(--border-width-avatar) solid transparent;background:var(--color-surface-raised);display:grid;place-items:center}
-.day__dot--done{background:var(--tone,var(--color-selected));color:var(--color-on-tone)}
-.day__dot--today{border-color:var(--color-text);border-style:dashed}
+.day__dot{border-color:var(--color-border)}
+.day__dot--done{background:var(--color-text);border-color:var(--color-text);color:var(--color-surface-raised)}
+.day__dot--today{background:var(--color-accent);border-color:var(--color-accent)}   /* now */
+.day__dot--done.day__dot--today{background:var(--color-text);border-color:var(--color-accent)}
 
 .stat-grid{display:grid;grid-template-columns:repeat(3,1fr)}
-.stat{display:flex;flex-direction:column;gap:0;padding-left:var(--space-16);border-left:var(--border-width-strong) solid var(--color-selected)}
+.stat{display:flex;flex-direction:column;gap:0;padding-left:var(--space-16);border-left:var(--border-width-strong) solid var(--color-border)}
 .stat:first-child{padding-left:0;border-left:0}
 .stat__value{font-family:var(--font-display);font-size:var(--display-xs);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-snug)}
 .stat__label{font-size:var(--text-sm);color:var(--color-text-muted)}
 
-/* ---- Crew tiles ----
-   Name on top, ring beside the status. Background says how the week is going:
-   raised (in progress) · --hit surface-celebrate · --paused surface-inactive
-   (greyed out: muted name and status, dotted ring) */
-.tile-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-8)}
-.tile{
+/* ---- Timeline ----
+   A month of weeks. No card: it sits on the page, grouped by a hairline above.
+   Ink = workout, track = none, green wash = goal hit, dashed = paused,
+   yellow = today (the only yellow here). */
+.timeline{display:flex;flex-direction:column;gap:var(--space-8);padding-top:var(--space-16);border-top:var(--border-width) solid var(--color-border)}
+.timeline__head{display:flex;flex-direction:column}
+.timeline__head b{font-family:var(--font-display);font-size:var(--display-xs);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-snug)}
+.timeline__nav{display:flex;gap:var(--space-8)}
+.timeline__grid,.timeline__labels{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--space-8)}
+.timeline__labels{font-size:var(--text-xs);color:var(--color-text-subtle)}
+.timeline__summary{font-size:var(--text-sm);color:var(--color-text-muted)}
+.tl-week{
+  display:grid;grid-template-columns:repeat(7,1fr);gap:var(--gap-tick);
+  height:var(--space-32);
+  padding:var(--pad-tick);
+  border:var(--border-width) solid var(--color-border);
+  border-radius:var(--radius-sm);
   background:var(--color-surface-raised);
-  border:var(--border-width-strong) solid transparent;
-  border-radius:var(--radius-lg);
-  padding:var(--space-16);
-  display:flex;
-  flex-direction:column;
-  gap:var(--space-8);
-  min-width:0;
-  transition:transform var(--duration-fast) var(--ease),border-color var(--duration-fast) var(--ease);
 }
-.tile--hit{background:var(--color-surface-celebrate)}
-.tile--hit .tile__status{color:var(--color-text)}
-.tile--hit .ring__total{fill:var(--color-text)}   /* text-muted is 4.47:1 on green; weight carries the hierarchy */
-.tile--paused{background:var(--color-surface-inactive)}
-.tile--paused .tile__name,.tile--paused .tile__status b{color:var(--color-text-muted)}
-.tile--paused .ring text{fill:var(--color-text-muted)}
-.tile:hover{border-color:var(--color-text-subtle)}
-.tile:active{transform:scale(.98)}
-.tile__name{font-family:var(--font-display);font-size:var(--display-xs);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-snug);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tile__body{display:flex;align-items:center;gap:var(--space-16)}
-.tile__ring{flex:none}
-.tile__status{display:flex;flex-direction:column;gap:0;min-width:0;font-size:var(--text-sm);color:var(--color-text-muted)}
-.tile__status b{color:var(--color-text);font-weight:var(--weight-semibold)}
-.tile__status--hit b{color:var(--color-success)}
+.tl-week i{background:var(--color-track);border-radius:1px}
+.tl-week i.on{background:var(--color-text)}
+.tl-week i.now{background:var(--color-accent)}
+.tl-week i.later{background:transparent;box-shadow:inset 0 0 0 var(--border-width) var(--color-border)}
+.tl-week--hit{background:var(--color-surface-celebrate);border-color:var(--color-surface-celebrate)}
+.tl-week--hit i:not(.on):not(.now){background:color-mix(in srgb,var(--color-text) 12%,var(--color-surface-celebrate))}
+.tl-week--paused{border-style:dashed;background:var(--color-surface-inactive)}
+.tl-week--current{border-color:var(--color-text)}
+.tl-week--none{border-style:dashed;background:transparent}
+
+/* ---- Week note (Home): the count in large type, the words beside it ---- */
+.week-note{display:flex;flex-direction:column;align-items:center;gap:var(--space-8);padding:var(--space-24) 0;text-align:center}
+.week-note__copy{display:flex;flex-direction:column;align-items:center;gap:var(--space-8)}
+.week-note__count{flex:none;font-family:var(--font-display);font-size:var(--display-xl);font-weight:var(--weight-bold);letter-spacing:var(--tracking-tight);line-height:var(--leading-tight)}
+.week-note__count span{color:var(--color-text-muted)}
+
+/* ---- Circle grid (Home) ----
+   Everyone's week in one table: avatar, name, seven day cells, count. Ruled, not
+   boxed. Ink = a workout, outline = to come, dashed = paused; yellow marks today on
+   the header and on your own empty cell only. A hit goal turns the count green. */
+.circle-grid{display:flex;flex-direction:column}
+.circle-head,.circle-row{display:flex;align-items:center;gap:var(--space-8);min-width:0}
+.circle-head{padding-bottom:var(--space-8)}
+.circle-head::before{content:"";flex:none;width:calc(var(--size-avatar-sm) + var(--space-8) + var(--circle-name))}   /* line up with the day cells */
+.circle-head::after{content:"";flex:none;width:var(--circle-count)}
+.circle-head__days,.circle-row__days{flex:1;min-width:0;display:grid;grid-template-columns:repeat(7,1fr);gap:var(--space-8)}
+.circle-head__days{font-size:var(--text-xs);font-weight:var(--weight-semibold);color:var(--color-text-muted);text-align:center}
+.circle-head__days .now{color:var(--color-text);background:var(--color-accent);border-radius:var(--radius-sm)}   /* today, marked once */
+.circle-row{--circle-name:calc(var(--space-32) * 2);width:100%;padding:var(--space-8) 0;border-top:var(--border-width) solid var(--color-border);text-align:left}
+.circle-grid{--circle-name:calc(var(--space-32) * 2);--circle-count:calc(var(--space-24) * 2)}
+.circle-row:last-child{border-bottom:var(--border-width) solid var(--color-border)}
+.circle-row__name{flex:none;width:var(--circle-name);font-weight:var(--weight-semibold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.circle-row:hover .circle-row__name{text-decoration:underline}
+.circle-row--paused .circle-row__name{color:var(--color-text-muted)}
+.circle-row__days i{display:block;aspect-ratio:1;border-radius:var(--radius-sm);background:var(--color-track)}
+.circle-row__days i.on{background:var(--color-text)}
+.circle-row__days i.now{background:var(--color-accent)}
+.circle-row__days i.later{background:transparent;box-shadow:inset 0 0 0 var(--border-width) var(--color-border)}
+.circle-row__days i.paused{background:transparent;box-shadow:inset 0 0 0 var(--border-width) var(--color-border)}
+.circle-row__count{flex:none;width:var(--circle-count);text-align:right;font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--color-text-muted)}
+.circle-row__hit{color:var(--color-text);background:var(--color-surface-celebrate);border-radius:var(--radius-sm);padding:0 var(--space-8);font-weight:var(--weight-semibold)}
+.meter{display:inline-flex;align-items:flex-end;gap:var(--space-8);flex:none}
+.meter__week{position:relative;display:block;width:var(--space-16);height:var(--space-24);background:var(--color-track);border-radius:var(--radius-sm);overflow:hidden}
+.meter__week::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--fill) * 100%);background:var(--color-text-subtle)}   /* partial week: gray */
+.meter__week--hit::after{background:var(--color-text)}   /* goal hit: solid ink */
+.meter__week--paused{background:transparent;box-shadow:inset 0 0 0 var(--border-width) var(--color-text-subtle)}
+.meter__week--current{box-shadow:inset 0 0 0 var(--border-width-strong) var(--color-text)}
 
 /* ---- Profile ---- */
 .top-bar{display:flex;align-items:center;gap:var(--space-8);margin:calc(-1 * var(--space-8)) 0}
@@ -110,7 +139,6 @@
 .workout{
   background:var(--color-surface-raised);
   border:0;
-  border-left:var(--border-width-accent) solid var(--tone);
   border-radius:var(--radius-xl);
   padding:var(--space-16);
   display:flex;
@@ -161,7 +189,7 @@ select.input{appearance:auto;cursor:pointer}
 .caption{text-align:center;font-weight:var(--weight-semibold)}
 .points{display:flex;flex-direction:column;gap:var(--space-8);font-size:var(--text-md);color:var(--color-text-muted)}
 .points p{display:flex;gap:var(--space-8)}
-.points p::before{content:"";width:var(--size-bullet);height:var(--size-bullet);border-radius:50%;background:var(--color-selected);margin-top:var(--space-8);flex:none}
+.points p::before{content:"";width:var(--size-bullet);height:var(--size-bullet);border-radius:50%;background:var(--color-text);margin-top:var(--space-8);flex:none}
 
 .recap{display:flex;flex-direction:column}
 .recap div{display:flex;justify-content:space-between;gap:var(--space-16);padding:var(--space-16) 0;border-bottom:var(--border-width) solid var(--color-border)}

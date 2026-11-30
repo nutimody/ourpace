@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crew Week · Design system</title>
+<title>OurPace · Design system</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles/tokens.css">
 <link rel="stylesheet" href="../styles/base.css">
@@ -26,22 +26,21 @@
   .sw b{color:var(--color-text);font-weight:var(--weight-semibold);font-size:var(--text-sm)}
   .row-demo{display:flex;align-items:baseline;gap:var(--space-16);width:100%;border-bottom:var(--border-width) solid var(--color-border);padding-bottom:var(--space-8)}
   .row-demo small{width:160px;flex:none;color:var(--color-text-muted)}
-  .bar{background:var(--color-accent);height:var(--space-8);border-radius:3px}
+  .bar{background:var(--color-text);height:var(--space-8);border-radius:3px}
   #theme{align-self:flex-end}
 </style>
 </head>
 <body>
 <div class="doc">
   <header>
-    <div class="page-header"><span class="eyebrow">Crew Week</span><h1 class="h1">Design system</h1>
+    <div class="page-header"><span class="eyebrow">OurPace</span><h1 class="h1">Design system</h1>
       <p class="muted">Tokens and components, rendered live from <code>styles/</code> and <code>src/components.js</code>.</p></div>
     <button class="button button--ghost" id="theme" type="button">Toggle dark</button>
   </header>
 
   <section><h2>Palette</h2><p class="muted">The raw brand colours. Only <code>styles/tokens.css</code> reads these; components use the semantic roles below.</p><div class="demo"><div class="grid" id="palette"></div></div></section>
-  <section><h2>Colour roles · 60-30-10</h2><p class="muted"><b>60</b> neutral surfaces and ink text. <b>30</b> pastel tints: blue for the week card and selection, green for goal hit. <b>10</b> yellow accent for calls to action and celebration.</p>
-    <div class="demo demo--col" style="max-width:none"><span class="eyebrow">60 · Neutral</span><div class="grid" id="c60"></div><span class="eyebrow">30 · Tint</span><div class="grid" id="c30"></div><span class="eyebrow">10 · Accent</span><div class="grid" id="c10"></div><span class="eyebrow">Lines &amp; meaning</span><div class="grid" id="cmeta"></div></div></section>
-  <section><h2>People</h2><p class="muted">Colour means a role, not a person: <b>you</b> are blue, <b>every friend</b> is cream. Set as <code>--tone</code> on a parent so avatars, day dots, chips and workout edges pick it up. Status has its own colours (green goal hit, gray paused).</p><div class="demo"><div class="grid" id="people"></div></div></section>
+  <section><h2>Colour roles</h2><p class="muted">Every colour means one thing; if it doesn't, it's ink. <b>Ink</b> is what happened and what you read. <b>Blue</b> means you can act or it's selected. <b>Yellow</b> means now (today, the current week), never a button. <b>Green</b> means goal hit. <b>Gray</b> means paused. <b>Red</b> means destructive. A person is a photo, not a colour.</p>
+    <div class="demo demo--col" style="max-width:none"><span class="eyebrow">Surfaces &amp; text</span><div class="grid" id="c60"></div><span class="eyebrow">Meaning</span><div class="grid" id="c30"></div><span class="eyebrow">Lines</span><div class="grid" id="cmeta"></div></div></section>
   <section><h2>Type</h2><div class="demo" id="type"></div></section>
   <section><h2>Space &amp; radius</h2><div class="demo"><div class="grid" id="space" style="grid-template-columns:1fr"></div><div class="grid" id="radius"></div></div></section>
 
@@ -55,26 +54,27 @@
   <section><h2>SearchField</h2><p class="muted">Native search input with a leading icon. Not used in the app right now; kept for future lists.</p><div class="demo demo--col demo--bg" id="search"></div></section>
   <section><h2>ListItem &amp; DeviceRow</h2><div class="demo demo--col demo--bg" id="lists"></div></section>
   <section><h2>ProgressBar &amp; PageHeader</h2><div class="demo demo--col" id="misc"></div></section>
-  <section><h2>CrewTile</h2><p class="muted">Raised while in progress, <code>surface-celebrate</code> when the goal is hit, <code>surface-inactive</code> (greyed out) when paused.</p><div class="demo demo--col demo--bg"><div class="tile-grid" id="tiles"></div></div></section>
+  <section><h2>Circle grid</h2><p class="muted">The circle's week in one table: a row per person (you first), a column per day. Ink is a workout, outline is still to come, dashed is paused; yellow marks today once, on the column header and on your own empty cell; the count turns green when the goal is hit. Used on Home.</p><div class="demo demo--col demo--bg"><div id="tiles"></div></div></section>
+  <section><h2>Meter</h2><p class="muted">The last five weeks as five bars (fill = workouts / goal: gray when short, solid ink when the goal is hit; dashed = paused; outlined = this week). Used on the Crew page.</p><div class="demo demo--col demo--bg"><div id="meters" style="display:flex;gap:var(--space-16)"></div></div></section>
+  <section><h2>Timeline</h2><p class="muted">A month of weeks, one cell per week, seven day segments. Ink is a workout, a green wash is a goal-hit week, dashed is paused, yellow is today. Arrows scroll back one month at a time. Used on your own profile.</p><div class="demo demo--col demo--bg" id="timeline"></div></section>
+  <section><h2>WeekNote</h2><p class="muted">Your week in a few words, no card: the count, the date range, what is left, and the day. Used above the circle on Home.</p><div class="demo demo--col demo--bg" id="weeknote"></div></section>
   <section><h2>WeekCard</h2><div class="demo demo--col demo--bg" id="weekcards"></div></section>
   <section><h2>WorkoutCard</h2><div class="demo demo--col demo--bg" id="workouts"></div></section>
 </div>
 
 <script type="module">
 import {PEOPLE, WORKOUTS, CREW, DEVICE_LIST} from '../src/data.js';
-import {Button, IconButton, Avatar, Ring, Chip, Banner, ListItem, ProgressBar, Stepper, PageHeader, DeviceRow, WeekCard, WorkoutCard, SearchField, Option, MenuRow, SwitchRow, toneAttr} from '../src/components.js';
-import {CrewTile} from '../src/pages/home.js';
+import {Button, IconButton, Avatar, Ring, Chip, Banner, Meter, ListItem, ProgressBar, Stepper, PageHeader, DeviceRow, WeekCard, Timeline, WeekNote, WorkoutCard, SearchField, Option, MenuRow, SwitchRow, toneAttr} from '../src/components.js';
+import {CircleWeek} from '../src/pages/home.js';
 import {TabBar} from '../src/router.js';
 const $ = s => document.querySelector(s);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const sw = (n) => '<div class="sw"><i style="background:var(' + n + ')"></i><b>' + n.replace('--color-','').replace('--palette-','') + '</b><span data-v="' + n + '"></span></div>';
 
-$('#palette').innerHTML = ['white','ink','gray-600','gray-500','blue-50','blue-200','green-200','pink-200','cream-100','yellow-200','yellow-400','red-600'].map(n => sw('--palette-' + n)).join('');
+$('#palette').innerHTML = ['white','ink','gray-600','gray-500','blue-200','green-200','yellow-400','red-600'].map(n => sw('--palette-' + n)).join('');
 $('#c60').innerHTML = ['surface','surface-raised','surface-inverse','surface-inactive','text','text-muted','text-subtle'].map(n => sw('--color-' + n)).join('');
-$('#c30').innerHTML = ['surface-tint','selected','surface-celebrate'].map(n => sw('--color-' + n)).join('');
-$('#c10').innerHTML = ['accent','accent-soft'].map(n => sw('--color-' + n)).join('');
-$('#cmeta').innerHTML = ['border','track','focus','ring','success','cheer','on-tone'].map(n => sw('--color-' + n)).join('');
-$('#people').innerHTML = ['--color-person-me','--color-person-friend'].map(sw).join('');
+$('#c30').innerHTML = ['action','selected','accent','surface-celebrate','success-ring','surface-inactive','danger'].map(n => sw('--color-' + n)).join('');
+$('#cmeta').innerHTML = ['border','track','focus','ring','success','on-tone'].map(n => sw('--color-' + n)).join('');
 /* Show each token as the colour it resolves to (tokens reference the palette, so the raw value is a var()). */
 function resolved(n){ const i = document.createElement('i'); i.style.color = 'var(' + n + ')'; document.body.appendChild(i); const c = getComputedStyle(i).color; i.remove();
   const m = c.match(/^color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)/);
@@ -89,11 +89,11 @@ $('#type').innerHTML = [
 ].map(([n,v,s]) => '<div class="row-demo"><small>' + n + ' · ' + css(v) + '</small><span style="font-size:var(' + v + ');font-family:var(' + (n.startsWith('display') ? '--font-display' : '--font-body') + ');font-weight:' + (n.startsWith('display') ? 800 : 400) + '">' + s + '</span></div>').join('');
 
 $('#space').innerHTML = [8,16,24,32].map(n => '<div class="row-demo"><small>--space-' + n + '</small><div class="bar" style="width:var(--space-' + n + ')"></div></div>').join('');
-$('#radius').innerHTML = ['sm','md','lg','xl','2xl','sheet','pill'].map(n => '<div class="sw"><i style="border-radius:var(--radius-' + n + ');background:var(--color-surface)"></i><b>radius-' + n + '</b></div>').join('');
+$('#radius').innerHTML = ['sm','md','lg','xl','2xl','sheet','pill','round'].map(n => '<div class="sw"><i style="border-radius:var(--radius-' + n + ');background:var(--color-surface)"></i><b>radius-' + n + '</b></div>').join('');
 
-$('#buttons').innerHTML = ['primary','accent','tint','danger','ghost','text'].map(v =>
+$('#buttons').innerHTML = ['primary','action','danger','ghost','text'].map(v =>
   Button({label:v, variant:v}) + Button({label:'disabled', variant:v, disabled:true})
-).join('') + Button({label:'With icon', variant:'accent', icon:'plus'}) + Button({label:'Large (lg)', variant:'accent', size:'lg'}) + Button({label:'Block', block:true});
+).join('') + Button({label:'With icon', variant:'action', icon:'plus'}) + Button({label:'Large (lg)', variant:'action', size:'lg'}) + Button({label:'Block', block:true});
 
 $('#icons').innerHTML = ['home','crew','devices','me','back','down','check','plus','minus','close','heart','bell','search','settings'].map(n => IconButton({icon:n, ariaLabel:n})).join('') +
   Stepper({value:4, min:1, max:7, minusLabel:'Fewer', plusLabel:'More'}) + Stepper({value:1, min:1, max:7, minusLabel:'Fewer', plusLabel:'More'});
@@ -101,10 +101,10 @@ $('#icons').innerHTML = ['home','crew','devices','me','back','down','check','plu
 $('#rings').innerHTML = Object.values(PEOPLE).map(p => '<span' + toneAttr(p) + '>' + Avatar(p) + '</span><span' + toneAttr(p) + '>' + Avatar(p, {size:'lg'}) + '</span>').join('') +
   Object.values(PEOPLE).map(p => Ring(p, 96, 10, 32)).join('');
 
-$('#chips').innerHTML = '<div class="button-row">' + Chip({label:'Garmin'}) + Chip({label:'Synced', ok:true}) + Chip({label:'Nice work!', variant:'accent'}) + Chip({label:'6-week streak', variant:'accent-soft'}) + Chip({label:'Maya', tone:'--color-person-friend', remove:{act:'x', id:'maya', label:'Remove Maya'}}) + '</div>' +
+$('#chips').innerHTML = '<div class="button-row">' + Chip({label:'Garmin'}) + Chip({label:'Synced', ok:true}) + Chip({label:'Nice work!', ok:true}) + Chip({label:'6-week streak'}) + Chip({label:'Maya', tone:'--color-person-friend', remove:{act:'x', id:'maya', label:'Remove Maya'}}) + '</div>' +
   Banner({text:'Connect a device so your workouts count.'}) +
   Banner({text:'Sam is paused this week.', inactive:true}) +
-  Banner({text:'Dave has not moved today.', tone:'--color-person-friend', trailing:Button({label:'Nudge', variant:'accent'})});
+  Banner({text:'Dave has not moved today.', tone:'--color-person-friend', trailing:Button({label:'Nudge', variant:'action'})});
 
 $('#menurows').innerHTML = '<div class="card menu-list">' + MenuRow({title:'Personal details', hint:'Your name', go:'settings-profile'}) +
   SwitchRow({title:'Workout reminders', hint:'A little push to get moving', checked:true, toggle:'demo'}) +
@@ -120,12 +120,15 @@ $('#lists').innerHTML = ListItem({tone:'--color-person-friend', leading:Avatar(P
 
 $('#misc').innerHTML = ProgressBar({steps:5, current:0}) + ProgressBar({steps:5, current:2}) + ProgressBar({steps:5, current:4}) +
   PageHeader({eyebrow:'Sunday, Nov 29', title:'Good evening', lead:'Here is how your crew is doing.'}) +
-  PageHeader({eyebrow:'Sunday, Nov 29', title:'Your week', badge:Chip({label:'6-week streak', variant:'accent-soft'})});
+  PageHeader({eyebrow:'Sunday, Nov 29', title:'Your week', badge:Chip({label:'6-week streak'})});
 
 $('#tabbar').innerHTML = ['home','crew','me'].map(id => '<nav class="tab-bar" style="margin:0">' + TabBar(id) + '</nav>').join('');
 
-$('#tiles').innerHTML = CREW.map(id => CrewTile(PEOPLE[id])).join('');
+$('#tiles').innerHTML = CircleWeek();
+$('#meters').innerHTML = CREW.map(id => Meter(PEOPLE[id])).join('');
 
+$('#timeline').innerHTML = Timeline(PEOPLE.me) + Timeline(PEOPLE.sam);
+$('#weeknote').innerHTML = WeekNote(PEOPLE.me);
 $('#weekcards').innerHTML = '<p class="eyebrow">Mine</p>' + WeekCard(PEOPLE.me, true) + '<p class="eyebrow">A friend</p>' + WeekCard(PEOPLE.maya, false) + '<p class="eyebrow">Paused</p>' + WeekCard(PEOPLE.sam, false);
 
 $('#workouts').innerHTML = WORKOUTS.filter(w => w.week === 'this' && w.who === 'maya').slice(0,2).map(w => WorkoutCard(w, false)).join('') +

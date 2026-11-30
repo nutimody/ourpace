@@ -2,7 +2,7 @@
    State · what the user has done, saved to localStorage, plus the selectors
    that derive week totals and goal status from the data.
    ========================================================================== */
-import {PEOPLE, CREW, DEVICE_LIST, WORKOUTS, DEFAULT_NAME} from './data.js';
+import {PEOPLE, CREW, DEVICE_LIST, WORKOUTS, DEFAULT_NAME, HISTORY, WEEKS_SHOWN, WEEK_YEAR, WEEK_MONTH, WEEK_START_DAY, TODAY_IDX} from './data.js';
 
 /* v3: earlier versions saved the default name and goal on every action, so a
    stale default could override data.js. Now only values the user chose are saved. */
@@ -21,7 +21,8 @@ export const state = {
   open: {},                      /* workoutId -> expanded (not saved) */
   connecting: {},                /* deviceId -> in progress (not saved) */
   prefs: loadPrefs(saved.prefs), /* Settings page choices */
-  manual: []                     /* workouts you logged by hand (saved, merged into WORKOUTS) */
+  manual: [],                    /* workouts you logged by hand (saved, merged into WORKOUTS) */
+  timelineBack: 0                /* months scrolled back on the timeline (not saved) */
 };
 
 /* ---- manual workouts ----
@@ -113,6 +114,40 @@ export function weekOf(pid){
     mins: list.reduce(function(a, w){ return a + w.mins; }, 0),
     kcal: list.reduce(function(a, w){ return a + w.kcal; }, 0)
   };
+}
+
+/* ---- timeline ----
+   One month (WEEKS_SHOWN weeks) at a time, oldest first. n = weeks back from
+   this week. Weeks with no data come back as null. */
+const OLDEST_N = HISTORY.me.length + 1;   /* furthest week back we have */
+export const TIMELINE_MAX_BACK = Math.ceil((OLDEST_N + 1) / WEEKS_SHOWN) - 1;
+function daysOfWeek(pid, n){
+  if (n === 0) return weekOf(pid).days;
+  if (n === 1){
+    const d = {};
+    WORKOUTS.forEach(function(w){ if (w.who === pid && w.week === 'last') d[w.d] = true; });
+    return d;
+  }
+  const row = (HISTORY[pid] || [])[n - 2];
+  if (!row) return null;
+  const d = {};
+  row.split('').forEach(function(c, i){ if (c === '1') d[i] = true; });
+  return d;
+}
+export function timelineWeeks(pid, back){
+  const p = PEOPLE[pid], out = [];
+  for (let k = WEEKS_SHOWN - 1; k >= 0; k--){
+    const n = back * WEEKS_SHOWN + k, days = daysOfWeek(pid, n);
+    if (!days){ out.push(null); continue; }
+    const done = Object.keys(days).length;
+    out.push({
+      n: n, days: days, done: done, goal: p.goal,
+      start: new Date(WEEK_YEAR, WEEK_MONTH, WEEK_START_DAY.this - 7 * n),
+      kind: n === 0 && p.paused && done < p.goal ? 'paused' : done >= p.goal ? 'hit' : 'missed',
+      current: n === 0, todayIdx: n === 0 ? TODAY_IDX : -1
+    });
+  }
+  return out;
 }
 
 /* kind: 'hit' | 'behind' | 'paused' */
