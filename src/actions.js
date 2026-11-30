@@ -11,7 +11,7 @@ import {render} from './router.js';
 import {toast, openSheet, closeSheet} from './ui.js';
 import {ob, STEPS, GOAL_MIN, GOAL_MAX, inviteLink, resetOnboarding} from './pages/onboarding.js';
 import {DeviceListItems} from './pages/devices.js';
-import {draft, isDirty} from './pages/settings.js';
+import {draft} from './pages/settings.js';
 import {Button} from './components.js';
 import {$, esc} from './utils.js';
 
@@ -126,13 +126,6 @@ function setPref(input){
   }
   else if (key.indexOf('share.') === 0) p.share[key.slice(6)] = input.checked;
   else p[key] = input.checked;
-  syncSave();
-}
-
-/* Save is only enabled when the draft differs from what is saved */
-function syncSave(){
-  const btn = $('[data-act="savesettings"]');
-  if (btn) btn.disabled = !isDirty();
 }
 
 function addInvite(){
@@ -161,8 +154,8 @@ export function bindEvents(){
   });
 
   document.addEventListener('input', function(e){
-    if (e.target.id === 'set-name'){ draft.name = e.target.value; syncSave(); }
-    if (e.target.id === 'set-reminder-time'){ draft.prefs.reminderTime = e.target.value || '08:00'; syncSave(); }
+    if (e.target.id === 'set-name') draft.name = e.target.value;
+    if (e.target.id === 'set-reminder-time') draft.prefs.reminderTime = e.target.value || '08:00';
     if (e.target.id === 'device-search'){
       state.deviceQuery = e.target.value;
       const list = $('#device-list');

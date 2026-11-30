@@ -23,8 +23,6 @@ export let draft = saved();
 /* Called by the router when you arrive on Settings from another page */
 export function resetDraft(){ draft = saved(); }
 
-export function isDirty(){ return JSON.stringify(draft) !== JSON.stringify(saved()); }
-
 /* ---- page ---- */
 function Group(id, title, body, role){
   return '<section class="settings-group" aria-labelledby="' + id + '"><h2 class="h2" id="' + id + '">' + title + '</h2>' +
@@ -63,7 +61,8 @@ export function SettingsPage(){
     return Option({label:f.label, checked:p.share[f.id], pref:'share.' + f.id});
   }).join(''));
 
-  const save = '<div class="cta-dock">' + Button({label:'Save', variant:'accent', block:true, act:'savesettings', disabled:!isDirty()}) + '</div>';
+  /* Always the solid primary CTA; saving with no changes just returns to Me */
+  const save = '<div class="cta-dock">' + Button({label:'Save', variant:'accent', block:true, act:'savesettings'}) + '</div>';
 
   return back + '<header class="page-header"><h1 class="h1">Settings</h1></header>' +
     goal + name + reminders + nudges + share + save;
