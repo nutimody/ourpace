@@ -43,7 +43,7 @@ export function Button(o){
 
 /* ---- IconButton ---- {icon, act, id, ariaLabel, disabled} */
 export function IconButton(o){
-  return '<button class="icon-button" type="button"' + attr('data-act', o.act) + attr('data-id', o.id) +
+  return '<button class="button button--ghost button--icon" type="button"' + attr('data-act', o.act) + attr('data-id', o.id) +
     attr('aria-label', o.ariaLabel) + (o.disabled ? ' disabled' : '') + '>' + icon(o.icon, 24) + '</button>';
 }
 
@@ -217,7 +217,7 @@ export function WorkoutCard(w, mine){
 
   const cheer = mine
     ? '<span class="workout__cheers">' + count + ' cheers</span>'
-    : '<button class="' + cx('cheer-button', cheered && 'cheer-button--on') + '" type="button" data-act="cheer"' + attr('data-id', w.id) +
+    : '<button class="' + cx('button', 'button--ghost', 'cheer-button', cheered && 'cheer-button--on') + '" type="button" data-act="cheer"' + attr('data-id', w.id) +
       ' aria-pressed="' + cheered + '" aria-label="Cheer this workout">' + icon('heart', 16) + '<span class="num">' + count + '</span></button>';
 
   return '<article class="' + cx('workout', open && 'workout--open') + '"' + toneAttr(person) + '>' +

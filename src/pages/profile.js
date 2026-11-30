@@ -1,7 +1,6 @@
 /* Profile · a person's week and workout feed. Serves both "Me" and a friend. */
 import {PEOPLE, WORKOUTS} from '../data.js';
 import {statusOf, weekOf} from '../state.js';
-import {icon} from '../icons.js';
 import {Avatar, Banner, Button, WeekCard, WorkoutCard, toneAttr} from '../components.js';
 import {esc} from '../utils.js';
 
@@ -18,7 +17,7 @@ export function ProfilePage(pid){
   const p = PEOPLE[pid], mine = pid === 'me', s = statusOf(pid), hit = s.kind === 'hit';
 
   const back = mine ? '' :
-    '<div class="top-bar"><button class="back-button" type="button" data-go="home" aria-label="Back to home">' + icon('back', 24) + 'Home</button></div>';
+    '<div class="top-bar">' + Button({label:'Home', variant:'text', icon:'back', iconSize:24, go:'home', ariaLabel:'Back to home'}) + '</div>';
 
   const identity = '<header class="identity"' + toneAttr(p) + '>' + Avatar(p, {size:'lg'}) +
     '<div class="identity__meta"><h1 class="h1">' + esc(p.name) + '</h1>' +

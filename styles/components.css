@@ -6,14 +6,17 @@
    at runtime uses .is-* (for example .toast.is-visible).
 
    Index
-     Button · Back button · Icon button · Card · Avatar · Ring · Chip
+     Button (incl. icon and cheer variants) · Card · Avatar · Ring · Chip
      Banner · List + List item · Tab bar · Nav icon · Toast · Sheet · Field + Input
      Stepper · Progress · Cheer button · Disclosure
    ========================================================================== */
 
 /* ---- Button ----
    Variants: (default) primary (ink) · --accent (yellow call to action)
-             --ghost (outlined) · --text     Modifier: --block
+             --ghost (outlined) · --text
+   Modifiers: --block (full width) · --icon (icon only, 8px all round)
+   Every clickable button uses this: IconButton, the back link and the
+   cheer toggle are .button too, so they share one size and shape.
    One size everywhere: 16px label, 8px / 16px padding, 10px radius, so
    every button is 40px tall (8 + 24 line + 8). Outlines are inset shadows
    so they don't add to that height. */
@@ -36,32 +39,7 @@
 .button--text{background:transparent;color:var(--color-text-muted)}
 .button[disabled]{background:transparent;box-shadow:inset 0 0 0 var(--border-width-strong) var(--color-border);color:var(--color-text-muted);cursor:default}
 .button--block{width:100%;justify-content:center}
-
-/* ---- Back button ---- */
-.back-button{
-  display:inline-flex;
-  align-items:center;
-  gap:var(--space-8);
-  min-height:var(--control-md);
-  padding:0 var(--space-16) 0 var(--space-8);
-  border-radius:var(--radius-pill);
-  font-weight:var(--weight-semibold);
-  font-size:var(--text-md);
-  margin-left:calc(-1 * var(--space-8));
-}
-
-/* ---- Icon button (round, icon only) ---- */
-.icon-button{
-  width:var(--control-xl);
-  height:var(--control-xl);
-  border-radius:50%;
-  border:var(--border-width-strong) solid var(--color-border);
-  background:var(--color-surface-raised);
-  display:grid;
-  place-items:center;
-  flex:none;
-}
-.icon-button[disabled]{opacity:.4;cursor:default}
+.button--icon{padding:var(--space-8)}   /* 8 + 24 icon + 8 = 40px square */
 
 /* ---- Card ----
    Flat: raised white on the gray page, no outline. --tint swaps to surface-tint. */
@@ -270,19 +248,8 @@
 .progress__step{height:var(--size-progress);border-radius:var(--radius-pill);background:var(--color-track)}
 .progress__step--on{background:var(--color-ring)}
 
-/* ---- Cheer button (toggle) ---- */
-.cheer-button{
-  display:inline-flex;
-  align-items:center;
-  gap:var(--space-8);
-  min-height:var(--control-sm);
-  padding:0 var(--space-16);
-  border-radius:var(--radius-pill);
-  border:var(--border-width-strong) solid var(--color-border);
-  font-size:var(--text-sm);
-  font-weight:var(--weight-semibold);
-}
-.cheer-button--on{background:var(--color-cheer);border-color:var(--color-cheer);color:var(--color-on-tone)}
+/* ---- Cheer toggle (a .button--ghost that fills when on) ---- */
+.cheer-button--on{background:var(--color-cheer);box-shadow:none;color:var(--color-on-tone)}
 .cheer-button--on svg{fill:currentColor;stroke:currentColor}
 
 /* ---- Disclosure label ("Details" + chevron) ---- */
