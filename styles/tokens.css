@@ -99,7 +99,8 @@
   /* Scale: body is 12px and also the floor; nothing goes above 32px.
      Small text is told apart by weight, colour and caps, not by size.
      Roles keep their own tokens so they can diverge again later. */
-  --text-xs:12px;       /* eyebrows, captions, tab labels */
+  --text-xs:12px;       /* eyebrows, captions */
+  --text-nav:10px;      /* tab-bar labels only (deliberately under the 12px floor) */
   --text-sm:12px;       /* secondary lines, small buttons */
   --text-md:12px;       /* buttons, body in dense rows */
   --text-base:12px;     /* default body */
