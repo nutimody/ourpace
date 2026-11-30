@@ -50,6 +50,7 @@
   <section><h2>IconButton &amp; Stepper</h2><div class="demo" id="icons"></div></section>
   <section><h2>Avatar &amp; Ring</h2><div class="demo" id="rings"></div></section>
   <section><h2>Chip &amp; Banner</h2><div class="demo demo--col" id="chips"></div></section>
+  <section><h2>MenuRow &amp; SwitchRow</h2><p class="muted">Settings menu rows: a row that opens a page, or a row with a switch that applies at once.</p><div class="demo demo--col demo--bg" id="menurows"></div></section>
   <section><h2>Option</h2><p class="muted">Checkbox or radio row. The whole row is the tap target; rows stack in a <code>.card.option-list</code>. Used on Settings.</p><div class="demo demo--col demo--bg" id="options"></div></section>
   <section><h2>SearchField</h2><p class="muted">Native search input with a leading icon. Used on Devices, where it filters the list as you type.</p><div class="demo demo--col demo--bg" id="search"></div></section>
   <section><h2>ListItem &amp; DeviceRow</h2><div class="demo demo--col demo--bg" id="lists"></div></section>
@@ -61,7 +62,7 @@
 
 <script type="module">
 import {PEOPLE, WORKOUTS, CREW, DEVICE_LIST} from '../src/data.js';
-import {Button, IconButton, Avatar, Ring, Chip, Banner, ListItem, ProgressBar, Stepper, PageHeader, DeviceRow, WeekCard, WorkoutCard, SearchField, Option, toneAttr} from '../src/components.js';
+import {Button, IconButton, Avatar, Ring, Chip, Banner, ListItem, ProgressBar, Stepper, PageHeader, DeviceRow, WeekCard, WorkoutCard, SearchField, Option, MenuRow, SwitchRow, toneAttr} from '../src/components.js';
 import {CrewTile} from '../src/pages/home.js';
 import {TabBar} from '../src/router.js';
 const $ = s => document.querySelector(s);
@@ -104,6 +105,10 @@ $('#chips').innerHTML = '<div class="button-row">' + Chip({label:'Garmin'}) + Ch
   Banner({text:'Connect a device so your workouts count.'}) +
   Banner({text:'Sam is paused this week.', inactive:true}) +
   Banner({text:'Dev has not moved today.', tone:'--color-person-friend', trailing:Button({label:'Nudge', variant:'accent'})});
+
+$('#menurows').innerHTML = '<div class="card menu-list">' + MenuRow({title:'Personal details', hint:'Your name', go:'settings-profile'}) +
+  SwitchRow({title:'Workout reminders', hint:'A little push to get moving', checked:true, toggle:'demo'}) +
+  SwitchRow({title:'Crew nudges', hint:'Let your friends nudge you', checked:false, toggle:'demo-2'}) + MenuRow({title:'About & legal', go:'settings-about'}) + '</div>';
 
 $('#options').innerHTML = '<div class="card option-list">' + Option({label:'Let my crew nudge me', hint:'Friends can send one gentle nudge a day', checked:true}) + Option({label:'Average heart rate'}) + '</div>' +
   '<div class="card option-list">' + ['Off','When I am behind','Every day'].map((l, i) => Option({type:'radio', name:'demo-r', label:l, checked:i === 1})).join('') + '</div>';

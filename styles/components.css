@@ -7,7 +7,7 @@
 
    Index
      Button (incl. icon and cheer variants) · Card · Avatar · Ring · Chip
-     Banner · List + List item · Search field · Option · Tab bar · Nav icon · Toast · Sheet · Field + Input
+     Banner · List + List item · Search field · Option · Menu row + Switch · Tab bar · Nav icon · Toast · Sheet · Field + Input
      Stepper · Progress · Cheer button · Disclosure
    ========================================================================== */
 
@@ -171,6 +171,59 @@
 .option__text{display:flex;flex-direction:column;min-width:0}
 .option__label{font-weight:var(--weight-semibold)}
 .option__hint{font-size:var(--text-sm);color:var(--color-text-muted)}
+
+/* ---- Menu row + Switch (settings menu) ----
+   Rows sit in a .card.menu-list. A row is either a button that opens a page
+   (title, grey hint, chevron) or a label wrapping a switch. */
+.menu-list{padding:var(--space-8) 0;display:flex;flex-direction:column}
+.menu-row{
+  display:flex;
+  align-items:center;
+  gap:var(--space-16);
+  width:100%;
+  min-height:var(--control-xl);
+  padding:var(--space-8) var(--space-16);
+  text-align:left;
+  cursor:pointer;
+}
+.menu-row__text{flex:1;min-width:0;display:flex;flex-direction:column}
+.menu-row__title{font-size:var(--text-lg);font-weight:var(--weight-semibold)}
+.menu-row__hint{font-size:var(--text-sm);color:var(--color-text-muted)}
+.menu-row > svg{flex:none;color:var(--color-text)}
+
+/* Switch: off = outlined track, gray knob; on = blue track, dark knob.
+   (A white knob on the light blue would be about 1.6:1, too faint.) */
+.switch{
+  appearance:none;
+  -webkit-appearance:none;
+  flex:none;
+  position:relative;
+  width:var(--size-switch-w);
+  height:var(--size-switch-h);
+  margin:0;
+  border-radius:var(--radius-pill);
+  border:var(--border-width-strong) solid var(--color-text-subtle);
+  background:transparent;
+  cursor:pointer;
+  transition:background var(--duration-fast) var(--ease),border-color var(--duration-fast) var(--ease);
+}
+.switch::before{
+  content:"";
+  position:absolute;
+  top:50%;
+  left:var(--border-width-avatar);
+  width:var(--space-16);
+  height:var(--space-16);
+  border-radius:50%;
+  background:var(--color-text-subtle);
+  transform:translateY(-50%);
+  transition:transform var(--duration-fast) var(--ease),background var(--duration-fast) var(--ease);
+}
+.switch:checked{background:var(--color-selected);border-color:var(--color-selected)}
+.switch:checked::before{
+  background:var(--color-text);
+  transform:translate(calc(var(--size-switch-w) - var(--space-16) - 2 * var(--border-width-avatar) - 2 * var(--border-width-strong)),-50%);
+}
 
 /* ---- Tab bar (floating card above the home indicator) ----
    In the app it floats over the page: content scrolls underneath and is

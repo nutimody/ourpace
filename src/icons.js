@@ -8,6 +8,7 @@ export const ICONS = {
   devices: 'M8 3h8l1 4H7zM7 17h10l-1 4H8zM6.5 7h11v10h-11zM12 10v2.2l1.5 1',
   me:      'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21a8 8 0 0 1 16 0',
   back:    'M15 5l-7 7 7 7',
+  chevron: 'M9 5l7 7-7 7',
   down:    'M6 9l6 6 6-6',
   check:   'M5 12.5l4.5 4.5L19 7.5',
   plus:    'M12 5v14M5 12h14',

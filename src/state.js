@@ -62,6 +62,7 @@ function loadPrefs(p){
   return {
     reminders: ['off', 'behind', 'daily'].indexOf(p.reminders) !== -1 ? p.reminders : 'behind',
     reminderTime: /^\d\d:\d\d$/.test(p.reminderTime) ? p.reminderTime : '08:00',   /* used when reminders is 'daily' */
+    reminderMode: ['behind', 'daily'].indexOf(p.reminderMode) !== -1 ? p.reminderMode : 'behind',   /* restored when the toggle goes back on */
     allowNudges: p.allowNudges !== false,
     friendGoalAlerts: p.friendGoalAlerts !== false,
     share: share

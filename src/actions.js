@@ -117,8 +117,8 @@ export const actions = {
     PEOPLE.me.goal = draft.goal;
     PEOPLE.me.name = draft.name.trim() || DEFAULT_NAME;
     state.prefs = JSON.parse(JSON.stringify(draft.prefs));
-    persist(); go('me');
-    toast('Settings saved.');
+    persist(); go('settings');
+    toast('Saved.');
   },
 
   /* ---- onboarding ---- */
@@ -157,13 +157,18 @@ function keepFocus(act){
    re-render. data-pref is 'reminders', 'allowNudges' or 'share.<field>'. */
 function setPref(input){
   const key = input.getAttribute('data-pref'), p = draft.prefs;
-  if (key === 'reminders'){
-    p.reminders = input.value;
-    const row = $('#reminder-time-row');
-    if (row) row.hidden = p.reminders !== 'daily';
-  }
-  else if (key.indexOf('share.') === 0) p.share[key.slice(6)] = input.checked;
+  if (key.indexOf('share.') === 0) p.share[key.slice(6)] = input.checked;
   else p[key] = input.checked;
+}
+
+/* A switch on the Settings menu: applies and saves at once */
+function setToggle(input){
+  const key = input.getAttribute('data-toggle'), p = state.prefs;
+  if (key === 'reminders'){
+    if (input.checked) p.reminders = p.reminderMode;
+    else { if (p.reminders !== 'off') p.reminderMode = p.reminders; p.reminders = 'off'; }
+  } else p[key] = input.checked;
+  persist();
 }
 
 function addInvite(){
@@ -199,7 +204,6 @@ export function bindEvents(){
       if (err && !err.hidden){ err.hidden = true; e.target.removeAttribute('aria-invalid'); }
     }
     if (e.target.id === 'log-note') logDraft.note = e.target.value;
-    if (e.target.id === 'set-reminder-time') draft.prefs.reminderTime = e.target.value || '08:00';
     if (e.target.id === 'device-search'){
       state.deviceQuery = e.target.value;
       const list = $('#device-list');
@@ -216,6 +220,7 @@ export function bindEvents(){
   document.addEventListener('change', function(e){
     if (e.target.getAttribute && e.target.getAttribute('data-pref') === 'log.type'){ logDraft.type = e.target.value; return; }
     if (e.target.id === 'log-day'){ logDraft.d = Number(e.target.value); return; }
+    if (e.target.hasAttribute && e.target.hasAttribute('data-toggle')){ setToggle(e.target); return; }
     if (e.target.hasAttribute && e.target.hasAttribute('data-pref')) setPref(e.target);
   });
 

@@ -12,7 +12,7 @@
 
    Primitives   Button · IconButton · Avatar · Ring · Chip · Banner
                 ListItem · ProgressBar · Stepper · PageHeader · SearchField
-                Option
+                Option · MenuRow · SwitchRow
    Patterns     DeviceRow · WeekCard · WorkoutCard
    ========================================================================== */
 import {icon} from './icons.js';
@@ -145,6 +145,25 @@ export function Option(o){
     attr('data-pref', o.pref) + (o.checked ? ' checked' : '') + '>' +
     '<span class="option__text"><span class="option__label">' + esc(o.label) + '</span>' +
     (o.hint ? '<span class="option__hint">' + esc(o.hint) + '</span>' : '') + '</span></label>';
+}
+
+/* ---- MenuRow ---- a settings row that opens another page.
+   {title, hint, go} -> title, optional grey hint, chevron. */
+export function MenuRow(o){
+  return '<button class="menu-row" type="button"' + attr('data-go', o.go) + '>' +
+    '<span class="menu-row__text"><span class="menu-row__title">' + esc(o.title) + '</span>' +
+    (o.hint ? '<span class="menu-row__hint">' + esc(o.hint) + '</span>' : '') + '</span>' +
+    icon('chevron', 16) + '</button>';
+}
+
+/* ---- SwitchRow ---- a settings row with an on/off toggle that applies at once.
+   {title, hint, checked, toggle} toggle names the setting; actions.js reads it on 'change'.
+   A native checkbox with role="switch", so keyboards and screen readers get on/off. */
+export function SwitchRow(o){
+  return '<label class="menu-row menu-row--switch">' +
+    '<span class="menu-row__text"><span class="menu-row__title">' + esc(o.title) + '</span>' +
+    (o.hint ? '<span class="menu-row__hint">' + esc(o.hint) + '</span>' : '') + '</span>' +
+    '<input class="switch" type="checkbox" role="switch"' + attr('data-toggle', o.toggle) + (o.checked ? ' checked' : '') + '></label>';
 }
 
 /* ---- SearchField ---- {id, value, label, placeholder}
