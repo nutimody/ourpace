@@ -102,7 +102,7 @@
   --text-md:12px;       /* buttons, body in dense rows */
   --text-base:12px;     /* default body */
   --text-lg:14px;       /* lead paragraphs, inputs */
-  --text-button:12px;   /* every .button label */
+  --text-button:16px;   /* every .button label */
 
   --display-xs:16px;    /* workout type, device name, h2, tile name */
   --display-sm:20px;    /* stat values, week headline */
