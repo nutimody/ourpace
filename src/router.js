@@ -1,0 +1,59 @@
+/* ==========================================================================
+   Router · maps the URL hash to a page and paints it.
+     #home  #crew  #devices  #me  #friend-<id>  #welcome
+   ========================================================================== */
+import {PEOPLE} from './data.js';
+import {icon} from './icons.js';
+import {$} from './utils.js';
+import {HomePage} from './pages/home.js';
+import {CrewPage} from './pages/crew.js';
+import {DevicesPage} from './pages/devices.js';
+import {ProfilePage} from './pages/profile.js';
+import {OnboardingPage} from './pages/onboarding.js';
+
+export const TABS = [
+  {id:'home',    label:'Home',    icon:'home'},
+  {id:'crew',    label:'Crew',    icon:'crew'},
+  {id:'devices', label:'Devices', icon:'devices'},
+  {id:'me',      label:'Me',      icon:'me'}
+];
+
+const PAGES = {
+  home: HomePage,
+  crew: CrewPage,
+  devices: DevicesPage,
+  profile: ProfilePage,
+  onboarding: OnboardingPage
+};
+
+/* -> {page, tab, id}. tab is the highlighted tab, or null to hide the tab bar. */
+export function route(){
+  const h = (location.hash || '#home').slice(1);
+  if (h.indexOf('friend-') === 0){
+    const id = h.slice(7);
+    if (PEOPLE[id] && id !== 'me') return {page:'profile', tab:'home', id:id};
+  }
+  if (h === 'welcome') return {page:'onboarding', tab:null};
+  if (h === 'crew') return {page:'crew', tab:'crew'};
+  if (h === 'devices') return {page:'devices', tab:'devices'};
+  if (h === 'me') return {page:'profile', tab:'me', id:'me'};
+  return {page:'home', tab:'home'};
+}
+
+export function TabBar(activeId){
+  return TABS.map(function(t){
+    return '<button class="tab" type="button" data-go="' + t.id + '"' + (activeId === t.id ? ' aria-current="page"' : '') + '>' + icon(t.icon, 22) + t.label + '</button>';
+  }).join('');
+}
+
+let lastHash = '';
+
+/* keepScroll: stay put when re-painting the same page after an action */
+export function render(keepScroll){
+  const r = route(), view = $('#view'), tabs = $('#tabs'), scrollTop = view.scrollTop;
+  view.innerHTML = PAGES[r.page](r.id);
+  view.scrollTop = (keepScroll && location.hash === lastHash) ? scrollTop : 0;
+  lastHash = location.hash;
+  tabs.style.display = r.tab ? '' : 'none';
+  tabs.innerHTML = TabBar(r.tab);
+}

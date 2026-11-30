@@ -1,0 +1,52 @@
+/* Profile · a person's week and workout feed. Serves both "Me" and a friend. */
+import {PEOPLE, WORKOUTS} from '../data.js';
+import {statusOf, weekOf} from '../state.js';
+import {icon} from '../icons.js';
+import {Avatar, Banner, Button, WeekCard, WorkoutCard, toneAttr} from '../components.js';
+import {esc} from '../utils.js';
+
+function WeekGroup(pid, week, mine){
+  const list = WORKOUTS
+    .filter(function(w){ return w.who === pid && w.week === week; })
+    .sort(function(a, b){ return b.d - a.d; });
+  if (!list.length) return '';
+  return '<div class="section-label">' + (week === 'this' ? 'This week' : 'Last week') + '</div>' +
+    '<div class="feed">' + list.map(function(w){ return WorkoutCard(w, mine); }).join('') + '</div>';
+}
+
+export function ProfilePage(pid){
+  const p = PEOPLE[pid], mine = pid === 'me', s = statusOf(pid), hit = s.kind === 'hit';
+
+  const back = mine ? '' :
+    '<div class="top-bar"><button class="back-button" type="button" data-go="home" aria-label="Back to home">' + icon('back', 20) + 'Home</button></div>';
+
+  const identity = '<header class="identity"' + toneAttr(p) + '>' + Avatar(p, {size:'lg'}) +
+    '<div class="identity__meta"><h1 class="h1">' + esc(p.name) + '</h1>' +
+    '<span class="muted">' + (mine ? 'Your profile · ' : '') + 'Goal: ' + p.goal + ' workouts a week · ' + esc(p.device) + '</span></div></header>';
+
+  const pausedBanner = (p.paused && !mine)
+    ? Banner({tone:p.tone, text:'Paused this week. ' + p.name + ' is taking a break, so no goal and no nudges until they are back.'})
+    : '';
+
+  const tools = mine
+    ? '<div class="button-row">' +
+        Button({label:p.paused ? 'Resume my week' : 'Pause my week', variant:'ghost', size:'sm', act:'pausetoggle'}) +
+        Button({label:'Replay setup', variant:'ghost', size:'sm', act:'replay'}) +
+      '</div>'
+    : '';
+
+  const empty = (weekOf(pid).done === 0 && !p.paused) ? '<p class="muted">No workouts yet this week.</p>' : '';
+
+  const cta = (mine || s.kind === 'paused') ? '' :
+    '<div class="cta-dock">' + Button({
+      label: (hit ? 'Cheer ' : 'Nudge ') + p.name,
+      variant: 'accent', size: 'lg', block: true,
+      icon: hit ? 'heart' : 'bell', iconSize: 18,
+      act: hit ? 'cheerfriend' : 'nudge', id: pid
+    }) + '</div>';
+
+  return back + identity + pausedBanner + WeekCard(p, mine) + tools + empty +
+    '<section class="stack stack--lg" aria-label="Workouts"><h2 class="h2">' + (mine ? 'Your workouts' : 'Workouts') + '</h2>' +
+      WeekGroup(pid, 'this', mine) + WeekGroup(pid, 'last', mine) +
+    '</section>' + cta;
+}

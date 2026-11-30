@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crew Week</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a fridge-door week sheet. One phone column, flat magnet-coloured people, segmented rings that count real workouts against each person's own weekly goal. */
+:root{
+  --bg:#E9EDEC; --card:#FFFFFF; --ink:#11181A; --muted:#566669; --line:#D8DFDE; --track:#D9E0DF;
+  --me:#2A44F5; --me-ink:#FFFFFF; --good:#0F7F57;
+  --c-maya:#E4532F; --c-dev:#17A56F; --c-priya:#D79A00; --c-sam:#7C55E6; --c-me:#2A44F5;
+  --font-display:'Bricolage Grotesque','Avenir Next','Segoe UI',system-ui,sans-serif;
+  --font-body:'Instrument Sans','Segoe UI',system-ui,-apple-system,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0C1213; --card:#162022; --ink:#EDF2F1; --muted:#97A8AB; --line:#243134; --track:#2A393C;
+    --me:#8896FF; --me-ink:#0C1213; --good:#47DFA0;
+    --c-maya:#FF8062; --c-dev:#3DDC97; --c-priya:#FFC93C; --c-sam:#B79CFF; --c-me:#8896FF;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C1213; --card:#162022; --ink:#EDF2F1; --muted:#97A8AB; --line:#243134; --track:#2A393C;
+  --me:#8896FF; --me-ink:#0C1213; --good:#47DFA0;
+  --c-maya:#FF8062; --c-dev:#3DDC97; --c-priya:#FFC93C; --c-sam:#B79CFF; --c-me:#8896FF;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.4;display:flex;justify-content:center;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:2px solid var(--me);outline-offset:2px;border-radius:8px}
+svg{display:block}
+#app{width:100%;max-width:430px;height:100%;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden}
+@media (min-width:520px){
+  body{align-items:center;padding:24px}
+  #app{height:min(860px,100%);border-radius:38px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(10,20,20,.18)}
+}
+#view{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:max(20px,env(safe-area-inset-top)) 16px 24px;display:flex;flex-direction:column;gap:20px;scrollbar-width:none}
+#view::-webkit-scrollbar{display:none}
+
+/* type */
+.h1{font-family:var(--font-display);font-weight:800;font-size:30px;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.h2{font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:-.01em}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+.head{display:flex;flex-direction:column;gap:4px}
+.row-between{display:flex;align-items:center;justify-content:space-between;gap:12px}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
+.week{display:flex;flex-direction:column;gap:18px}
+.week-top{display:flex;align-items:center;gap:16px}
+.week-top .ring-wrap{flex:none}
+.week-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.week-copy .big{font-family:var(--font-display);font-weight:800;font-size:22px;letter-spacing:-.015em;line-height:1.1}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted)}
+.dot{width:100%;max-width:38px;aspect-ratio:1;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}
+.dot.done{background:var(--c);border-color:var(--c);color:var(--me-ink)}
+.dot.today{border-color:var(--c);border-style:dashed}
+.day.is-today{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);padding-top:14px}
+.stat{display:flex;flex-direction:column;gap:2px;padding-left:12px;border-left:1px solid var(--line)}
+.stat:first-child{padding-left:0;border-left:0}
+.stat b{font-family:var(--font-display);font-size:21px;font-weight:700;letter-spacing:-.01em}
+.stat span{font-size:12px;color:var(--muted)}
+
+/* crew tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0;transition:transform .12s ease,border-color .12s ease}
+.tile:hover{border-color:var(--c)}
+.tile:active{transform:scale(.98)}
+.tile-top{display:flex;align-items:center;gap:8px;min-width:0}
+.tile-top .name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile-mid{display:flex;justify-content:center;padding:2px 0}
+.tile-foot{font-size:13px;color:var(--muted);text-align:center}
+.tile-foot.hit{color:var(--good);font-weight:600}
+
+.avatar{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:13px;background:color-mix(in srgb,var(--c) 24%,var(--card));color:var(--ink);border:2px solid var(--c)}
+.avatar.lg{width:56px;height:56px;font-size:22px}
+
+/* ring */
+.ring{display:block}
+.ring text{font-family:var(--font-display);font-weight:800;fill:var(--ink)}
+.seg{fill:none;stroke-linecap:round}
+.seg.off{stroke:var(--track)}
+.seg.on{stroke:var(--c)}
+.seg.paused{stroke:var(--track);stroke-dasharray:.5 7}
+
+/* rows (nudge, devices) */
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 12px 12px 14px;display:flex;align-items:center;gap:12px;min-width:0}
+.item .grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.item .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .s{font-size:13px;color:var(--muted)}
+.btn{min-height:40px;padding:0 16px;border-radius:999px;font-weight:600;font-size:14px;background:var(--ink);color:var(--bg);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none}
+.btn.accent{background:var(--me);color:var(--me-ink)}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn[disabled]{background:transparent;border:1.5px solid var(--line);color:var(--muted);cursor:default}
+.btn.sm{min-height:34px;padding:0 12px;font-size:13px}
+.note-box{font-size:13px;color:var(--muted);padding:0 4px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--c,var(--muted)) 16%,var(--card));color:var(--ink)}
+.chip.ok{--c:var(--good)}
+.banner{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--c) 14%,var(--card));border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));border-radius:16px;padding:12px 14px;font-size:14px}
+
+/* profile */
+.top-bar{display:flex;align-items:center;gap:10px;margin:-4px 0 -6px}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 12px 0 6px;border-radius:999px;font-weight:600;font-size:14px;margin-left:-6px}
+.who{display:flex;align-items:center;gap:14px}
+.who .meta{display:flex;flex-direction:column;gap:2px}
+.group-label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:4px 2px -6px}
+.feed{display:flex;flex-direction:column;gap:10px}
+.wk{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;width:100%}
+.wk-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.wk-type{font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:-.01em}
+.wk-date{font-size:13px;color:var(--muted);white-space:nowrap}
+.wk-line{display:flex;gap:14px;font-size:14px;flex-wrap:wrap}
+.wk-line span b{font-weight:600}
+.wk-more{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;padding-top:10px;border-top:1px dashed var(--line)}
+.wk-more div{display:flex;flex-direction:column;gap:1px}
+.wk-more small{font-size:12px;color:var(--muted)}
+.wk-more b{font-weight:600}
+.wk-note{font-size:14px;color:var(--muted)}
+.wk-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cheer{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);font-size:13px;font-weight:600}
+.cheer.on{background:color-mix(in srgb,var(--c-maya) 16%,var(--card));border-color:var(--c-maya)}
+.cheer.on svg{fill:var(--c-maya);stroke:var(--c-maya)}
+.expand{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--muted);font-weight:600}
+.expand svg{transition:transform .15s ease}
+.wk.open .expand svg{transform:rotate(180deg)}
+
+/* tabs */
+.tabs{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px 10px max(10px,env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;border-radius:14px;font-size:12px;font-weight:600;color:var(--muted);min-height:52px;justify-content:center}
+.tab[aria-current="page"]{color:var(--me-ink);background:var(--me)}
+
+/* toast + sheet */
+#toast{position:absolute;left:16px;right:16px;bottom:88px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:16px;font-weight:500;font-size:14px;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s;z-index:5}
+#toast.show{opacity:1;transform:none}
+#scrim{position:absolute;inset:0;background:rgba(8,14,15,.5);display:none;align-items:flex-end;z-index:10}
+#scrim.show{display:flex}
+#sheet{width:100%;background:var(--card);border-radius:26px 26px 0 0;padding:22px 18px max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+#sheet .btns{display:flex;flex-direction:column;gap:8px}
+#sheet .btn{justify-content:center;min-height:48px}
+/* onboarding */
+.ob{display:flex;flex-direction:column;gap:22px;flex:1;min-height:0}
+.ob-top{display:flex;align-items:center;gap:14px}
+.progress{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.progress i{height:6px;border-radius:3px;background:var(--track)}
+.progress i.on{background:var(--me)}
+.skip{font-size:14px;font-weight:600;color:var(--muted);min-height:40px;padding:0 4px}
+.ob-body{display:flex;flex-direction:column;gap:18px}
+.ob-body .h1{font-size:34px}
+.lead{font-size:17px;color:var(--muted);max-width:34ch}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-weight:600;font-size:14px}
+.field input,.inline-form input{width:100%;min-height:52px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;font:inherit;font-size:17px}
+.field input:focus,.inline-form input:focus{outline:2px solid var(--me);outline-offset:1px;border-color:var(--me)}
+.preview{display:flex;justify-content:center;padding:6px 0}
+.stepper{display:flex;align-items:center;justify-content:center;gap:26px}
+.stepper .val{font-family:var(--font-display);font-weight:800;font-size:44px;min-width:2ch;text-align:center;letter-spacing:-.02em}
+.round{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none}
+.round[disabled]{opacity:.4;cursor:default}
+.caption{text-align:center;font-weight:600}
+.points{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--muted)}
+.points p{display:flex;gap:10px}
+.points p::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--me);margin-top:7px;flex:none}
+.ob-foot{margin-top:auto;position:sticky;bottom:0;display:flex;gap:10px;padding:14px 0 4px;background:linear-gradient(to bottom,transparent,var(--bg) 28%)}
+.ob-foot .btn{flex:1;justify-content:center;min-height:52px;font-size:16px}
+.ob-foot .btn.ghost{flex:0 0 auto;padding:0 20px}
+.linkbox{display:flex;gap:8px}
+.linkbox input{flex:1;min-width:0;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font:inherit;font-size:14px}
+.inline-form{display:flex;gap:8px}
+.inline-form input{flex:1;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .chip{padding:6px 6px 6px 12px;font-size:14px;gap:6px}
+.chips .chip button{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.recap{display:flex;flex-direction:column}
+.recap div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.recap div:last-child{border-bottom:0}
+.recap span{color:var(--muted)}
+.recap b{font-weight:600;text-align:right}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <main id="view" tabindex="-1" aria-live="polite"></main>
+  <nav class="tabs" aria-label="Main"></nav>
+  <div id="toast" role="status"></div>
+  <div id="scrim"><div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"></div></div>
+</div>
+<script>
+(function(){
+/* ---------- data (example people and workouts) ---------- */
+var PEOPLE = {
+  me:    {id:'me',    name:'Nuti',  goal:4, color:'--c-me',    device:'Garmin'},
+  maya:  {id:'maya',  name:'Maya',  goal:4, color:'--c-maya',  device:'Apple Watch'},
+  dev:   {id:'dev',   name:'Dev',   goal:4, color:'--c-dev',   device:'Fitbit'},
+  sam:   {id:'sam',   name:'Sam',   goal:3, color:'--c-sam',   device:'Garmin', paused:true},
+  priya: {id:'priya', name:'Priya', goal:4, color:'--c-priya', device:'Oura'}
+};
+var CREW = ['maya','dev','sam','priya'];
+var WORKOUTS = [];
+function W(who,week,d,type,mins,kcal,hr,km,note,time){
+  WORKOUTS.push({id:who+'-'+week+'-'+d,who:who,week:week,d:d,type:type,mins:mins,kcal:kcal,hr:hr,km:km,note:note||'',time:time||'7:10 AM',device:PEOPLE[who].device});
+}
+/* this week: Mon Nov 23 to Sun Nov 29; last week: Mon Nov 16 to Sun Nov 22 */
+W('me','this',0,'Run',38,402,156,4.8,'Easy pace, legs felt good.','7:05 AM');
+W('me','this',2,'Strength',45,280,122,0,'Lower body day.','6:30 PM');
+W('me','this',4,'Yoga',30,120,98,0,'Slow flow after a long week.','8:00 AM');
+W('me','last',1,'Run',30,318,152,3.9,'','7:15 AM');
+W('me','last',3,'Strength',40,250,118,0,'','6:45 PM');
+W('me','last',5,'Walk',55,210,104,4.2,'Long walk, no phone.','10:20 AM');
+W('maya','this',0,'Pilates',50,240,110,0,'Reformer class.','6:00 PM');
+W('maya','this',1,'Run',42,445,162,6.1,'Tempo intervals.','6:40 AM');
+W('maya','this',3,'Climb',90,520,134,0,'Finally sent the purple route.','7:30 PM');
+W('maya','this',5,'Walk',60,230,102,5.0,'','9:15 AM');
+W('maya','last',0,'Run',35,370,158,5.2,'','6:40 AM');
+W('maya','last',2,'Pilates',50,240,108,0,'','6:00 PM');
+W('maya','last',4,'Climb',75,430,130,0,'','7:00 PM');
+W('dev','this',0,'Run',35,380,160,5.0,'','6:50 AM');
+W('dev','this',2,'Cycle',60,540,141,20.4,'Windy on the way back.','5:45 PM');
+W('dev','this',5,'Swim',40,350,128,1.5,'','8:10 AM');
+W('dev','last',1,'Run',32,340,157,4.6,'','6:50 AM');
+W('dev','last',4,'Cycle',55,490,139,18.0,'','5:30 PM');
+W('priya','this',1,'Strength',55,330,125,0,'New program, week 2.','7:00 AM');
+W('priya','last',0,'Strength',55,320,124,0,'','7:00 AM');
+W('priya','last',2,'Run',28,300,155,4.1,'','7:10 AM');
+W('priya','last',3,'Yoga',40,150,96,0,'','7:30 PM');
+W('priya','last',5,'Tennis',70,480,138,0,'Doubles with the Saturday group.','10:00 AM');
+W('sam','last',0,'Run',30,330,154,4.4,'','6:45 AM');
+W('sam','last',2,'Yoga',45,160,95,0,'','6:30 PM');
+W('sam','last',4,'Tennis',60,410,136,0,'','5:30 PM');
+
+var DAYS=['M','T','W','T','F','S','S'];
+var TODAY_IDX=6; /* Sunday Nov 29 */
+var MONTH_DAYS={this:23,last:16};
+var DEVICE_LIST=[
+  {id:'garmin',name:'Garmin',sub:'Garmin Connect'},
+  {id:'apple',name:'Apple Health',sub:'Apple Watch and iPhone'},
+  {id:'google',name:'Google Fit / Fitbit',sub:'Fitbit and Pixel Watch'},
+  {id:'oura',name:'Oura',sub:'Oura Ring'}
+];
+
+/* ---------- state ---------- */
+var KEY='crew-week-v1';
+var saved={};
+try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){saved={}}
+var state={
+  devices:saved.devices||{garmin:{on:false},apple:{on:false},google:{on:false},oura:{on:false}},
+  sent:saved.sent||{},       /* personId -> yyyy-mm-dd of last nudge or cheer */
+  cheered:saved.cheered||{}, /* workoutId -> true */
+  invited:saved.invited||[], /* names of friends invited during onboarding */
+  onboarded:!!saved.onboarded,
+  open:{}, connecting:{}
+};
+if(saved.meName)PEOPLE.me.name=saved.meName;
+if(saved.meGoal)PEOPLE.me.goal=saved.meGoal;
+if(saved.mePaused)PEOPLE.me.paused=true;
+function persist(){try{localStorage.setItem(KEY,JSON.stringify({devices:state.devices,sent:state.sent,cheered:state.cheered,invited:state.invited,onboarded:state.onboarded,meName:PEOPLE.me.name,meGoal:PEOPLE.me.goal,mePaused:!!PEOPLE.me.paused}))}catch(e){}}
+function anyDevice(){return DEVICE_LIST.some(function(d){return state.devices[d.id]&&state.devices[d.id].on})}
+function todayKey(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+
+/* ---------- helpers ---------- */
+function $(s,r){return (r||document).querySelector(s)}
+function fmtDate(week,d){
+  var dt=new Date(2026,10,MONTH_DAYS[week]+d);
+  return dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+}
+function weekOf(pid){
+  var ws=WORKOUTS.filter(function(w){return w.who===pid&&w.week==='this'});
+  var days={};ws.forEach(function(w){days[w.d]=true});
+  return {list:ws,done:ws.length,days:days,
+    mins:ws.reduce(function(a,w){return a+w.mins},0),
+    kcal:ws.reduce(function(a,w){return a+w.kcal},0)};
+}
+function statusOf(pid){
+  var p=PEOPLE[pid],w=weekOf(pid);
+  if(p.paused&&w.done<p.goal)return {text:'Paused this week',cls:'',kind:'paused'};
+  if(w.done>=p.goal)return {text:'Goal hit',cls:'hit',kind:'hit'};
+  var left=p.goal-w.done;
+  return {text:left+' to go',cls:'',kind:'behind'};
+}
+function initial(p){return p.name.charAt(0)}
+function cvar(p){return 'style="--c:var('+p.color+')"'}
+
+var IC={
+  home:'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+  crew:'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6',
+  devices:'M8 3h8l1 4H7zM7 17h10l-1 4H8zM6.5 7h11v10h-11zM12 10v2.2l1.5 1',
+  me:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21a8 8 0 0 1 16 0',
+  back:'M15 5l-7 7 7 7',
+  check:'M5 12.5l4.5 4.5L19 7.5',
+  plus:'M12 5v14M5 12h14',
+  heart:'M12 20.5C5 16 3 12.5 3 9.5A4.5 4.5 0 0 1 12 7.6 4.5 4.5 0 0 1 21 9.5c0 3-2 6.5-9 11z',
+  down:'M6 9l6 6 6-6',
+  bell:'M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15zM10 21h4'
+};
+function icon(n,s,w){return '<svg width="'+(s||20)+'" height="'+(s||20)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(w||2)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+IC[n]+'"/></svg>'}
+
+function arc(cx,cy,r,a0,a1){
+  var rad=Math.PI/180,x0=cx+r*Math.cos(a0*rad),y0=cy+r*Math.sin(a0*rad),x1=cx+r*Math.cos(a1*rad),y1=cy+r*Math.sin(a1*rad);
+  return 'M'+x0.toFixed(2)+' '+y0.toFixed(2)+'A'+r+' '+r+' 0 '+((a1-a0)>180?1:0)+' 1 '+x1.toFixed(2)+' '+y1.toFixed(2);
+}
+/* one arc per goal workout: filled when done, dotted track when the person is paused */
+function ring(p,size,stroke,labelSize){
+  var w=weekOf(p.id),n=p.goal,r=(size-stroke)/2,c=size/2,gap=n>1?16:0,span=360/n-gap,out='',done=w.done;
+  var paused=p.paused&&done<n;
+  for(var i=0;i<n;i++){
+    var a0=-90+i*(360/n)+gap/2,a1=a0+span;
+    var cls=i<done?'on':(paused?'paused':'off');
+    if(n===1){out+='<circle class="seg '+cls+'" cx="'+c+'" cy="'+c+'" r="'+r+'" stroke-width="'+stroke+'"/>';}
+    else out+='<path class="seg '+cls+'" d="'+arc(c,c,r,a0,a1)+'" stroke-width="'+stroke+'"/>';
+  }
+  var label='<text x="'+c+'" y="'+(c+labelSize*0.36)+'" text-anchor="middle" font-size="'+labelSize+'">'+done+'<tspan font-size="'+(labelSize*0.6)+'" fill="var(--muted)" font-weight="600">/'+n+'</tspan></text>';
+  return '<svg class="ring" '+cvar(p)+' width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'" role="img" aria-label="'+p.name+': '+done+' of '+n+' workouts this week">'+out+label+'</svg>';
+}
+
+/* ---------- views ---------- */
+function weekCard(p,mine){
+  var w=weekOf(p.id),left=p.goal-w.done,copy;
+  if(mine&&p.paused&&w.done<p.goal){copy='<span class="big">Paused this week</span><span class="muted">Your goal comes back next Monday.</span>';}
+  else if(mine){copy=left>0?'<span class="big">'+left+' more to hit your goal</span><span class="muted">Today is the last day of the week.</span>':'<span class="big">Weekly goal hit</span><span class="muted">Nice work.</span>';}
+  else{var s=statusOf(p.id);copy='<span class="big">'+(s.kind==='hit'?'Goal hit':s.kind==='paused'?'Paused this week':left+' to go')+'</span><span class="muted">Goal: '+p.goal+' workouts a week</span>';}
+  var days='';
+  for(var i=0;i<7;i++){
+    var done=w.days[i],today=i===TODAY_IDX&&mine;
+    days+='<div class="day'+(i===TODAY_IDX?' is-today':'')+'"><span class="dot'+(done?' done':'')+(today&&!done?' today':'')+'" aria-label="'+DAYS[i]+(done?' done':'')+'">'+(done?icon('check',16,3):'')+'</span>'+DAYS[i]+'</div>';
+  }
+  var gh=0;
+  return '<section class="card week" '+cvar(p)+' aria-label="Weekly stats">'+
+    '<div class="week-top"><div class="ring-wrap">'+ring(p,104,11,34)+'</div><div class="week-copy"><span class="eyebrow">Nov 23 to 29</span>'+copy+'</div></div>'+
+    '<div class="days">'+days+'</div>'+
+    '<div class="stats"><div class="stat"><b class="num">'+w.mins+'</b><span>active min</span></div><div class="stat"><b class="num">'+w.kcal.toLocaleString('en-US')+'</b><span>calories</span></div><div class="stat"><b class="num">'+(mine?'6 of 8':w.done+' of '+p.goal)+'</b><span>'+(mine?'weeks on goal':'workouts')+'</span></div></div>'+
+  '</section>';
+}
+
+function viewHome(){
+  var me=PEOPLE.me;
+  var tiles=CREW.map(function(id){
+    var p=PEOPLE[id],s=statusOf(id);
+    return '<button class="tile" '+cvar(p)+' data-go="friend-'+id+'" aria-label="'+p.name+', '+s.text+'. Open workouts">'+
+      '<div class="tile-top"><span class="avatar">'+initial(p)+'</span><span class="name">'+p.name+'</span></div>'+
+      '<div class="tile-mid">'+ring(p,84,9,26)+'</div>'+
+      '<div class="tile-foot '+s.cls+'">'+s.text+'</div></button>';
+  }).join('');
+  var nodev=anyDevice()?'':'<div class="banner" style="--c:var(--me);align-items:center;justify-content:space-between"><span>No device connected yet. Connect one and workouts appear here on their own.</span><button class="btn accent sm" data-go="devices">Connect</button></div>';
+  return '<header class="head"><span class="eyebrow">Sunday, Nov 29</span><h1 class="h1">Your week</h1></header>'+
+    nodev+weekCard(me,true)+
+    '<section aria-label="Your crew" style="display:flex;flex-direction:column;gap:12px"><div class="row-between"><h2 class="h2">Your crew</h2><button class="btn ghost sm" data-go="crew">'+icon('bell',16)+'Nudge</button></div><div class="tiles">'+tiles+'</div></section>';
+}
+
+function viewCrew(){
+  var k=todayKey();
+  var rows=CREW.map(function(id){
+    var p=PEOPLE[id],s=statusOf(id),w=weekOf(id),sent=state.sent[id]===k,paused=s.kind==='paused';
+    var sub=paused?'Paused this week. No nudges.':(s.kind==='hit'?'Hit '+p.goal+' of '+p.goal+' this week':w.done+' of '+p.goal+' done, '+(p.goal-w.done)+' to go');
+    var label=s.kind==='hit'?'Cheer':'Nudge',btn;
+    if(paused)btn='<button class="btn" disabled>Paused</button>';
+    else if(sent)btn='<button class="btn" disabled>'+icon('check',16,3)+'Sent</button>';
+    else btn='<button class="btn accent" data-act="nudge" data-id="'+id+'" aria-label="'+label+' '+p.name+'">'+icon(s.kind==='hit'?'heart':'bell',16)+label+'</button>';
+    return '<div class="item" '+cvar(p)+'><span class="avatar">'+initial(p)+'</span><div class="grow"><span class="t">'+p.name+'</span><span class="s">'+sub+'</span></div>'+btn+'</div>';
+  }).join('');
+  return '<header class="head"><h1 class="h1">Nudge your Crew</h1><p class="muted">One gentle tap. Friends who are ahead get a cheer instead.</p></header><div class="list">'+rows+state.invited.map(function(n){return '<div class="item" style="--c:var(--muted)"><span class="avatar">'+n.charAt(0).toUpperCase()+'</span><div class="grow"><span class="t">'+n+'</span><span class="s">Invite sent. Waiting for them to join.</span></div><button class="btn" disabled>Invited</button></div>'}).join('')+'</div><p class="note-box">You can send each friend one nudge a day. Nudges never show who missed a goal.</p>';
+}
+
+function viewDevices(){
+  var rows=DEVICE_LIST.map(function(d){
+    var st=state.devices[d.id]||{on:false},busy=state.connecting[d.id],btn,sub=d.sub;
+    if(busy){btn='<button class="btn" disabled>Connecting</button>';}
+    else if(st.on){sub=st.sync||'Synced just now';btn='<button class="btn ghost" data-act="manage" data-id="'+d.id+'" aria-label="Manage '+d.name+'">'+icon('check',16,3)+'Connected</button>';}
+    else btn='<button class="btn accent" data-act="connect" data-id="'+d.id+'" aria-label="Connect '+d.name+'">'+icon('plus',16,2.5)+'Connect</button>';
+    return '<div class="item"><div class="grow"><span class="t" style="font-family:var(--font-display);font-size:18px;font-weight:700">'+d.name+'</span><span class="s">'+sub+'</span></div>'+btn+'</div>';
+  }).join('');
+  var n=DEVICE_LIST.filter(function(d){return state.devices[d.id]&&state.devices[d.id].on}).length;
+  return '<header class="head"><h1 class="h1">Devices</h1><p class="muted">Workouts from every connected device land in your week automatically. '+n+' connected.</p></header><div class="list">'+rows+'</div><p class="note-box">Your crew sees workouts and totals only. Heart rate details stay private to you unless you open a workout to share it.</p>';
+}
+
+function workoutCard(w,mine){
+  var p=PEOPLE[w.who],open=!!state.open[w.id],on=!!state.cheered[w.id];
+  var base=(w.id.length*3+w.mins)%5+1,count=base+(on?1:0);
+  var line='<span><b class="num">'+w.mins+'</b> min</span>'+(w.km?'<span><b class="num">'+w.km+'</b> km</span>':'')+'<span><b class="num">'+w.kcal+'</b> kcal</span>';
+  var more=open?'<div class="wk-more"><div><small>Avg heart rate</small><b class="num">'+w.hr+' bpm</b></div><div><small>Duration</small><b class="num">'+w.mins+' min</b></div><div><small>Calories</small><b class="num">'+w.kcal+' kcal</b></div><div><small>'+(w.km?'Distance':'Time')+'</small><b class="num">'+(w.km?w.km+' km':w.time)+'</b></div></div>':'';
+  var cheer=mine?'<span class="muted" style="font-size:13px">'+count+' cheers</span>':'<button class="cheer'+(on?' on':'')+'" data-act="cheer" data-id="'+w.id+'" aria-pressed="'+on+'" aria-label="Cheer this workout">'+icon('heart',16)+'<span class="num">'+count+'</span></button>';
+  return '<article class="wk'+(open?' open':'')+'" '+cvar(p)+'>'+
+    '<button data-act="toggle" data-id="'+w.id+'" aria-expanded="'+open+'" style="display:flex;flex-direction:column;gap:10px;width:100%">'+
+      '<div class="wk-head"><span class="wk-type">'+w.type+'</span><span class="wk-date">'+fmtDate(w.week,w.d)+', '+w.time+'</span></div>'+
+      '<div class="wk-line">'+line+'</div>'+
+      (w.note?'<p class="wk-note">'+w.note+'</p>':'')+more+
+    '</button>'+
+    '<div class="wk-foot"><span class="chip">'+w.device+'</span><span style="display:flex;align-items:center;gap:10px"><span class="expand" aria-hidden="true">'+(open?'Less':'Details')+icon('down',16)+'</span>'+cheer+'</span></div></article>';
+}
+
+function viewProfile(pid){
+  var p=PEOPLE[pid],mine=pid==='me';
+  var s=statusOf(pid);
+  var groups=['this','last'].map(function(wk){
+    var ws=WORKOUTS.filter(function(w){return w.who===pid&&w.week===wk}).sort(function(a,b){return b.d-a.d});
+    if(!ws.length)return '';
+    return '<div class="group-label">'+(wk==='this'?'This week':'Last week')+'</div><div class="feed">'+ws.map(function(w){return workoutCard(w,mine)}).join('')+'</div>';
+  }).join('');
+  var empty=weekOf(pid).done===0&&!p.paused?'<p class="muted">No workouts yet this week.</p>':'';
+  var tools=mine?'<div class="tools"><button class="btn ghost sm" data-act="pausetoggle">'+(p.paused?'Resume my week':'Pause my week')+'</button><button class="btn ghost sm" data-act="replay">Replay setup</button></div>':'';
+  var banner=(p.paused&&!mine)?'<div class="banner" '+cvar(p)+'><span>Paused this week. '+p.name+' is taking a break, so no goal and no nudges until they are back.</span></div>':'';
+  return (mine?'':'<div class="top-bar"><button class="back" data-go="home" aria-label="Back to home">'+icon('back',20)+'Home</button></div>')+
+    '<header class="who" '+cvar(p)+'><span class="avatar lg">'+initial(p)+'</span><div class="meta"><h1 class="h1" style="font-size:28px">'+p.name+(mine?'':'')+'</h1><span class="muted">'+(mine?'Your profile · ':'')+'Goal: '+p.goal+' workouts a week · '+p.device+'</span></div></header>'+
+    banner+weekCard(p,mine)+tools+empty+
+    '<section style="display:flex;flex-direction:column;gap:14px" aria-label="Workouts"><h2 class="h2">'+(mine?'Your workouts':'Workouts')+'</h2>'+groups+'</section>'+
+    (mine||s.kind==='paused'?'':'<div style="position:sticky;bottom:0;padding-top:4px"><button class="btn accent" style="width:100%;justify-content:center;min-height:48px" data-act="'+(s.kind==='hit'?'cheerfriend':'nudge')+'" data-id="'+pid+'">'+icon(s.kind==='hit'?'heart':'bell',18)+(s.kind==='hit'?'Cheer ':'Nudge ')+p.name+'</button></div>');
+}
+
+/* ---------- onboarding ---------- */
+var ob={step:0,goal:PEOPLE.me.goal,name:PEOPLE.me.name,invite:''};
+var STEPS=5;
+function goalCaption(n){return n<=2?'Light and steady':n<=4?'A solid rhythm':n<=6?'A big week':'Every single day'}
+function inviteLink(){var slug=(ob.name||'me').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'me';return 'crewweek.example/join/'+slug+'-4k2f'}
+function obDeviceRows(){
+  return DEVICE_LIST.map(function(d){
+    var st=state.devices[d.id]||{on:false},busy=state.connecting[d.id],btn;
+    if(busy)btn='<button class="btn" disabled>Connecting</button>';
+    else if(st.on)btn='<button class="btn ghost" data-act="manage" data-id="'+d.id+'" aria-label="Manage '+d.name+'">'+icon('check',16,3)+'Connected</button>';
+    else btn='<button class="btn accent" data-act="connect" data-id="'+d.id+'" aria-label="Connect '+d.name+'">'+icon('plus',16,2.5)+'Connect</button>';
+    return '<div class="item"><div class="grow"><span class="t" style="font-family:var(--font-display);font-size:18px;font-weight:700">'+d.name+'</span><span class="s">'+d.sub+'</span></div>'+btn+'</div>';
+  }).join('');
+}
+function previewRing(size,stroke,label){return ring({id:'__new',name:ob.name||'You',goal:ob.goal,color:'--c-me'},size,stroke,label)}
+function viewOnboarding(){
+  var s=ob.step,bars='',body='',cta='Continue',n=state.invited.length;
+  for(var i=0;i<STEPS;i++)bars+='<i class="'+(i<=s?'on':'')+'"></i>';
+  var top='<div class="ob-top"><div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="'+STEPS+'" aria-valuenow="'+(s+1)+'" aria-label="Step '+(s+1)+' of '+STEPS+'">'+bars+'</div>'+(s<STEPS-1?'<button class="skip" data-act="obskip">Skip setup</button>':'')+'</div>';
+  if(s===0){
+    body='<span class="eyebrow">Welcome</span><h1 class="h1">Your week, with your people.</h1><p class="lead">Set your own goal, bring your own watch, and cheer each other on. No scoreboards and no shaming.</p>'+
+      '<div class="field"><label for="ob-name">What should your crew call you?</label><input id="ob-name" type="text" value="'+ob.name.replace(/"/g,'&quot;')+'" maxlength="20" autocomplete="given-name" enterkeyhint="next"></div>';
+    cta='Get started';
+  }else if(s===1){
+    body='<span class="eyebrow">Your goal</span><h1 class="h1">How many workouts feel right for you?</h1>'+
+      '<div class="preview">'+previewRing(168,16,56)+'</div>'+
+      '<div class="stepper"><button class="round" data-act="goalminus" aria-label="One fewer workout"'+(ob.goal<=1?' disabled':'')+'>'+icon('back',20).replace('M15 5l-7 7 7 7','M5 12h14')+'</button><div><div class="val num" aria-live="polite">'+ob.goal+'</div></div><button class="round" data-act="goalplus" aria-label="One more workout"'+(ob.goal>=7?' disabled':'')+'>'+icon('plus',20)+'</button></div>'+
+      '<p class="caption">'+goalCaption(ob.goal)+' · workouts a week</p>'+
+      '<div class="points"><p>Everyone in your crew sets their own goal. Nobody is ranked on it.</p><p>Sick or travelling? Pause any week from your profile.</p></div>';
+  }else if(s===2){
+    body='<span class="eyebrow">Your devices</span><h1 class="h1">Connect the watch you already wear.</h1><p class="lead">Workouts sync on their own. No logging by hand.</p><div class="list">'+obDeviceRows()+'</div>';
+    cta=anyDevice()?'Continue':'Skip for now';
+  }else if(s===3){
+    var chips=state.invited.map(function(nm,i){return '<span class="chip">'+nm+'<button data-act="removeinvite" data-id="'+i+'" aria-label="Remove '+nm+'">'+icon('plus',12,3).replace('M12 5v14M5 12h14','M6 6l12 12M18 6L6 18')+'</button></span>'}).join('');
+    body='<span class="eyebrow">Your crew</span><h1 class="h1">Who do you want to move with?</h1><p class="lead">Friends join when they open your link. They bring their own goal and their own device.</p>'+
+      '<div class="field"><label for="ob-link">Your invite link</label><div class="linkbox"><input id="ob-link" type="text" value="'+inviteLink()+'" readonly><button class="btn accent" data-act="copyinvite">Copy</button></div></div>'+
+      '<form class="field" id="invite-form"><label for="ob-invite">Or add a friend by name</label><div class="inline-form"><input id="ob-invite" type="text" value="'+ob.invite.replace(/"/g,'&quot;')+'" maxlength="20" placeholder="Friend\'s name" autocomplete="off" enterkeyhint="done"><button class="btn" type="submit">Add</button></div></form>'+
+      (n?'<div class="chips" aria-label="Invited friends">'+chips+'</div>':'');
+    cta=n?'Continue':'Skip for now';
+  }else{
+    var devs=DEVICE_LIST.filter(function(d){return state.devices[d.id]&&state.devices[d.id].on}).map(function(d){return d.name});
+    body='<span class="eyebrow">All set</span><h1 class="h1">You\'re in, '+(ob.name.trim()||'friend')+'.</h1>'+
+      '<div class="preview">'+previewRing(150,14,50)+'</div>'+
+      '<div class="card recap"><div><span>Weekly goal</span><b class="num">'+ob.goal+' workouts</b></div><div><span>Devices</span><b>'+(devs.length?devs.join(', '):'None yet')+'</b></div><div><span>Crew</span><b>'+(n?state.invited.join(', '):'No invites yet')+'</b></div></div>'+
+      '<p class="note-box">You can change any of this later from Me and Devices.</p>';
+    cta='Open my week';
+  }
+  var foot='<div class="ob-foot">'+(s>0?'<button class="btn ghost" data-act="obback">Back</button>':'')+'<button class="btn accent" data-act="'+(s===STEPS-1?'obfinish':'obnext')+'">'+cta+'</button></div>';
+  return '<div class="ob">'+top+'<div class="ob-body">'+body+'</div>'+foot+'</div>';
+}
+
+/* ---------- router ---------- */
+var TABS=[['home','Home','home'],['crew','Crew','crew'],['devices','Devices','devices'],['me','Me','me']];
+function route(){
+  var h=(location.hash||'#home').slice(1);
+  if(h.indexOf('friend-')===0){var id=h.slice(7);if(PEOPLE[id]&&id!=='me')return {tab:'home',view:'profile',id:id};}
+  if(h==='welcome')return {tab:null,view:'ob'};
+  if(h==='crew')return {tab:'crew',view:'crew'};
+  if(h==='devices')return {tab:'devices',view:'devices'};
+  if(h==='me')return {tab:'me',view:'profile',id:'me'};
+  return {tab:'home',view:'home'};
+}
+var lastRoute='';
+function render(keepScroll){
+  var r=route(),v=$('#view'),top=v.scrollTop;
+  var html=r.view==='ob'?viewOnboarding():r.view==='home'?viewHome():r.view==='crew'?viewCrew():r.view==='devices'?viewDevices():viewProfile(r.id);
+  v.innerHTML=html;
+  $('.tabs').style.display=r.view==='ob'?'none':'';
+  var key=location.hash;
+  v.scrollTop=(keepScroll&&key===lastRoute)?top:0;
+  lastRoute=key;
+  $('.tabs').innerHTML=TABS.map(function(t){return '<button class="tab" data-go="'+t[0]+'"'+(r.tab===t[0]?' aria-current="page"':'')+'>'+icon(t[2],22)+t[1]+'</button>'}).join('');
+}
+
+/* ---------- toast + sheet ---------- */
+var toastT;
+function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show')},2600)}
+function openSheet(html){$('#sheet').innerHTML=html;$('#scrim').classList.add('show');var b=$('#sheet button');if(b)b.focus()}
+function closeSheet(){$('#scrim').classList.remove('show')}
+$('#scrim').addEventListener('click',function(e){if(e.target.id==='scrim')closeSheet()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet()});
+
+/* ---------- actions ---------- */
+function devName(id){return DEVICE_LIST.filter(function(d){return d.id===id})[0].name}
+var actions={
+  toggle:function(id){state.open[id]=!state.open[id];render(true)},
+  cheer:function(id){state.cheered[id]=!state.cheered[id];persist();render(true)},
+  nudge:function(id){
+    state.sent[id]=todayKey();persist();render(true);
+    toast('Nudge sent to '+PEOPLE[id].name+'. Gentle and private.');
+  },
+  cheerfriend:function(id){state.sent[id]=todayKey();persist();render(true);toast('Cheer sent to '+PEOPLE[id].name+'.')},
+  connect:function(id){
+    state.connecting[id]=true;render(true);
+    setTimeout(function(){
+      delete state.connecting[id];
+      state.devices[id]={on:true,sync:'Synced just now'};persist();render(true);
+      toast(devName(id)+' connected. Pulling your last 30 days.');
+    },1300);
+  },
+  manage:function(id){
+    openSheet('<h2 class="h2" id="sheet-title">'+devName(id)+'</h2><p class="muted">'+(state.devices[id].sync||'Synced just now')+'</p><div class="btns"><button class="btn accent" data-act="sync" data-id="'+id+'">Sync now</button><button class="btn ghost" data-act="disconnect" data-id="'+id+'">Disconnect</button><button class="btn ghost" data-act="close">Cancel</button></div>');
+  },
+  sync:function(id){state.devices[id].sync='Synced just now';persist();closeSheet();render(true);toast('Synced '+devName(id)+'.')},
+  disconnect:function(id){state.devices[id]={on:false};persist();closeSheet();render(true);toast(devName(id)+' disconnected. Past workouts stay in your feed.')},
+  close:function(){closeSheet()},
+  pausetoggle:function(){PEOPLE.me.paused=!PEOPLE.me.paused;persist();render(true);toast(PEOPLE.me.paused?'Week paused. Your crew sees you are on a break.':'Welcome back. Your goal is on again.')},
+  replay:function(){ob.step=0;ob.goal=PEOPLE.me.goal;ob.name=PEOPLE.me.name;location.hash='welcome'},
+  obnext:function(){
+    if(ob.step===0){ob.name=ob.name.trim()||'Nuti'}
+    ob.step=Math.min(STEPS-1,ob.step+1);render(false);
+  },
+  obback:function(){ob.step=Math.max(0,ob.step-1);render(false)},
+  obskip:function(){state.onboarded=true;persist();location.hash='home'},
+  goalminus:function(){ob.goal=Math.max(1,ob.goal-1);render(true)},
+  goalplus:function(){ob.goal=Math.min(7,ob.goal+1);render(true)},
+  copyinvite:function(){
+    var link=inviteLink(),ok=function(){toast('Invite link copied.')},no=function(){toast('Copy was blocked. Select the link and copy it.')};
+    try{navigator.clipboard.writeText(link).then(ok,no)}catch(e){no()}
+  },
+  removeinvite:function(i){state.invited.splice(+i,1);persist();render(true)},
+  obfinish:function(){
+    PEOPLE.me.name=ob.name.trim()||'Nuti';PEOPLE.me.goal=ob.goal;PEOPLE.me.paused=false;
+    state.onboarded=true;persist();location.hash='home';
+    toast('Welcome, '+PEOPLE.me.name+'. Your week starts now.');
+  }
+};
+document.addEventListener('input',function(e){
+  if(e.target.id==='ob-name')ob.name=e.target.value;
+  if(e.target.id==='ob-invite')ob.invite=e.target.value;
+  if(e.target.id==='ob-name'){var l=$('#ob-link');if(l)l.value=inviteLink()}
+});
+document.addEventListener('submit',function(e){
+  if(e.target.id!=='invite-form')return;
+  e.preventDefault();
+  var nm=ob.invite.trim();
+  if(!nm)return;
+  if(state.invited.length>=8){toast('That is plenty for now. Eight invites at a time.');return}
+  if(state.invited.some(function(x){return x.toLowerCase()===nm.toLowerCase()})){toast(nm+' is already invited.');return}
+  state.invited.push(nm);ob.invite='';persist();render(true);
+  var f=$('#ob-invite');if(f)f.focus();
+});
+document.addEventListener('click',function(e){
+  var g=e.target.closest('[data-go]');
+  if(g){closeSheet();var t=g.getAttribute('data-go');if(('#'+t)===location.hash){render(false)}else{location.hash=t}return}
+  var a=e.target.closest('[data-act]');
+  if(a&&actions[a.getAttribute('data-act')]){e.preventDefault();actions[a.getAttribute('data-act')](a.getAttribute('data-id'))}
+});
+window.addEventListener('hashchange',function(){render(false)});
+if(!state.onboarded&&!location.hash){try{history.replaceState(null,'','#welcome')}catch(e){location.hash='welcome'}}
+render(false);
+})();
+</script>
+</body>
+</html>

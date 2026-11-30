@@ -1,0 +1,169 @@
+/* ==========================================================================
+   Crew Week · Design tokens
+   --------------------------------------------------------------------------
+   Every token is named for what it MEANS, not what it looks like. Components
+   never use a raw colour or pixel value; they ask for "surface", "text-muted",
+   "space-12". Dark mode re-points the same names, so every component is themed
+   for free.
+
+   Layers
+     colour     surfaces, text, lines, meaning (accent/success), people
+     type       families, size scale, weights, leading, tracking
+     space      4px grid, named by pixel value (--space-12 = 12px)
+     shape      radii, border widths
+     controls   touch-target heights
+     motion     durations, easing
+     layout     app frame
+
+   --tone is a contextual token: "the colour of the person this piece of UI
+   is about". A parent sets it (style="--tone:var(--color-person-maya)") and
+   avatars, rings, dots and chips inside pick it up. It is deliberately NOT
+   defined on :root, so components can fall back when no person is in scope.
+   ========================================================================== */
+
+:root{
+  /* ---- Colour · surfaces ---- */
+  --color-surface:#E9EDEC;          /* page background */
+  --color-surface-raised:#FFFFFF;   /* cards, sheets, list rows */
+  --color-surface-inverse:#11181A;  /* toast, primary button */
+  --color-scrim:rgba(8,14,15,.5);
+
+  /* ---- Colour · text ---- */
+  --color-text:#11181A;
+  --color-text-muted:#566669;
+  --color-text-inverse:#E9EDEC;     /* text on surface-inverse */
+
+  /* ---- Colour · lines ---- */
+  --color-border:#D8DFDE;
+  --color-track:#D9E0DF;            /* empty ring segments, progress rail */
+
+  /* ---- Colour · meaning ---- */
+  --color-accent:#2A44F5;           /* "you" and primary actions */
+  --color-on-accent:#FFFFFF;
+  --color-success:#0F7F57;          /* goal hit */
+  --color-cheer:#E4532F;            /* filled heart */
+
+  /* ---- Colour · people (one flat magnet colour each) ---- */
+  --color-person-me:#2A44F5;
+  --color-person-maya:#E4532F;
+  --color-person-dev:#17A56F;
+  --color-person-priya:#D79A00;
+  --color-person-sam:#7C55E6;
+
+  /* ---- Type ---- */
+  --font-display:'Bricolage Grotesque','Avenir Next','Segoe UI',system-ui,sans-serif;
+  --font-body:'Instrument Sans','Segoe UI',system-ui,-apple-system,sans-serif;
+
+  --text-xs:12px;       /* eyebrows, captions, tab labels */
+  --text-sm:13px;       /* secondary lines, small buttons */
+  --text-md:14px;       /* buttons, body in dense rows */
+  --text-base:15px;     /* default body */
+  --text-lg:17px;       /* lead paragraphs, inputs */
+
+  --display-xs:18px;    /* workout type, device name, h2 */
+  --display-sm:21px;    /* stat values, week headline */
+  --display-md:28px;    /* profile name */
+  --display-lg:30px;    /* page title */
+  --display-xl:34px;    /* onboarding title */
+  --display-2xl:44px;   /* stepper value */
+
+  --weight-regular:400;
+  --weight-medium:500;
+  --weight-semibold:600;
+  --weight-bold:700;
+  --weight-black:800;
+
+  --leading-tight:1.05;
+  --leading-snug:1.1;
+  --leading-base:1.4;
+
+  --tracking-tight:-.02em;
+  --tracking-snug:-.01em;
+  --tracking-caps:.06em;
+
+  /* ---- Space (named by px) ---- */
+  --space-2:2px;  --space-4:4px;   --space-6:6px;   --space-8:8px;
+  --space-10:10px; --space-12:12px; --space-14:14px; --space-16:16px;
+  --space-18:18px; --space-20:20px; --space-22:22px; --space-24:24px;
+
+  /* ---- Shape ---- */
+  --radius-sm:8px;      /* focus rings */
+  --radius-md:14px;     /* tabs, compact inputs */
+  --radius-lg:16px;     /* banners, toast, inputs */
+  --radius-xl:18px;     /* list rows, workout cards */
+  --radius-2xl:22px;    /* cards, tiles */
+  --radius-sheet:26px;
+  --radius-phone:38px;
+  --radius-pill:999px;
+
+  --border-width:1px;
+  --border-width-strong:1.5px;
+  --border-width-avatar:2px;
+
+  /* ---- Controls (min touch targets) ---- */
+  --control-sm:34px;
+  --control-md:40px;
+  --control-lg:48px;
+  --control-xl:52px;
+
+  /* ---- Elevation · motion · layering ---- */
+  --shadow-phone:0 24px 60px rgba(10,20,20,.18);
+  --duration-fast:.12s;
+  --duration-base:.2s;
+  --ease:ease;
+  --z-toast:5;
+  --z-sheet:10;
+
+  /* ---- Layout ---- */
+  --app-width:430px;
+  --app-height:860px;
+  --gutter:16px;
+  --toast-offset:88px;
+
+  color-scheme:light;
+}
+
+/* ---- Dark theme ----
+   Same names, new values. Follows the OS unless data-theme forces a choice. */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --color-surface:#0C1213;
+    --color-surface-raised:#162022;
+    --color-surface-inverse:#EDF2F1;
+    --color-text:#EDF2F1;
+    --color-text-muted:#97A8AB;
+    --color-text-inverse:#0C1213;
+    --color-border:#243134;
+    --color-track:#2A393C;
+    --color-accent:#8896FF;
+    --color-on-accent:#0C1213;
+    --color-success:#47DFA0;
+    --color-cheer:#FF8062;
+    --color-person-me:#8896FF;
+    --color-person-maya:#FF8062;
+    --color-person-dev:#3DDC97;
+    --color-person-priya:#FFC93C;
+    --color-person-sam:#B79CFF;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --color-surface:#0C1213;
+  --color-surface-raised:#162022;
+  --color-surface-inverse:#EDF2F1;
+  --color-text:#EDF2F1;
+  --color-text-muted:#97A8AB;
+  --color-text-inverse:#0C1213;
+  --color-border:#243134;
+  --color-track:#2A393C;
+  --color-accent:#8896FF;
+  --color-on-accent:#0C1213;
+  --color-success:#47DFA0;
+  --color-cheer:#FF8062;
+  --color-person-me:#8896FF;
+  --color-person-maya:#FF8062;
+  --color-person-dev:#3DDC97;
+  --color-person-priya:#FFC93C;
+  --color-person-sam:#B79CFF;
+  color-scheme:dark;
+}

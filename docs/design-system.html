@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crew Week · Design system</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/base.css">
+<link rel="stylesheet" href="../styles/components.css">
+<link rel="stylesheet" href="../styles/pages.css">
+<style>
+  /* Docs-only chrome. Everything inside .demo uses the real product styles. */
+  body{display:block;height:auto;padding:var(--space-24)}
+  .doc{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:var(--space-24)}
+  .doc header{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--space-16);flex-wrap:wrap}
+  .doc section{display:flex;flex-direction:column;gap:var(--space-12)}
+  .doc h2{font-family:var(--font-display);font-size:var(--display-sm);letter-spacing:var(--tracking-snug)}
+  .doc code{font-family:ui-monospace,Menlo,monospace;font-size:var(--text-sm);background:var(--color-surface-raised);border:var(--border-width) solid var(--color-border);border-radius:6px;padding:1px 6px}
+  .demo{background:var(--color-surface-raised);border:var(--border-width) solid var(--color-border);border-radius:var(--radius-2xl);padding:var(--space-18);display:flex;flex-wrap:wrap;gap:var(--space-12);align-items:center}
+  .demo--col{flex-direction:column;align-items:stretch;max-width:430px}
+  .demo--bg{background:var(--color-surface)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--space-12);width:100%}
+  .sw{display:flex;flex-direction:column;gap:var(--space-4);font-size:var(--text-xs);color:var(--color-text-muted)}
+  .sw i{display:block;height:48px;border-radius:var(--radius-md);border:var(--border-width) solid var(--color-border)}
+  .sw b{color:var(--color-text);font-weight:var(--weight-semibold);font-size:var(--text-sm)}
+  .row-demo{display:flex;align-items:baseline;gap:var(--space-16);width:100%;border-bottom:var(--border-width) solid var(--color-border);padding-bottom:var(--space-8)}
+  .row-demo small{width:150px;flex:none;color:var(--color-text-muted)}
+  .bar{background:var(--color-accent);height:12px;border-radius:3px}
+  #theme{align-self:flex-end}
+</style>
+</head>
+<body>
+<div class="doc">
+  <header>
+    <div class="page-header"><span class="eyebrow">Crew Week</span><h1 class="h1">Design system</h1>
+      <p class="muted">Tokens and components, rendered live from <code>styles/</code> and <code>src/components.js</code>.</p></div>
+    <button class="button button--ghost" id="theme" type="button">Toggle dark</button>
+  </header>
+
+  <section><h2>Colour</h2><div class="demo"><div class="grid" id="colors"></div></div></section>
+  <section><h2>People</h2><p class="muted">One flat colour per person, set as <code>--tone</code> on a parent so avatars, rings, dots and chips pick it up.</p><div class="demo"><div class="grid" id="people"></div></div></section>
+  <section><h2>Type</h2><div class="demo" id="type"></div></section>
+  <section><h2>Space &amp; radius</h2><div class="demo"><div class="grid" id="space" style="grid-template-columns:1fr"></div><div class="grid" id="radius"></div></div></section>
+
+  <section><h2>Button</h2><div class="demo" id="buttons"></div></section>
+  <section><h2>IconButton &amp; Stepper</h2><div class="demo" id="icons"></div></section>
+  <section><h2>Avatar &amp; Ring</h2><div class="demo" id="rings"></div></section>
+  <section><h2>Chip &amp; Banner</h2><div class="demo demo--col" id="chips"></div></section>
+  <section><h2>ListItem &amp; DeviceRow</h2><div class="demo demo--col demo--bg" id="lists"></div></section>
+  <section><h2>ProgressBar &amp; PageHeader</h2><div class="demo demo--col" id="misc"></div></section>
+  <section><h2>WeekCard</h2><div class="demo demo--col demo--bg" id="weekcards"></div></section>
+  <section><h2>WorkoutCard</h2><div class="demo demo--col demo--bg" id="workouts"></div></section>
+</div>
+
+<script type="module">
+import {PEOPLE, WORKOUTS} from './src/data.js';
+import {Button, IconButton, Avatar, Ring, Chip, Banner, ListItem, ProgressBar, Stepper, PageHeader, DeviceRow, WeekCard, WorkoutCard, toneAttr} from './src/components.js';
+import {DEVICE_LIST} from './src/data.js';
+const $ = s => document.querySelector(s);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const sw = (n) => '<div class="sw"><i style="background:var(' + n + ')"></i><b>' + n.replace('--color-','') + '</b><span data-v="' + n + '"></span></div>';
+
+const colors = ['--color-surface','--color-surface-raised','--color-surface-inverse','--color-text','--color-text-muted','--color-border','--color-track','--color-accent','--color-success','--color-cheer'];
+$('#colors').innerHTML = colors.map(sw).join('');
+$('#people').innerHTML = Object.values(PEOPLE).map(p => sw(p.tone)).join('');
+function fillValues(){ document.querySelectorAll('[data-v]').forEach(e => e.textContent = css(e.dataset.v)); }
+
+$('#type').innerHTML = [
+  ['display-2xl','--display-2xl','Stepper 4'],['display-xl','--display-xl','Onboarding title'],['display-lg','--display-lg','Page title'],
+  ['display-md','--display-md','Profile name'],['display-sm','--display-sm','Stat value'],['display-xs','--display-xs','Workout type'],
+  ['text-lg','--text-lg','Lead paragraph'],['text-base','--text-base','Default body text'],['text-md','--text-md','Button label'],
+  ['text-sm','--text-sm','Secondary line'],['text-xs','--text-xs','Eyebrow caption']
+].map(([n,v,s]) => '<div class="row-demo"><small>' + n + ' · ' + css(v) + '</small><span style="font-size:var(' + v + ');font-family:var(' + (n.startsWith('display') ? '--font-display' : '--font-body') + ');font-weight:' + (n.startsWith('display') ? 800 : 400) + '">' + s + '</span></div>').join('');
+
+$('#space').innerHTML = [2,4,6,8,10,12,14,16,18,20,22,24].map(n => '<div class="row-demo"><small>--space-' + n + '</small><div class="bar" style="width:var(--space-' + n + ')"></div></div>').join('');
+$('#radius').innerHTML = ['sm','md','lg','xl','2xl','sheet','pill'].map(n => '<div class="sw"><i style="border-radius:var(--radius-' + n + ');background:var(--color-surface)"></i><b>radius-' + n + '</b></div>').join('');
+
+$('#buttons').innerHTML = ['primary','accent','ghost','text'].map(v =>
+  Button({label:v, variant:v}) + Button({label:v + ' sm', variant:v, size:'sm'}) + Button({label:v + ' lg', variant:v, size:'lg'}) + Button({label:'disabled', variant:v, disabled:true})
+).join('') + Button({label:'With icon', variant:'accent', icon:'plus'}) + Button({label:'Block', block:true});
+
+$('#icons').innerHTML = ['home','crew','devices','me','back','down','check','plus','minus','close','heart','bell'].map(n => IconButton({icon:n, ariaLabel:n})).join('') +
+  Stepper({value:4, min:1, max:7, minusLabel:'Fewer', plusLabel:'More'}) + Stepper({value:1, min:1, max:7, minusLabel:'Fewer', plusLabel:'More'});
+
+$('#rings').innerHTML = Object.values(PEOPLE).map(p => '<span' + toneAttr(p) + '>' + Avatar(p) + '</span><span' + toneAttr(p) + '>' + Avatar(p, {size:'lg'}) + '</span>').join('') +
+  Object.values(PEOPLE).map(p => Ring(p, 96, 10, 32)).join('');
+
+$('#chips').innerHTML = '<div class="button-row">' + Chip({label:'Garmin'}) + Chip({label:'Synced', ok:true}) + Chip({label:'Maya', tone:'--color-person-maya', remove:{act:'x', id:'maya', label:'Remove Maya'}}) + '</div>' +
+  Banner({text:'Connect a device so your workouts count.'}) +
+  Banner({text:'Sam is paused this week.', tone:'--color-person-sam'}) +
+  Banner({text:'Dev has not moved today.', tone:'--color-person-dev', trailing:Button({label:'Nudge', size:'sm', variant:'accent'})});
+
+$('#lists').innerHTML = ListItem({tone:'--color-person-maya', leading:Avatar(PEOPLE.maya), title:'Maya', titleDisplay:true, subtitle:'Goal: 4 a week', trailing:Button({label:'Nudge', size:'sm', variant:'ghost'})}) +
+  DEVICE_LIST.slice(0,2).map(DeviceRow).join('');
+
+$('#misc').innerHTML = ProgressBar({steps:5, current:0}) + ProgressBar({steps:5, current:2}) + ProgressBar({steps:5, current:4}) +
+  PageHeader({eyebrow:'Sunday, Nov 29', title:'Good evening', lead:'Here is how your crew is doing.'});
+
+$('#weekcards').innerHTML = '<p class="eyebrow">Mine</p>' + WeekCard(PEOPLE.me, true) + '<p class="eyebrow">A friend</p>' + WeekCard(PEOPLE.maya, false) + '<p class="eyebrow">Paused</p>' + WeekCard(PEOPLE.sam, false);
+
+$('#workouts').innerHTML = WORKOUTS.filter(w => w.week === 'this' && w.who === 'maya').slice(0,2).map(w => WorkoutCard(w, false)).join('') +
+  WORKOUTS.filter(w => w.week === 'this' && w.who === 'me').slice(0,1).map(w => WorkoutCard(w, true)).join('');
+
+fillValues();
+$('#theme').addEventListener('click', () => {
+  const r = document.documentElement, dark = r.dataset.theme === 'dark';
+  r.dataset.theme = dark ? 'light' : 'dark';
+  fillValues();
+});
+</script>
+</body>
+</html>

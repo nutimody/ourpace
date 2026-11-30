@@ -1,0 +1,227 @@
+/* ==========================================================================
+   Component library · render functions
+   --------------------------------------------------------------------------
+   Each function returns an HTML string and pairs with a block in
+   styles/components.css (or styles/pages.css for the larger patterns).
+   Pages compose these; they never write button or card markup by hand.
+
+   Interaction is declarative. A component emits data attributes and
+   src/actions.js listens for them:
+     data-go="crew"                  navigate to a route
+     data-act="nudge" data-id="maya" run a named action
+
+   Primitives   Button · IconButton · Avatar · Ring · Chip · Banner
+                ListItem · ProgressBar · Stepper · PageHeader
+   Patterns     DeviceRow · WeekCard · WorkoutCard
+   ========================================================================== */
+import {icon} from './icons.js';
+import {PEOPLE, DAYS, TODAY_IDX, WEEK_LABEL, WEEKS_ON_GOAL} from './data.js';
+import {state, weekOf, statusOf} from './state.js';
+import {esc, cx, attr, fmtDate} from './utils.js';
+
+/* ---- tone helpers ----
+   Set the contextual --tone token so everything inside takes a person's colour. */
+export function toneStyle(token){ return token ? ' style="--tone:var(' + token + ')"' : ''; }
+export function toneAttr(person){ return toneStyle(person.tone); }
+export function initial(person){ return (person.name || '?').charAt(0).toUpperCase(); }
+
+/* ---- Button ----
+   {label, variant:'primary'|'accent'|'ghost'|'text', size:'sm'|'md'|'lg', block,
+    icon, iconSize, iconWeight, act, id, go, disabled, ariaLabel, type} */
+export function Button(o){
+  o = o || {};
+  const cls = cx(
+    'button',
+    o.variant && o.variant !== 'primary' && 'button--' + o.variant,
+    o.size && o.size !== 'md' && 'button--' + o.size,
+    o.block && 'button--block'
+  );
+  return '<button class="' + cls + '" type="' + (o.type || 'button') + '"' +
+    attr('data-act', o.act) + attr('data-id', o.id) + attr('data-go', o.go) +
+    attr('aria-label', o.ariaLabel) + (o.disabled ? ' disabled' : '') + '>' +
+    (o.icon ? icon(o.icon, o.iconSize || 16, o.iconWeight) : '') + esc(o.label || '') + '</button>';
+}
+
+/* ---- IconButton ---- {icon, act, id, ariaLabel, disabled} */
+export function IconButton(o){
+  return '<button class="icon-button" type="button"' + attr('data-act', o.act) + attr('data-id', o.id) +
+    attr('aria-label', o.ariaLabel) + (o.disabled ? ' disabled' : '') + '>' + icon(o.icon, 20) + '</button>';
+}
+
+/* ---- Avatar ---- person needs a name; colour comes from the surrounding --tone.
+   {size:'lg', tone:true} tone:true sets --tone on the avatar itself. */
+export function Avatar(person, o){
+  o = o || {};
+  return '<span class="' + cx('avatar', o.size === 'lg' && 'avatar--lg') + '"' +
+    (o.tone ? toneAttr(person) : '') + ' aria-hidden="true">' + esc(initial(person)) + '</span>';
+}
+
+/* ---- Ring ----
+   One arc per goal workout: filled when done, dotted when the week is paused. */
+function arc(cx0, cy0, r, a0, a1){
+  const rad = Math.PI / 180;
+  const x0 = cx0 + r * Math.cos(a0 * rad), y0 = cy0 + r * Math.sin(a0 * rad);
+  const x1 = cx0 + r * Math.cos(a1 * rad), y1 = cy0 + r * Math.sin(a1 * rad);
+  return 'M' + x0.toFixed(2) + ' ' + y0.toFixed(2) + 'A' + r + ' ' + r + ' 0 ' + ((a1 - a0) > 180 ? 1 : 0) + ' 1 ' + x1.toFixed(2) + ' ' + y1.toFixed(2);
+}
+export function Ring(person, size, stroke, labelSize){
+  const done = weekOf(person.id).done, n = person.goal;
+  const r = (size - stroke) / 2, c = size / 2, gap = n > 1 ? 16 : 0, span = 360 / n - gap;
+  const paused = person.paused && done < n;
+  let segs = '';
+  for (let i = 0; i < n; i++){
+    const a0 = -90 + i * (360 / n) + gap / 2, a1 = a0 + span;
+    const cls = 'ring__seg ring__seg--' + (i < done ? 'on' : (paused ? 'paused' : 'off'));
+    segs += n === 1
+      ? '<circle class="' + cls + '" cx="' + c + '" cy="' + c + '" r="' + r + '" stroke-width="' + stroke + '"/>'
+      : '<path class="' + cls + '" d="' + arc(c, c, r, a0, a1) + '" stroke-width="' + stroke + '"/>';
+  }
+  const label = '<text x="' + c + '" y="' + (c + labelSize * 0.36) + '" text-anchor="middle" font-size="' + labelSize + '">' + done +
+    '<tspan class="ring__total" font-size="' + (labelSize * 0.6) + '">/' + n + '</tspan></text>';
+  return '<svg class="ring"' + toneAttr(person) + ' width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size +
+    '" role="img" aria-label="' + esc(person.name + ': ' + done + ' of ' + n + ' workouts this week') + '">' + segs + label + '</svg>';
+}
+
+/* ---- Chip ---- {label, tone, ok, remove:{act, id, label}} */
+export function Chip(o){
+  const remove = o.remove
+    ? '<button class="chip__remove" type="button"' + attr('data-act', o.remove.act) + attr('data-id', o.remove.id) +
+      attr('aria-label', o.remove.label) + '>' + icon('close', 12, 3) + '</button>'
+    : '';
+  return '<span class="' + cx('chip', o.ok && 'chip--ok') + '"' + toneStyle(o.tone) + '>' + esc(o.label) + remove + '</span>';
+}
+
+/* ---- Banner ---- {text, tone, trailing} trailing is HTML, usually a Button */
+export function Banner(o){
+  return '<div class="' + cx('banner', o.trailing && 'banner--action') + '"' + toneStyle(o.tone) + '><span>' + esc(o.text) + '</span>' + (o.trailing || '') + '</div>';
+}
+
+/* ---- ListItem ---- {tone, leading, title, titleDisplay, subtitle, trailing}
+   leading and trailing are HTML (an Avatar, a Button). */
+export function ListItem(o){
+  return '<div class="list-item"' + toneStyle(o.tone) + '>' + (o.leading || '') +
+    '<div class="list-item__body"><span class="' + cx('list-item__title', o.titleDisplay && 'list-item__title--display') + '">' + esc(o.title) + '</span>' +
+    (o.subtitle ? '<span class="list-item__subtitle">' + esc(o.subtitle) + '</span>' : '') + '</div>' +
+    (o.trailing || '') + '</div>';
+}
+
+/* ---- ProgressBar ---- {steps, current} current is zero-based */
+export function ProgressBar(o){
+  let bars = '';
+  for (let i = 0; i < o.steps; i++) bars += '<i class="' + cx('progress__step', i <= o.current && 'progress__step--on') + '"></i>';
+  return '<div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="' + o.steps + '" aria-valuenow="' + (o.current + 1) +
+    '" aria-label="Step ' + (o.current + 1) + ' of ' + o.steps + '">' + bars + '</div>';
+}
+
+/* ---- Stepper ---- {value, min, max, minusAct, plusAct, minusLabel, plusLabel} */
+export function Stepper(o){
+  return '<div class="stepper">' +
+    IconButton({icon:'minus', act:o.minusAct, ariaLabel:o.minusLabel, disabled:o.value <= o.min}) +
+    '<div class="stepper__value num" aria-live="polite">' + o.value + '</div>' +
+    IconButton({icon:'plus', act:o.plusAct, ariaLabel:o.plusLabel, disabled:o.value >= o.max}) +
+    '</div>';
+}
+
+/* ---- PageHeader ---- {eyebrow, title, lead} */
+export function PageHeader(o){
+  return '<header class="page-header">' +
+    (o.eyebrow ? '<span class="eyebrow">' + esc(o.eyebrow) + '</span>' : '') +
+    '<h1 class="h1">' + esc(o.title) + '</h1>' +
+    (o.lead ? '<p class="muted">' + esc(o.lead) + '</p>' : '') + '</header>';
+}
+
+/* ==========================================================================
+   Patterns · built from the primitives above
+   ========================================================================== */
+
+/* ---- DeviceRow ---- one connectable device; used on Devices and in onboarding */
+export function DeviceRow(device){
+  const st = state.devices[device.id] || {on:false};
+  let subtitle = device.sub, trailing;
+  if (state.connecting[device.id]){
+    trailing = Button({label:'Connecting', disabled:true});
+  } else if (st.on){
+    subtitle = st.sync || 'Synced just now';
+    trailing = Button({label:'Connected', variant:'ghost', icon:'check', iconWeight:3, act:'manage', id:device.id, ariaLabel:'Manage ' + device.name});
+  } else {
+    trailing = Button({label:'Connect', variant:'accent', icon:'plus', iconWeight:2.5, act:'connect', id:device.id, ariaLabel:'Connect ' + device.name});
+  }
+  return ListItem({title:device.name, titleDisplay:true, subtitle:subtitle, trailing:trailing});
+}
+
+/* ---- WeekCard ---- ring + headline, seven day dots, three stats.
+   mine = true shows the signed-in person's own wording and today marker. */
+function Stat(value, label){
+  return '<div class="stat"><b class="stat__value num">' + esc(value) + '</b><span class="stat__label">' + esc(label) + '</span></div>';
+}
+function headline(big, small){
+  return '<span class="week-card__headline">' + esc(big) + '</span><span class="muted">' + esc(small) + '</span>';
+}
+export function WeekCard(person, mine){
+  const w = weekOf(person.id), left = person.goal - w.done;
+  let copy;
+  if (mine && person.paused && w.done < person.goal){
+    copy = headline('Paused this week', 'Your goal comes back next Monday.');
+  } else if (mine){
+    copy = left > 0
+      ? headline(left + ' more to hit your goal', 'Today is the last day of the week.')
+      : headline('Weekly goal hit', 'Nice work.');
+  } else {
+    copy = headline(statusOf(person.id).text, 'Goal: ' + person.goal + ' workouts a week');
+  }
+
+  let days = '';
+  for (let i = 0; i < 7; i++){
+    const done = w.days[i], isToday = i === TODAY_IDX;
+    days += '<div class="' + cx('day', isToday && 'day--today') + '">' +
+      '<span class="' + cx('day__dot', done && 'day__dot--done', isToday && mine && !done && 'day__dot--today') + '" aria-label="' + DAYS[i] + (done ? ' done' : '') + '">' +
+      (done ? icon('check', 16, 3) : '') + '</span>' + DAYS[i] + '</div>';
+  }
+
+  return '<section class="card week-card"' + toneAttr(person) + ' aria-label="Weekly stats">' +
+    '<div class="week-card__top"><div class="week-card__ring">' + Ring(person, 104, 11, 34) + '</div>' +
+    '<div class="week-card__copy"><span class="eyebrow">' + WEEK_LABEL + '</span>' + copy + '</div></div>' +
+    '<div class="day-strip">' + days + '</div>' +
+    '<div class="stat-grid">' +
+      Stat(w.mins, 'active min') +
+      Stat(w.kcal.toLocaleString('en-US'), 'calories') +
+      Stat(mine ? WEEKS_ON_GOAL : w.done + ' of ' + person.goal, mine ? 'weeks on goal' : 'workouts') +
+    '</div></section>';
+}
+
+/* ---- WorkoutCard ---- tap to expand details; friends' workouts can be cheered */
+function Detail(label, value){
+  return '<div><small>' + esc(label) + '</small><b class="num">' + esc(value) + '</b></div>';
+}
+export function WorkoutCard(w, mine){
+  const person = PEOPLE[w.who], open = !!state.open[w.id], cheered = !!state.cheered[w.id];
+  const count = (w.id.length * 3 + w.mins) % 5 + 1 + (cheered ? 1 : 0); /* stable sample count */
+
+  const line = '<span><b class="num">' + w.mins + '</b> min</span>' +
+    (w.km ? '<span><b class="num">' + w.km + '</b> km</span>' : '') +
+    '<span><b class="num">' + w.kcal + '</b> kcal</span>';
+
+  const more = open
+    ? '<div class="workout__more">' +
+        Detail('Avg heart rate', w.hr + ' bpm') +
+        Detail('Duration', w.mins + ' min') +
+        Detail('Calories', w.kcal + ' kcal') +
+        Detail(w.km ? 'Distance' : 'Time', w.km ? w.km + ' km' : w.time) +
+      '</div>'
+    : '';
+
+  const cheer = mine
+    ? '<span class="workout__cheers">' + count + ' cheers</span>'
+    : '<button class="' + cx('cheer-button', cheered && 'cheer-button--on') + '" type="button" data-act="cheer"' + attr('data-id', w.id) +
+      ' aria-pressed="' + cheered + '" aria-label="Cheer this workout">' + icon('heart', 16) + '<span class="num">' + count + '</span></button>';
+
+  return '<article class="' + cx('workout', open && 'workout--open') + '"' + toneAttr(person) + '>' +
+    '<button class="workout__toggle" type="button" data-act="toggle"' + attr('data-id', w.id) + ' aria-expanded="' + open + '">' +
+      '<div class="workout__head"><span class="workout__type">' + esc(w.type) + '</span><span class="workout__date">' + fmtDate(w.week, w.d) + ', ' + esc(w.time) + '</span></div>' +
+      '<div class="workout__line">' + line + '</div>' +
+      (w.note ? '<p class="workout__note">' + esc(w.note) + '</p>' : '') + more +
+    '</button>' +
+    '<div class="workout__foot">' + Chip({label:w.device}) +
+      '<span class="workout__meta"><span class="disclosure" aria-hidden="true">' + (open ? 'Less' : 'Details') + icon('down', 16) + '</span>' + cheer + '</span>' +
+    '</div></article>';
+}
