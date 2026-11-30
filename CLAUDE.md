@@ -6,7 +6,7 @@ Crew Week: a mobile-first prototype built with plain HTML, CSS and ES modules. N
 
 - Serve over http to test (`python3 serve.py`, a no-cache `http.server`). Modules don't load from `file://`.
 - Style through the tokens in `styles/tokens.css`. Don't hardcode colors, spacing or type values.
-- 8-point grid: padding, margins, gaps and component sizes use only 8, 16, 24, 32 (`--space-*`, `--size-*`, `--control-*`). Icons are 16 or 24. Type, borders, radii and focus outlines are exempt, plus named exceptions: `--button-pad-y` (4px top/bottom) and `--gap-icon` (4px icon to label) in buttons and tabs, `--icon-nav` (18px tab icons) and `--text-nav` (10px tab labels). Run `python3 check_grid.py` before committing.
+- 8-point grid: padding, margins, gaps and component sizes use only 8, 16, 24, 32 (`--space-*`, `--size-*`, `--control-*`). Icons are 16 or 24. Type, borders, radii and focus outlines are exempt, plus two named exceptions inside buttons: `--button-pad-y` (4px top/bottom) and `--gap-icon` (4px icon to label). Run `python3 check_grid.py` before committing.
 - Keep `src/data.js` free of DOM code. One module per page in `src/pages/`.
 - Don't edit `archive/`. It is a frozen reference.
 - Design-system page lives at `docs/design-system.html` and shares the app's stylesheets. Update it when tokens or components change.
