@@ -7,7 +7,7 @@
 
    Index
      Button (incl. icon and cheer variants) · Card · Avatar · Ring · Chip
-     Banner · List + List item · Search field · Tab bar · Nav icon · Toast · Sheet · Field + Input
+     Banner · List + List item · Search field · Option · Tab bar · Nav icon · Toast · Sheet · Field + Input
      Stepper · Progress · Cheer button · Disclosure
    ========================================================================== */
 
@@ -142,6 +142,24 @@
 .search > svg{position:absolute;left:var(--space-16);top:50%;transform:translateY(-50%);color:var(--color-text-muted);pointer-events:none}
 .search .search__input{padding-left:calc(var(--space-16) * 2 + var(--space-8))}   /* 16 inset + 16 icon + 8 gap */
 .search__input::placeholder{color:var(--color-text-muted)}
+
+/* ---- Option (checkbox / radio row) ----
+   Rows sit in a .card.option-list, divided by hairlines; the whole row is
+   the label, so it is the tap target (48px tall). */
+.option-list{padding:0;display:flex;flex-direction:column}
+.option{
+  display:flex;
+  align-items:center;
+  gap:var(--space-16);
+  min-height:var(--control-lg);
+  padding:var(--space-8) var(--space-16);
+  cursor:pointer;
+}
+.option + .option{border-top:var(--border-width) solid var(--color-border)}
+.option input{width:var(--space-16);height:var(--space-16);margin:0;flex:none;accent-color:var(--color-text);cursor:pointer}
+.option__text{display:flex;flex-direction:column;min-width:0}
+.option__label{font-weight:var(--weight-semibold)}
+.option__hint{font-size:var(--text-sm);color:var(--color-text-muted)}
 
 /* ---- Tab bar (floating card above the home indicator) ---- */
 .tab-bar{

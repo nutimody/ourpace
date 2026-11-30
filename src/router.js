@@ -1,6 +1,6 @@
 /* ==========================================================================
    Router · maps the URL hash to a page and paints it.
-     #home  #crew  #devices  #me  #friend-<id>  #welcome
+     #home  #crew  #devices  #me  #settings  #friend-<id>  #welcome
    ========================================================================== */
 import {PEOPLE} from './data.js';
 import {NavIcon} from './icons.js';
@@ -10,6 +10,7 @@ import {CrewPage} from './pages/crew.js';
 import {DevicesPage} from './pages/devices.js';
 import {ProfilePage} from './pages/profile.js';
 import {OnboardingPage} from './pages/onboarding.js';
+import {SettingsPage} from './pages/settings.js';
 
 export const TABS = [
   {id:'home',    label:'Home',    icon:'home'},
@@ -23,7 +24,8 @@ const PAGES = {
   crew: CrewPage,
   devices: DevicesPage,
   profile: ProfilePage,
-  onboarding: OnboardingPage
+  onboarding: OnboardingPage,
+  settings: SettingsPage
 };
 
 /* -> {page, tab, id}. tab is the highlighted tab, or null to hide the tab bar. */
@@ -37,6 +39,7 @@ export function route(){
   if (h === 'crew') return {page:'crew', tab:'crew'};
   if (h === 'devices') return {page:'devices', tab:'devices'};
   if (h === 'me') return {page:'profile', tab:'me', id:'me'};
+  if (h === 'settings') return {page:'settings', tab:'me'};
   return {page:'home', tab:'home'};
 }
 

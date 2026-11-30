@@ -19,8 +19,30 @@ export const state = {
   onboarded: !!saved.onboarded,
   open: {},                      /* workoutId -> expanded (not saved) */
   connecting: {},                /* deviceId -> in progress (not saved) */
-  deviceQuery: ''                /* Devices page search text (not saved) */
+  deviceQuery: '',               /* Devices page search text (not saved) */
+  prefs: loadPrefs(saved.prefs)  /* Settings page choices */
 };
+
+/* Settings defaults. Heart rate is private unless you choose to share it. */
+export const SHARE_FIELDS = [
+  {id:'mins', label:'Duration'},
+  {id:'km',   label:'Distance'},
+  {id:'kcal', label:'Calories'},
+  {id:'hr',   label:'Average heart rate'},
+  {id:'time', label:'Time of day'},
+  {id:'note', label:'Notes'}
+];
+function loadPrefs(p){
+  p = p || {};
+  const share = {mins:true, km:true, kcal:true, hr:false, time:true, note:true};
+  Object.keys(share).forEach(function(k){ if (p.share && typeof p.share[k] === 'boolean') share[k] = p.share[k]; });
+  return {
+    reminders: ['off', 'behind', 'daily'].indexOf(p.reminders) !== -1 ? p.reminders : 'behind',
+    allowNudges: p.allowNudges !== false,
+    friendGoalAlerts: p.friendGoalAlerts !== false,
+    share: share
+  };
+}
 
 /* The signed-in person's own settings live on PEOPLE.me */
 if (saved.meName) PEOPLE.me.name = saved.meName;
@@ -37,7 +59,8 @@ export function persist(){
       onboarded: state.onboarded,
       meName: PEOPLE.me.name,
       meGoal: PEOPLE.me.goal !== DEFAULT_GOAL ? PEOPLE.me.goal : undefined, /* only a goal the user chose */
-      mePaused: !!PEOPLE.me.paused
+      mePaused: !!PEOPLE.me.paused,
+      prefs: state.prefs
     }));
   } catch (e) { /* storage can be blocked; the demo still works for the session */ }
 }

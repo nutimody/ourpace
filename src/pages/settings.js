@@ -1,30 +1,67 @@
-/* Settings · a bottom sheet opened from your profile.
-   Edits a draft; nothing changes until Save, so Cancel or Escape discards. */
-import {PEOPLE} from '../data.js';
-import {Button, Stepper} from '../components.js';
+/* Settings · its own page, opened from the gear on your profile.
+   Every change applies and saves straight away (no Save button). Checkbox
+   and radio changes only touch what they affect, so focus never jumps. */
+import {PEOPLE, WORKOUTS} from '../data.js';
+import {state, SHARE_FIELDS} from '../state.js';
+import {Button, Option, Stepper} from '../components.js';
 import {GOAL_MIN, GOAL_MAX, goalCaption} from './onboarding.js';
 import {esc} from '../utils.js';
 
-export const draft = {goal:PEOPLE.me.goal, name:PEOPLE.me.name};
+const REMINDERS = [
+  {value:'off',    label:'Off'},
+  {value:'behind', label:'When I am behind', hint:'A nudge from us if your week needs it'},
+  {value:'daily',  label:'Every day',        hint:'One reminder each morning'}
+];
 
-/* Start a fresh draft from the saved values */
-export function resetDraft(){
-  draft.goal = PEOPLE.me.goal;
-  draft.name = PEOPLE.me.name;
+/* One of your own workouts, shown the way your crew would see it */
+const SAMPLE = WORKOUTS.filter(function(w){ return w.who === 'me' && w.km; })[0];
+
+export function sharePreview(share){
+  const w = SAMPLE, parts = [];
+  if (share.mins) parts.push(w.mins + ' min');
+  if (share.km && w.km) parts.push(w.km + ' km');
+  if (share.kcal) parts.push(w.kcal + ' kcal');
+  if (share.hr) parts.push(w.hr + ' bpm avg');
+  if (share.time) parts.push(w.time);
+  let text = w.type + (parts.length ? ' · ' + parts.join(' · ') : '');
+  if (share.note && w.note) text += ' \u201c' + w.note + '\u201d';
+  return 'Your crew sees: <b>' + esc(text) + '</b>';
 }
 
-export function SettingsSheet(){
-  return '<h2 class="h2" id="sheet-title">Settings</h2>' +
-    '<div class="field"><label id="settings-goal-label">Workouts per week</label>' +
-      '<div role="group" aria-labelledby="settings-goal-label">' +
-        Stepper({value:draft.goal, min:GOAL_MIN, max:GOAL_MAX, minusAct:'settingsgoalminus', plusAct:'settingsgoalplus',
-          minusLabel:'Fewer workouts a week', plusLabel:'More workouts a week'}) +
-      '</div>' +
-      '<p class="caption muted">' + esc(goalCaption(draft.goal)) + '. Changes count from this week.</p></div>' +
-    '<div class="field"><label for="settings-name">Your name</label>' +
-      '<input id="settings-name" class="input input--compact" type="text" value="' + esc(draft.name) + '" maxlength="20" autocomplete="given-name"></div>' +
-    '<div class="sheet__actions">' +
-      Button({label:'Save', variant:'accent', act:'settingssave'}) +
-      Button({label:'Cancel', variant:'ghost', act:'close'}) +
-    '</div>';
+function Group(id, title, body, role){
+  return '<section class="settings-group" aria-labelledby="' + id + '"><h2 class="h2" id="' + id + '">' + title + '</h2>' +
+    '<div class="card option-list" role="' + (role || 'group') + '" aria-labelledby="' + id + '">' + body + '</div></section>';
+}
+
+export function SettingsPage(){
+  const p = state.prefs, me = PEOPLE.me;
+
+  const back = '<div class="top-bar">' + Button({label:'Me', variant:'text', icon:'back', iconSize:24, go:'me', ariaLabel:'Back to your profile'}) + '</div>';
+
+  const goal = '<section class="settings-group" aria-labelledby="set-goal"><h2 class="h2" id="set-goal">Weekly goal</h2>' +
+    '<div class="card settings-goal">' +
+      Stepper({value:me.goal, min:GOAL_MIN, max:GOAL_MAX, minusAct:'setgoalminus', plusAct:'setgoalplus',
+        minusLabel:'Fewer workouts a week', plusLabel:'More workouts a week'}) +
+      '<p class="caption muted" aria-live="polite">' + me.goal + ' workout' + (me.goal === 1 ? '' : 's') + ' a week. ' + esc(goalCaption(me.goal)) + '.</p>' +
+    '</div></section>';
+
+  const name = '<section class="settings-group"><h2 class="h2"><label for="set-name">Your name</label></h2>' +
+    '<input id="set-name" class="input input--compact" type="text" value="' + esc(me.name) + '" maxlength="20" autocomplete="given-name"></section>';
+
+  const reminders = Group('set-reminders', 'Reminders', REMINDERS.map(function(r){
+    return Option({type:'radio', name:'reminders', value:r.value, label:r.label, hint:r.hint, checked:p.reminders === r.value, pref:'reminders'});
+  }).join(''), 'radiogroup');
+
+  const nudges = Group('set-nudges', 'Nudges', [
+    Option({label:'Let my crew nudge me', hint:'Friends can send one gentle nudge a day', checked:p.allowNudges, pref:'allowNudges'}),
+    Option({label:'Tell me when a friend hits their goal', hint:'So you can cheer them on', checked:p.friendGoalAlerts, pref:'friendGoalAlerts'})
+  ].join(''));
+
+  const share = Group('set-share', 'Share in workouts', SHARE_FIELDS.map(function(f){
+    return Option({label:f.label, checked:p.share[f.id], pref:'share.' + f.id});
+  }).join('')) +
+    '<p class="footnote settings-preview" id="share-preview" aria-live="polite">' + sharePreview(p.share) + '</p>';
+
+  return back + '<header class="page-header"><h1 class="h1">Settings</h1><p class="muted">Changes save as you make them.</p></header>' +
+    goal + name + reminders + nudges + share;
 }

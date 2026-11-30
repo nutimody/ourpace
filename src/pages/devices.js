@@ -26,5 +26,5 @@ export function DevicesPage(){
     }) +
     SearchField({id:'device-search', value:state.deviceQuery, placeholder:'Search devices', label:'Search devices'}) +
     '<div class="list" id="device-list" aria-live="polite">' + DeviceListItems(state.deviceQuery) + '</div>' +
-    '<p class="footnote">Your crew sees workouts and totals only. Heart rate details stay private to you unless you open a workout to share it.</p>';
+    '<p class="footnote">Your crew sees your workouts and totals. Choose which workout stats they see in Settings.</p>';
 }

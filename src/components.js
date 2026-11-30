@@ -12,6 +12,7 @@
 
    Primitives   Button · IconButton · Avatar · Ring · Chip · Banner
                 ListItem · ProgressBar · Stepper · PageHeader · SearchField
+                Option
    Patterns     DeviceRow · WeekCard · WorkoutCard
    ========================================================================== */
 import {icon} from './icons.js';
@@ -41,9 +42,9 @@ export function Button(o){
     (o.icon ? icon(o.icon, o.iconSize || 16, o.iconWeight) : '') + esc(o.label || '') + '</button>';
 }
 
-/* ---- IconButton ---- {icon, act, id, ariaLabel, disabled} */
+/* ---- IconButton ---- {icon, act, id, go, ariaLabel, disabled} */
 export function IconButton(o){
-  return '<button class="button button--ghost button--icon" type="button"' + attr('data-act', o.act) + attr('data-id', o.id) +
+  return '<button class="button button--ghost button--icon" type="button"' + attr('data-act', o.act) + attr('data-id', o.id) + attr('data-go', o.go) +
     attr('aria-label', o.ariaLabel) + (o.disabled ? ' disabled' : '') + '>' + icon(o.icon, 24) + '</button>';
 }
 
@@ -119,6 +120,16 @@ export function Stepper(o){
     '<div class="stepper__value num" aria-live="polite">' + o.value + '</div>' +
     IconButton({icon:'plus', act:o.plusAct, ariaLabel:o.plusLabel, disabled:o.value >= o.max}) +
     '</div>';
+}
+
+/* ---- Option ---- one checkbox or radio row, the whole row is the hit area.
+   {type:'checkbox'|'radio', name, value, label, hint, checked, pref}
+   pref names the setting it changes; actions.js reads it on 'change'. */
+export function Option(o){
+  return '<label class="option"><input type="' + (o.type || 'checkbox') + '"' + attr('name', o.name) + attr('value', o.value) +
+    attr('data-pref', o.pref) + (o.checked ? ' checked' : '') + '>' +
+    '<span class="option__text"><span class="option__label">' + esc(o.label) + '</span>' +
+    (o.hint ? '<span class="option__hint">' + esc(o.hint) + '</span>' : '') + '</span></label>';
 }
 
 /* ---- SearchField ---- {id, value, label, placeholder}

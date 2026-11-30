@@ -34,14 +34,14 @@ styles/
   pages.css           Page-specific layout.
 src/
   app.js              Entry point.
-  router.js           Hash router (#home, #crew, #devices, #me, #friend-<id>, #welcome).
+  router.js           Hash router (#home, #crew, #devices, #me, #settings, #friend-<id>, #welcome).
   state.js            App state.
   actions.js          Event handling.
   components.js       Shared UI builders.
   ui.js, utils.js, icons.js
   data.js             Demo data (no DOM). Swap for a real API later.
   pages/              One module per page: home, crew, devices, profile, onboarding,
-                      settings (the sheet opened from your profile).
+                      settings (opened from the gear on your profile).
 archive/
   index.v0-single-file.html   The original single-file version, kept for reference.
 personal-notes/       Private work log. Git-ignored, never committed.

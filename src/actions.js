@@ -11,7 +11,7 @@ import {render} from './router.js';
 import {toast, openSheet, closeSheet} from './ui.js';
 import {ob, STEPS, GOAL_MIN, GOAL_MAX, inviteLink, resetOnboarding} from './pages/onboarding.js';
 import {DeviceListItems} from './pages/devices.js';
-import {draft, resetDraft, SettingsSheet} from './pages/settings.js';
+import {sharePreview} from './pages/settings.js';
 import {Button} from './components.js';
 import {$, esc} from './utils.js';
 
@@ -73,15 +73,8 @@ export const actions = {
     toast(PEOPLE.me.paused ? 'Week paused. Your crew sees you are on a break.' : 'Welcome back. Your goal is on again.');
   },
   replay: function(){ resetOnboarding(); go('welcome'); },
-  settings: function(){ resetDraft(); openSheet(SettingsSheet()); },
-  settingsgoalminus: function(){ draft.goal = Math.max(GOAL_MIN, draft.goal - 1); refreshSettings('settingsgoalminus'); },
-  settingsgoalplus: function(){ draft.goal = Math.min(GOAL_MAX, draft.goal + 1); refreshSettings('settingsgoalplus'); },
-  settingssave: function(){
-    PEOPLE.me.goal = draft.goal;
-    PEOPLE.me.name = draft.name.trim() || DEFAULT_NAME;
-    persist(); closeSheet(); render(true);
-    toast('Saved. Your goal is ' + PEOPLE.me.goal + ' workout' + (PEOPLE.me.goal === 1 ? '' : 's') + ' a week.');
-  },
+  setgoalminus: function(){ PEOPLE.me.goal = Math.max(GOAL_MIN, PEOPLE.me.goal - 1); persist(); render(true); keepFocus('setgoalminus'); },
+  setgoalplus: function(){ PEOPLE.me.goal = Math.min(GOAL_MAX, PEOPLE.me.goal + 1); persist(); render(true); keepFocus('setgoalplus'); },
 
   /* ---- onboarding ---- */
   obnext: function(){
@@ -107,13 +100,24 @@ export const actions = {
   }
 };
 
-/* Redraw the settings sheet and keep focus on the control that was used
+/* After a re-render, put focus back on the stepper button that was used
    (or its partner, if that one just became disabled at the min/max). */
-function refreshSettings(act){
-  openSheet(SettingsSheet());
-  const other = act === 'settingsgoalminus' ? 'settingsgoalplus' : 'settingsgoalminus';
-  const el = $('#sheet [data-act="' + act + '"]:not([disabled])') || $('#sheet [data-act="' + other + '"]');
+function keepFocus(act){
+  const other = act === 'setgoalminus' ? 'setgoalplus' : 'setgoalminus';
+  const el = $('[data-act="' + act + '"]:not([disabled])') || $('[data-act="' + other + '"]');
   if (el) el.focus();
+}
+
+/* A checkbox or radio on the Settings page changed: save it, update the
+   preview, no re-render. data-pref is 'reminders', 'allowNudges' or 'share.<field>'. */
+function setPref(input){
+  const key = input.getAttribute('data-pref'), p = state.prefs;
+  if (key === 'reminders') p.reminders = input.value;
+  else if (key.indexOf('share.') === 0) p.share[key.slice(6)] = input.checked;
+  else p[key] = input.checked;
+  persist();
+  const preview = $('#share-preview');
+  if (preview) preview.innerHTML = sharePreview(p.share);
 }
 
 function addInvite(){
@@ -147,12 +151,21 @@ export function bindEvents(){
       const list = $('#device-list');
       if (list) list.innerHTML = DeviceListItems(state.deviceQuery);
     }
-    if (e.target.id === 'settings-name') draft.name = e.target.value;
     if (e.target.id === 'ob-invite') ob.invite = e.target.value;
     if (e.target.id === 'ob-name'){
       ob.name = e.target.value;
       const link = $('#ob-link');
       if (link) link.value = inviteLink();
+    }
+  });
+
+  document.addEventListener('change', function(e){
+    if (e.target.hasAttribute && e.target.hasAttribute('data-pref')) setPref(e.target);
+    if (e.target.id === 'set-name'){
+      PEOPLE.me.name = e.target.value.trim() || DEFAULT_NAME;
+      e.target.value = PEOPLE.me.name;
+      persist();
+      toast('Name saved.');
     }
   });
 

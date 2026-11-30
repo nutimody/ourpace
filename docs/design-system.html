@@ -50,6 +50,7 @@
   <section><h2>IconButton &amp; Stepper</h2><div class="demo" id="icons"></div></section>
   <section><h2>Avatar &amp; Ring</h2><div class="demo" id="rings"></div></section>
   <section><h2>Chip &amp; Banner</h2><div class="demo demo--col" id="chips"></div></section>
+  <section><h2>Option</h2><p class="muted">Checkbox or radio row. The whole row is the tap target; rows stack in a <code>.card.option-list</code>. Used on Settings.</p><div class="demo demo--col demo--bg" id="options"></div></section>
   <section><h2>SearchField</h2><p class="muted">Native search input with a leading icon. Used on Devices, where it filters the list as you type.</p><div class="demo demo--col demo--bg" id="search"></div></section>
   <section><h2>ListItem &amp; DeviceRow</h2><div class="demo demo--col demo--bg" id="lists"></div></section>
   <section><h2>ProgressBar &amp; PageHeader</h2><div class="demo demo--col" id="misc"></div></section>
@@ -60,7 +61,7 @@
 
 <script type="module">
 import {PEOPLE, WORKOUTS, CREW, DEVICE_LIST} from '../src/data.js';
-import {Button, IconButton, Avatar, Ring, Chip, Banner, ListItem, ProgressBar, Stepper, PageHeader, DeviceRow, WeekCard, WorkoutCard, SearchField, toneAttr} from '../src/components.js';
+import {Button, IconButton, Avatar, Ring, Chip, Banner, ListItem, ProgressBar, Stepper, PageHeader, DeviceRow, WeekCard, WorkoutCard, SearchField, Option, toneAttr} from '../src/components.js';
 import {CrewTile} from '../src/pages/home.js';
 import {TabBar} from '../src/router.js';
 const $ = s => document.querySelector(s);
@@ -103,6 +104,9 @@ $('#chips').innerHTML = '<div class="button-row">' + Chip({label:'Garmin'}) + Ch
   Banner({text:'Connect a device so your workouts count.'}) +
   Banner({text:'Sam is paused this week.', tone:'--color-person-sam'}) +
   Banner({text:'Dev has not moved today.', tone:'--color-person-dev', trailing:Button({label:'Nudge', variant:'accent'})});
+
+$('#options').innerHTML = '<div class="card option-list">' + Option({label:'Let my crew nudge me', hint:'Friends can send one gentle nudge a day', checked:true}) + Option({label:'Average heart rate'}) + '</div>' +
+  '<div class="card option-list">' + ['Off','When I am behind','Every day'].map((l, i) => Option({type:'radio', name:'demo-r', label:l, checked:i === 1})).join('') + '</div>';
 
 $('#search').innerHTML = SearchField({id:'demo-search', placeholder:'Search devices'}) + SearchField({id:'demo-search-2', value:'Garmin', placeholder:'Search devices'});
 
