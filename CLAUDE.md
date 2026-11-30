@@ -4,7 +4,7 @@ Crew Week: a mobile-first prototype built with plain HTML, CSS and ES modules. N
 
 ## Conventions
 
-- Serve over http to test (`python3 -m http.server`). Modules don't load from `file://`.
+- Serve over http to test (`python3 serve.py`, a no-cache `http.server`). Modules don't load from `file://`.
 - Style through the tokens in `styles/tokens.css`. Don't hardcode colors, spacing or type values.
 - Keep `src/data.js` free of DOM code. One module per page in `src/pages/`.
 - Don't edit `archive/`. It is a frozen reference.

@@ -7,8 +7,10 @@ A mobile-first prototype for a social weekly-workout tracker. Friends set a week
 ES modules don't load from `file://`, so serve the folder over http:
 
 ```sh
-python3 -m http.server
+python3 serve.py
 ```
+
+`serve.py` is `python3 -m http.server` with caching turned off, so a normal reload always shows your latest CSS and JS. Plain `python3 -m http.server` also works, but the browser may keep showing old files until you hard-refresh (Cmd+Shift+R).
 
 Then open:
 
@@ -19,6 +21,9 @@ Then open:
 
 ```
 index.html            App shell. Loads the styles and src/app.js.
+serve.py              Local dev server with caching off.
+assets/
+  icons/              Tab bar icons (SVG, drawn as CSS masks).
 docs/
   design-system.html  Live tokens and component library.
 styles/
