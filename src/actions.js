@@ -10,7 +10,6 @@ import {state, persist, todayKey, deviceById, nudgeable, addManual, removeManual
 import {render} from './router.js';
 import {toast, openSheet, closeSheet} from './ui.js';
 import {ob, STEPS, GOAL_MIN, GOAL_MAX, inviteLink, resetOnboarding} from './pages/onboarding.js';
-import {DeviceListItems} from './pages/devices.js';
 import {draft} from './pages/settings.js';
 import {logDraft, LOG_MAX_MINS} from './pages/log.js';
 import {Button} from './components.js';
@@ -204,11 +203,6 @@ export function bindEvents(){
       if (err && !err.hidden){ err.hidden = true; e.target.removeAttribute('aria-invalid'); }
     }
     if (e.target.id === 'log-note') logDraft.note = e.target.value;
-    if (e.target.id === 'device-search'){
-      state.deviceQuery = e.target.value;
-      const list = $('#device-list');
-      if (list) list.innerHTML = DeviceListItems(state.deviceQuery);
-    }
     if (e.target.id === 'ob-invite') ob.invite = e.target.value;
     if (e.target.id === 'ob-name'){
       ob.name = e.target.value;

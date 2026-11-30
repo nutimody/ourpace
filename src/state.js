@@ -20,7 +20,6 @@ export const state = {
   onboarded: !!saved.onboarded,
   open: {},                      /* workoutId -> expanded (not saved) */
   connecting: {},                /* deviceId -> in progress (not saved) */
-  deviceQuery: '',               /* Devices page search text (not saved) */
   prefs: loadPrefs(saved.prefs), /* Settings page choices */
   manual: []                     /* workouts you logged by hand (saved, merged into WORKOUTS) */
 };
