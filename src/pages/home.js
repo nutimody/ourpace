@@ -5,14 +5,15 @@ import {Avatar, Banner, Button} from '../components.js';
 import {cx, esc, listNames} from '../utils.js';
 
 /* The circle's week in one grid: a row per person (you first), a column per day.
-   Ink = a workout, yellow = today, outline = still to come, dashed = paused.
+   Ink = a workout, outline = still to come, dashed = paused. Yellow marks today once,
+   on the column header, and on your own empty cell (your move).
    The count at the end turns green when the goal is hit. Rows open that person. */
 function CircleRow(person){
   const mine = person.id === 'me', s = statusOf(person.id), w = weekOf(person.id);
   const paused = s.kind === 'paused', hit = s.kind === 'hit';
   let cells = '';
   for (let i = 0; i < 7; i++){
-    const cls = paused ? 'paused' : w.days[i] ? 'on' : i === TODAY_IDX ? 'now' : i > TODAY_IDX ? 'later' : '';
+    const cls = paused ? 'paused' : w.days[i] ? 'on' : mine && i === TODAY_IDX ? 'now' : i > TODAY_IDX ? 'later' : '';
     cells += '<i' + (cls ? ' class="' + cls + '"' : '') + '></i>';
   }
   const count = paused ? 'Paused' : w.done + '/' + person.goal;
