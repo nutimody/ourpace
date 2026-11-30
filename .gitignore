@@ -1,6 +1,9 @@
 # Private working notes. Never commit.
 personal-notes/
 
+# Full-size avatar photos (the app uses the small cleaned copies next to this folder)
+assets/avatars/originals/
+
 # macOS
 .DS_Store
 

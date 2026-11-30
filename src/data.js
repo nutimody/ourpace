@@ -6,13 +6,14 @@
 
 /* tone = the design token for this person's colour. Colour means a role, not
    an identity: you are one colour, every friend shares another. Status
-   (goal hit, paused) is shown separately by the tiles and cards. */
+   (goal hit, paused) is shown separately by the tiles and cards.
+   photo = a file in assets/avatars/ (optional; the avatar falls back to an initial). */
 export const PEOPLE = {
-  me:    {id:'me',    name:'Nuti',  goal:3, tone:'--color-person-me',        device:'Garmin'},
-  maya:  {id:'maya',  name:'Maya',  goal:4, tone:'--color-person-friend',  device:'Apple Watch'},
-  dev:   {id:'dev',   name:'Dev',   goal:4, tone:'--color-person-friend',  device:'Fitbit'},
-  sam:   {id:'sam',   name:'Sam',   goal:3, tone:'--color-person-friend',  device:'Garmin', paused:true},
-  priya: {id:'priya', name:'Priya', goal:4, tone:'--color-person-friend',  device:'Oura'}
+  me:    {id:'me',    name:'Nuti',  goal:3, tone:'--color-person-me',        device:'Garmin', photo:'me.jpg'},
+  maya:  {id:'maya',  name:'Maya',  goal:4, tone:'--color-person-friend',  device:'Apple Watch', photo:'maya.jpg'},
+  dev:   {id:'dev',   name:'Dev',   goal:4, tone:'--color-person-friend',  device:'Fitbit', photo:'dev.jpg'},
+  sam:   {id:'sam',   name:'Sam',   goal:3, tone:'--color-person-friend',  device:'Garmin', photo:'sam.jpg', paused:true},
+  priya: {id:'priya', name:'Priya', goal:4, tone:'--color-person-friend',  device:'Oura', photo:'priya.jpg'}
 };
 
 export const DEFAULT_NAME = 'Nuti';

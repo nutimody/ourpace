@@ -52,11 +52,18 @@ export function IconButton(o){
 }
 
 /* ---- Avatar ---- person needs a name; colour comes from the surrounding --tone.
+   With person.photo it shows the picture (from assets/avatars/), otherwise the
+   initial on the tone colour. Decorative: the name is always written next to it.
    {size:'lg', tone:true} tone:true sets --tone on the avatar itself. */
+export function photoUrl(person){
+  return person.photo ? new URL('../assets/avatars/' + person.photo, import.meta.url).href : '';
+}
 export function Avatar(person, o){
   o = o || {};
-  return '<span class="' + cx('avatar', o.size === 'lg' && 'avatar--lg') + '"' +
-    (o.tone ? toneAttr(person) : '') + ' aria-hidden="true">' + esc(initial(person)) + '</span>';
+  const photo = photoUrl(person);
+  return '<span class="' + cx('avatar', o.size === 'lg' && 'avatar--lg', photo && 'avatar--photo') + '"' +
+    (o.tone ? toneAttr(person) : '') + ' aria-hidden="true">' +
+    (photo ? '<img class="avatar__img" src="' + esc(photo) + '" alt="" decoding="async">' : esc(initial(person))) + '</span>';
 }
 
 /* ---- Ring ----
