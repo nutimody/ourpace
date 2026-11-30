@@ -34,11 +34,12 @@ export const WEEKS_ON_GOAL = '6 of 8';
 /* Weeks in a row on goal BEFORE this one. This week adds 1 once the goal is hit. */
 export const STREAK_BEFORE_THIS_WEEK = 5;
 
+/* Specific models, as they would show up nearby. battery = % shown once connected. */
 export const DEVICE_LIST = [
-  {id:'garmin', name:'Garmin',              sub:'Garmin Connect'},
-  {id:'apple',  name:'Apple Health',        sub:'Apple Watch and iPhone'},
-  {id:'google', name:'Google Fit / Fitbit', sub:'Fitbit and Pixel Watch'},
-  {id:'oura',   name:'Oura',                sub:'Oura Ring'}
+  {id:'apple',  name:'Apple Watch Series 9',  battery:82},
+  {id:'google', name:'Fitbit Charge 6',       battery:91},
+  {id:'garmin', name:'Garmin Forerunner 265', battery:64},
+  {id:'oura',   name:'Oura Ring 4',           battery:57}
 ];
 
 /* Workouts. d = day index within the week (0 = Monday). km of 0 means no distance. */

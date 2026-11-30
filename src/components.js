@@ -13,7 +13,7 @@
    Primitives   Button · IconButton · Avatar · Ring · Chip · Banner
                 ListItem · ProgressBar · Stepper · PageHeader · SearchField
                 Option · MenuRow · SwitchRow
-   Patterns     DeviceRow · WeekCard · WorkoutCard
+   Patterns     DeviceRow (+ connected DeviceCard) · WeekCard · WorkoutCard
    ========================================================================== */
 import {icon} from './icons.js';
 import {PEOPLE, DAYS, TODAY_IDX, WEEK_LABEL, WEEKS_ON_GOAL} from './data.js';
@@ -191,19 +191,29 @@ export function PageHeader(o){
    Patterns · built from the primitives above
    ========================================================================== */
 
-/* ---- DeviceRow ---- one connectable device; used on Devices and in onboarding */
+/* ---- DeviceRow ---- one device; used on Devices and in onboarding.
+   Connected: a card with battery, last sync and Manage.
+   Otherwise: a row that is nearby and ready to pair, with Connect. */
+function DeviceIcon(){ return '<span class="device-icon" aria-hidden="true">' + icon('devices', 24) + '</span>'; }
+export function lastSynced(st){
+  const sync = (st && st.sync) || 'Synced just now';
+  return 'Last ' + sync.charAt(0).toLowerCase() + sync.slice(1);
+}
 export function DeviceRow(device){
   const st = state.devices[device.id] || {on:false};
-  let subtitle = device.sub, trailing;
-  if (state.connecting[device.id]){
-    trailing = Button({label:'Connecting', disabled:true});
-  } else if (st.on){
-    subtitle = st.sync || 'Synced just now';
-    trailing = Button({label:'Connected', variant:'ghost', icon:'check', iconWeight:3, act:'manage', id:device.id, ariaLabel:'Manage ' + device.name});
-  } else {
-    trailing = Button({label:'Connect', variant:'accent', icon:'plus', iconWeight:2.5, act:'connect', id:device.id, ariaLabel:'Connect ' + device.name});
+  if (st.on && !state.connecting[device.id]){
+    return '<article class="device-card" aria-label="' + esc(device.name) + ', connected">' +
+      '<div class="device-card__main">' + DeviceIcon() +
+        '<div class="list-item__body"><span class="list-item__title list-item__title--display">' + esc(device.name) + '</span>' +
+        '<span class="list-item__subtitle">Connected \u00b7 ' + device.battery + '% battery</span></div></div>' +
+      '<div class="device-card__foot"><span class="muted">' + esc(lastSynced(st)) + '</span>' +
+        Button({label:'Manage', variant:'text', act:'manage', id:device.id, ariaLabel:'Manage ' + device.name}) + '</div>' +
+      '</article>';
   }
-  return ListItem({title:device.name, titleDisplay:true, subtitle:subtitle, trailing:trailing});
+  const trailing = state.connecting[device.id]
+    ? Button({label:'Connecting', disabled:true})
+    : Button({label:'Connect', variant:'accent', icon:'plus', iconWeight:2.5, act:'connect', id:device.id, ariaLabel:'Connect ' + device.name});
+  return ListItem({leading:DeviceIcon(), title:device.name, titleDisplay:true, subtitle:'Nearby \u00b7 Ready to pair', trailing:trailing});
 }
 
 /* ---- WeekCard ---- ring + headline, seven day dots, three stats.

@@ -141,6 +141,11 @@
   gap:var(--space-16);
   min-width:0;
 }
+.device-icon{flex:none;display:grid;place-items:center;color:var(--color-text)}
+.device-card{background:var(--color-surface-raised);border-radius:var(--radius-xl);padding:var(--space-16);display:flex;flex-direction:column;gap:var(--space-16)}
+.device-card__main{display:flex;align-items:center;gap:var(--space-16);min-width:0}
+.device-card__foot{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);font-size:var(--text-sm)}
+.device-card__foot .button--text{color:var(--color-text);margin-right:calc(-1 * var(--space-16))}
 .list-item__link{display:flex;align-items:center;gap:var(--space-16);flex:1;min-width:0;align-self:stretch;cursor:pointer}
 .list-item__link:hover .list-item__title{text-decoration:underline}
 .list-item__body{flex:1;min-width:0;display:flex;flex-direction:column;gap:0}

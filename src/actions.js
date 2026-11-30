@@ -12,7 +12,7 @@ import {toast, openSheet, closeSheet} from './ui.js';
 import {ob, STEPS, GOAL_MIN, GOAL_MAX, inviteLink, resetOnboarding} from './pages/onboarding.js';
 import {draft} from './pages/settings.js';
 import {logDraft, LOG_MAX_MINS} from './pages/log.js';
-import {Button} from './components.js';
+import {Button, lastSynced} from './components.js';
 import {$, esc, listNames} from './utils.js';
 
 const CONNECT_MS = 1300; /* pretend network delay */
@@ -86,7 +86,7 @@ export const actions = {
   manage: function(id){
     openSheet(
       '<h2 class="h2" id="sheet-title">' + esc(deviceName(id)) + '</h2>' +
-      '<p class="muted">' + esc(state.devices[id].sync || 'Synced just now') + '</p>' +
+      '<p class="muted">' + esc(lastSynced(state.devices[id])) + ' \u00b7 ' + deviceById(id).battery + '% battery</p>' +
       '<div class="sheet__actions">' +
         Button({label:'Sync now', variant:'accent', act:'sync', id:id}) +
         Button({label:'Disconnect', variant:'ghost', act:'disconnect', id:id}) +
