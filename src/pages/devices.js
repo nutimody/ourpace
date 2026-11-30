@@ -1,6 +1,6 @@
 /* Devices · search, connect, sync and disconnect wearables. */
 import {DEVICE_LIST} from '../data.js';
-import {state, connectedDevices} from '../state.js';
+import {state} from '../state.js';
 import {DeviceRow, PageHeader, SearchField} from '../components.js';
 import {esc} from '../utils.js';
 
@@ -22,7 +22,7 @@ export function DeviceListItems(query){
 export function DevicesPage(){
   return PageHeader({
       title: 'Devices',
-      lead: 'Workouts from every connected device land in your week automatically. ' + connectedDevices().length + ' connected.'
+      lead: 'Workouts from every connected device land in your week automatically.'
     }) +
     SearchField({id:'device-search', value:state.deviceQuery, placeholder:'Search devices', label:'Search devices'}) +
     '<div class="list" id="device-list" aria-live="polite">' + DeviceListItems(state.deviceQuery) + '</div>' +
