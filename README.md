@@ -39,6 +39,7 @@ src/
   actions.js          Event handling.
   components.js       Shared UI builders.
   ui.js, utils.js, icons.js
+  photo.js            Squares and shrinks a picked photo in the browser (no upload, no metadata).
   data.js             Demo data (no DOM). Swap for a real API later.
   pages/              One module per page: home, crew, devices, profile, onboarding,
                       settings (opened from the gear on your profile),

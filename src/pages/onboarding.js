@@ -1,7 +1,8 @@
 /* Onboarding · five steps: name, goal, devices, invites, recap. */
 import {PEOPLE, DEVICE_LIST} from '../data.js';
 import {state, anyDevice, connectedDevices} from '../state.js';
-import {Button, Chip, DeviceRow, ProgressBar, Ring, Stepper} from '../components.js';
+import {Avatar, Button, Chip, DeviceRow, ProgressBar, Ring, Stepper} from '../components.js';
+import {icon} from '../icons.js';
 import {esc} from '../utils.js';
 
 export const STEPS = 5;
@@ -9,12 +10,13 @@ export const GOAL_MIN = 1;
 export const GOAL_MAX = 7;
 
 /* Draft answers. Only written to PEOPLE.me when the flow finishes. */
-export const ob = {step:0, goal:PEOPLE.me.goal, name:PEOPLE.me.name, invite:''};
+export const ob = {step:0, goal:PEOPLE.me.goal, name:PEOPLE.me.name, invite:'', photo:null};   /* photo: data URL picked here */
 
 export function resetOnboarding(){
   ob.step = 0;
   ob.goal = PEOPLE.me.goal;
   ob.name = PEOPLE.me.name;
+  ob.photo = null;
 }
 
 export function inviteLink(){
@@ -31,6 +33,21 @@ function previewRing(size, stroke, labelSize){
   return Ring({id:'__new', name:ob.name || 'You', goal:ob.goal, tone:'--color-person-me'}, size, stroke, labelSize);
 }
 
+/* Optional profile photo. The file input is visually hidden; its label is
+   styled as the button, so it opens the native picker and stays keyboard
+   reachable (focus shows on the label via :focus-within). */
+function PhotoPicker(){
+  const me = PEOPLE.me;
+  const preview = {name:ob.name || me.name, photo:me.photo, photoData:ob.photo || me.photoData, tone:me.tone};
+  const has = !!ob.photo;
+  return '<div class="field"><label for="ob-photo">Photo <span class="muted">(optional)</span></label>' +
+    '<div class="photo-picker">' + Avatar(preview, {size:'lg', tone:true}) +
+      '<label class="button button--ghost photo-picker__button" for="ob-photo">' + icon('plus', 16) + (has ? 'Change photo' : 'Add photo') + '</label>' +
+      '<input id="ob-photo" class="visually-hidden" type="file" accept="image/*">' +
+      (has ? Button({label:'Remove', variant:'text', act:'obphotoremove'}) : '') +
+    '</div></div>';
+}
+
 /* ---- steps: each returns {body, cta} ---- */
 function stepName(){
   return {
@@ -38,7 +55,8 @@ function stepName(){
     body: '<span class="eyebrow">Welcome</span><h1 class="h1">Your week, with your people.</h1>' +
       '<p class="lead">Set your own goal, bring your own watch, and cheer each other on. No scoreboards and no shaming.</p>' +
       '<div class="field"><label for="ob-name">What should your crew call you?</label>' +
-      '<input id="ob-name" class="input" type="text" value="' + esc(ob.name) + '" maxlength="20" autocomplete="given-name" enterkeyhint="next"></div>'
+      '<input id="ob-name" class="input" type="text" value="' + esc(ob.name) + '" maxlength="20" autocomplete="given-name" enterkeyhint="next"></div>' +
+      PhotoPicker()
   };
 }
 

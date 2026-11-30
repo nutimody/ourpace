@@ -7,7 +7,8 @@ Rules (see styles/tokens.css):
   - --space-*, --size-*, --control-* tokens are multiples of 8.
   - Stylesheets don't put raw px on spacing or size properties; they use tokens.
   - JS icons are 16 or 24px, and ring sizes are multiples of 8.
-Exempt: type, border/stroke widths, radii, focus outlines, the phone frame.
+Exempt: type, border/stroke widths, radii, focus outlines, the phone frame,
+and any CSS line marked with a /* grid-exempt */ comment (say why next to it).
 Exits 1 and lists every problem if anything is off-grid.
 """
 import pathlib
@@ -44,7 +45,7 @@ for path in [*(ROOT / "styles").glob("*.css"), ROOT / "docs" / "design-system.ht
         for m in re.finditer(r"var\(--space-(\d+)\)", line):
             if m.group(1) not in SPACE_ALLOWED:
                 report(path, n, f"--space-{m.group(1)} is not on the grid (use 8/16/24/32)")
-        if path == tokens:
+        if path == tokens or "grid-exempt" in line:
             continue
         for m in SPACING_PROPS.finditer(line):
             for px in re.findall(r"(?<![\w.-])(\d+(?:\.\d+)?)px", m.group(3)):

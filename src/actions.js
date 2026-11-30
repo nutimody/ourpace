@@ -13,6 +13,7 @@ import {ob, STEPS, GOAL_MIN, GOAL_MAX, inviteLink, resetOnboarding} from './page
 import {DeviceListItems} from './pages/devices.js';
 import {draft} from './pages/settings.js';
 import {logDraft, LOG_MAX_MINS} from './pages/log.js';
+import {squarePhoto} from './photo.js';
 import {Button} from './components.js';
 import {$, esc, listNames} from './utils.js';
 
@@ -128,6 +129,7 @@ export const actions = {
   },
   obback: function(){ ob.step = Math.max(0, ob.step - 1); render(false); },
   obskip: function(){ state.onboarded = true; persist(); go('home'); },
+  obphotoremove: function(){ ob.photo = null; render(true); focusPhotoButton(); },
   goalminus: function(){ ob.goal = Math.max(GOAL_MIN, ob.goal - 1); render(true); },
   goalplus: function(){ ob.goal = Math.min(GOAL_MAX, ob.goal + 1); render(true); },
   copyinvite: function(){
@@ -139,6 +141,7 @@ export const actions = {
   obfinish: function(){
     PEOPLE.me.name = ob.name.trim() || DEFAULT_NAME;
     PEOPLE.me.goal = ob.goal;
+    if (ob.photo) PEOPLE.me.photoData = ob.photo;
     PEOPLE.me.paused = false;
     state.onboarded = true; persist(); go('home');
     toast('Welcome, ' + PEOPLE.me.name + '. Your week starts now.');
@@ -164,6 +167,20 @@ function setPref(input){
   }
   else if (key.indexOf('share.') === 0) p.share[key.slice(6)] = input.checked;
   else p[key] = input.checked;
+}
+
+function focusPhotoButton(){ const el = $('#ob-photo'); if (el) el.focus(); }
+
+/* Onboarding photo picked: square it, store it in the draft, redraw */
+function pickPhoto(input){
+  const file = input.files && input.files[0];
+  if (!file) return;
+  squarePhoto(file).then(function(dataUrl){
+    ob.photo = dataUrl; render(true); focusPhotoButton();
+    toast('Photo added.');
+  }, function(){
+    toast('That file could not be used as a photo. Try a JPG or PNG.');
+  });
 }
 
 function addInvite(){
@@ -216,6 +233,7 @@ export function bindEvents(){
   document.addEventListener('change', function(e){
     if (e.target.getAttribute && e.target.getAttribute('data-pref') === 'log.type'){ logDraft.type = e.target.value; return; }
     if (e.target.id === 'log-day'){ logDraft.d = Number(e.target.value); return; }
+    if (e.target.id === 'ob-photo'){ pickPhoto(e.target); return; }
     if (e.target.hasAttribute && e.target.hasAttribute('data-pref')) setPref(e.target);
   });
 
