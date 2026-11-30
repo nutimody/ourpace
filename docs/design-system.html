@@ -93,7 +93,7 @@ $('#buttons').innerHTML = ['primary','accent','tint','ghost','text'].map(v =>
   Button({label:v, variant:v}) + Button({label:'disabled', variant:v, disabled:true})
 ).join('') + Button({label:'With icon', variant:'accent', icon:'plus'}) + Button({label:'Block', block:true});
 
-$('#icons').innerHTML = ['home','crew','devices','me','back','down','check','plus','minus','close','heart','bell'].map(n => IconButton({icon:n, ariaLabel:n})).join('') +
+$('#icons').innerHTML = ['home','crew','devices','me','back','down','check','plus','minus','close','heart','bell','search','settings'].map(n => IconButton({icon:n, ariaLabel:n})).join('') +
   Stepper({value:4, min:1, max:7, minusLabel:'Fewer', plusLabel:'More'}) + Stepper({value:1, min:1, max:7, minusLabel:'Fewer', plusLabel:'More'});
 
 $('#rings').innerHTML = Object.values(PEOPLE).map(p => '<span' + toneAttr(p) + '>' + Avatar(p) + '</span><span' + toneAttr(p) + '>' + Avatar(p, {size:'lg'}) + '</span>').join('') +

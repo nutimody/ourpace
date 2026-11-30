@@ -1,7 +1,7 @@
 /* Profile · a person's week and workout feed. Serves both "Me" and a friend. */
 import {PEOPLE, WORKOUTS} from '../data.js';
 import {statusOf, weekOf} from '../state.js';
-import {Avatar, Banner, Button, WeekCard, WorkoutCard, toneAttr} from '../components.js';
+import {Avatar, Banner, Button, IconButton, WeekCard, WorkoutCard, toneAttr} from '../components.js';
 import {esc} from '../utils.js';
 
 function WeekGroup(pid, week, mine){
@@ -21,7 +21,8 @@ export function ProfilePage(pid){
 
   const identity = '<header class="identity"' + toneAttr(p) + '>' + Avatar(p, {size:'lg'}) +
     '<div class="identity__meta"><h1 class="h1">' + esc(p.name) + '</h1>' +
-    '<span class="muted">' + (mine ? 'Your profile · ' : '') + 'Goal: ' + p.goal + ' workouts a week · ' + esc(p.device) + '</span></div></header>';
+    '<span class="muted">' + (mine ? 'Your profile · ' : '') + 'Goal: ' + p.goal + ' workouts a week · ' + esc(p.device) + '</span></div>' +
+    (mine ? IconButton({icon:'settings', act:'settings', ariaLabel:'Settings'}) : '') + '</header>';
 
   const pausedBanner = (p.paused && !mine)
     ? Banner({tone:p.tone, text:'Paused this week. ' + p.name + ' is taking a break, so no goal and no nudges until they are back.'})

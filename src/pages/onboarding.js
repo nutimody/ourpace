@@ -22,7 +22,7 @@ export function inviteLink(){
   return 'crewweek.example/join/' + slug + '-4k2f';
 }
 
-function goalCaption(n){
+export function goalCaption(n){
   return n <= 2 ? 'Light and steady' : n <= 4 ? 'A solid rhythm' : n <= 6 ? 'A big week' : 'Every single day';
 }
 

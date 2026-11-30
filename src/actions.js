@@ -11,6 +11,7 @@ import {render} from './router.js';
 import {toast, openSheet, closeSheet} from './ui.js';
 import {ob, STEPS, GOAL_MIN, GOAL_MAX, inviteLink, resetOnboarding} from './pages/onboarding.js';
 import {DeviceListItems} from './pages/devices.js';
+import {draft, resetDraft, SettingsSheet} from './pages/settings.js';
 import {Button} from './components.js';
 import {$, esc} from './utils.js';
 
@@ -72,6 +73,15 @@ export const actions = {
     toast(PEOPLE.me.paused ? 'Week paused. Your crew sees you are on a break.' : 'Welcome back. Your goal is on again.');
   },
   replay: function(){ resetOnboarding(); go('welcome'); },
+  settings: function(){ resetDraft(); openSheet(SettingsSheet()); },
+  settingsgoalminus: function(){ draft.goal = Math.max(GOAL_MIN, draft.goal - 1); refreshSettings('settingsgoalminus'); },
+  settingsgoalplus: function(){ draft.goal = Math.min(GOAL_MAX, draft.goal + 1); refreshSettings('settingsgoalplus'); },
+  settingssave: function(){
+    PEOPLE.me.goal = draft.goal;
+    PEOPLE.me.name = draft.name.trim() || DEFAULT_NAME;
+    persist(); closeSheet(); render(true);
+    toast('Saved. Your goal is ' + PEOPLE.me.goal + ' workout' + (PEOPLE.me.goal === 1 ? '' : 's') + ' a week.');
+  },
 
   /* ---- onboarding ---- */
   obnext: function(){
@@ -96,6 +106,15 @@ export const actions = {
     toast('Welcome, ' + PEOPLE.me.name + '. Your week starts now.');
   }
 };
+
+/* Redraw the settings sheet and keep focus on the control that was used
+   (or its partner, if that one just became disabled at the min/max). */
+function refreshSettings(act){
+  openSheet(SettingsSheet());
+  const other = act === 'settingsgoalminus' ? 'settingsgoalplus' : 'settingsgoalminus';
+  const el = $('#sheet [data-act="' + act + '"]:not([disabled])') || $('#sheet [data-act="' + other + '"]');
+  if (el) el.focus();
+}
 
 function addInvite(){
   const name = ob.invite.trim();
@@ -128,6 +147,7 @@ export function bindEvents(){
       const list = $('#device-list');
       if (list) list.innerHTML = DeviceListItems(state.deviceQuery);
     }
+    if (e.target.id === 'settings-name') draft.name = e.target.value;
     if (e.target.id === 'ob-invite') ob.invite = e.target.value;
     if (e.target.id === 'ob-name'){
       ob.name = e.target.value;

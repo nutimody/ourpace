@@ -40,7 +40,8 @@ src/
   components.js       Shared UI builders.
   ui.js, utils.js, icons.js
   data.js             Demo data (no DOM). Swap for a real API later.
-  pages/              One module per page: home, crew, devices, profile, onboarding.
+  pages/              One module per page: home, crew, devices, profile, onboarding,
+                      settings (the sheet opened from your profile).
 archive/
   index.v0-single-file.html   The original single-file version, kept for reference.
 personal-notes/       Private work log. Git-ignored, never committed.
