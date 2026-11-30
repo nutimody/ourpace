@@ -1,7 +1,7 @@
-/* Home · a thin month strip, your week, then the whole circle's week in one grid. */
-import {PEOPLE, CREW, DAYS, TODAY_IDX, TODAY_LABEL, STREAK_BEFORE_THIS_WEEK} from '../data.js';
+/* Home · the whole circle's week in one grid. Your own week and month live on your profile. */
+import {PEOPLE, CREW, DAYS, TODAY_IDX, TODAY_LABEL} from '../data.js';
 import {anyDevice, statusOf, nudgeable, weekOf} from '../state.js';
-import {Avatar, Banner, Button, PageHeader, Timeline, WeekCard} from '../components.js';
+import {Avatar, Banner, Button} from '../components.js';
 import {cx, esc, listNames} from '../utils.js';
 
 /* The circle's week in one grid: a row per person (you first), a column per day.
@@ -31,11 +31,6 @@ export function CircleWeek(){
     [].concat('me', CREW).map(function(id){ return CircleRow(PEOPLE[id]); }).join('') + '</div>';
 }
 
-/* Weeks in a row on goal, counting this week only once it is hit */
-function streakWeeks(){
-  return STREAK_BEFORE_THIS_WEEK + (statusOf('me').kind === 'hit' ? 1 : 0);
-}
-
 /* One tap nudges every friend who is behind and not nudged today.
    Once nobody is left, it settles into a disabled "Nudged". */
 function NudgeAll(){
@@ -52,12 +47,7 @@ export function HomePage(){
     trailing: Button({label:'Connect', variant:'action', go:'devices'})
   });
 
-  return PageHeader({eyebrow:TODAY_LABEL, title:'Your week'}) +
-    noDevice +
-    Timeline(PEOPLE.me, {compact:true, note:streakWeeks() + '-week streak'}) +
-    WeekCard(PEOPLE.me, true) +
-    '<section class="stack" aria-label="Your circle">' +
-      '<div class="row"><h2 class="h2">Your circle</h2>' + NudgeAll() + '</div>' +
-      CircleWeek() +
-    '</section>';
+  return '<header class="page-header"><div class="page-header__top"><span class="eyebrow">' + esc(TODAY_LABEL) + '</span>' + NudgeAll() + '</div>' +
+    '<h1 class="h1">Your circle</h1></header>' +
+    noDevice + CircleWeek();
 }

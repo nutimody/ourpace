@@ -1,7 +1,7 @@
 /* Profile · a person's week and workout feed. Serves both "Me" and a friend. */
 import {PEOPLE, WORKOUTS} from '../data.js';
 import {statusOf, weekOf} from '../state.js';
-import {Avatar, Banner, Button, IconButton, WeekCard, WorkoutCard, toneAttr} from '../components.js';
+import {Avatar, Banner, Button, IconButton, Timeline, WeekCard, WorkoutCard, toneAttr} from '../components.js';
 import {esc} from '../utils.js';
 
 function WeekGroup(pid, week, mine){
@@ -45,7 +45,7 @@ export function ProfilePage(pid){
       act: hit ? 'cheerfriend' : 'nudge', id: pid
     }) + '</div>';
 
-  return back + identity + pausedBanner + WeekCard(p, mine) + tools + empty +
+  return back + identity + pausedBanner + WeekCard(p, mine) + (mine ? Timeline(p) : '') + tools + empty +
     '<section class="stack stack--lg" aria-label="Workouts">' +
       (mine
         ? '<div class="row"><h2 class="h2">Your workouts</h2>' + Button({label:'Log', variant:'ghost', icon:'plus', go:'log', ariaLabel:'Log a workout'}) + '</div>'

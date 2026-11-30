@@ -60,10 +60,6 @@
 .timeline__grid,.timeline__labels{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--space-8)}
 .timeline__labels{font-size:var(--text-xs);color:var(--color-text-subtle)}
 .timeline__summary{font-size:var(--text-sm);color:var(--color-text-muted)}
-.timeline--compact{gap:var(--space-8);padding-top:0;border-top:0}
-.timeline__caption{font-size:var(--text-sm);color:var(--color-text-muted)}
-.timeline__caption b{color:var(--color-text);font-weight:var(--weight-semibold)}
-.timeline--compact .tl-week{height:var(--space-16);padding:var(--gap-tick);gap:var(--gap-tick)}
 .tl-week{
   display:grid;grid-template-columns:repeat(7,1fr);gap:var(--gap-tick);
   height:var(--space-32);

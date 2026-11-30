@@ -55,7 +55,7 @@
   <section><h2>ProgressBar &amp; PageHeader</h2><div class="demo demo--col" id="misc"></div></section>
   <section><h2>Circle grid</h2><p class="muted">The circle's week in one table: a row per person (you first), a column per day. Ink is a workout, yellow is today, outline is still to come, dashed is paused; the count turns green when the goal is hit. Used on Home.</p><div class="demo demo--col demo--bg"><div id="tiles"></div></div></section>
   <section><h2>Meter</h2><p class="muted">The last five weeks as five bars (fill = workouts / goal: gray when short, solid ink when the goal is hit; dashed = paused; outlined = this week). Used on the Crew page.</p><div class="demo demo--col demo--bg"><div id="meters" style="display:flex;gap:var(--space-16)"></div></div></section>
-  <section><h2>Timeline</h2><p class="muted">A month of weeks, one cell per week, seven day segments. Ink is a workout, a green wash is a goal-hit week, dashed is paused, yellow is today. Arrows scroll back one month at a time.</p><div class="demo demo--col demo--bg" id="timeline"></div></section>
+  <section><h2>Timeline</h2><p class="muted">A month of weeks, one cell per week, seven day segments. Ink is a workout, a green wash is a goal-hit week, dashed is paused, yellow is today. Arrows scroll back one month at a time. Used on your own profile.</p><div class="demo demo--col demo--bg" id="timeline"></div></section>
   <section><h2>WeekCard</h2><div class="demo demo--col demo--bg" id="weekcards"></div></section>
   <section><h2>WorkoutCard</h2><div class="demo demo--col demo--bg" id="workouts"></div></section>
 </div>
@@ -125,7 +125,7 @@ $('#tabbar').innerHTML = ['home','crew','me'].map(id => '<nav class="tab-bar" st
 $('#tiles').innerHTML = CircleWeek();
 $('#meters').innerHTML = CREW.map(id => Meter(PEOPLE[id])).join('');
 
-$('#timeline').innerHTML = '<p class="eyebrow">Compact (Home)</p>' + Timeline(PEOPLE.me, {compact:true, note:'6-week streak'}) + '<p class="eyebrow">Full</p>' + Timeline(PEOPLE.me) + Timeline(PEOPLE.sam);
+$('#timeline').innerHTML = Timeline(PEOPLE.me) + Timeline(PEOPLE.sam);
 $('#weekcards').innerHTML = '<p class="eyebrow">Mine</p>' + WeekCard(PEOPLE.me, true) + '<p class="eyebrow">A friend</p>' + WeekCard(PEOPLE.maya, false) + '<p class="eyebrow">Paused</p>' + WeekCard(PEOPLE.sam, false);
 
 $('#workouts').innerHTML = WORKOUTS.filter(w => w.week === 'this' && w.who === 'maya').slice(0,2).map(w => WorkoutCard(w, false)).join('') +

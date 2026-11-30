@@ -285,8 +285,7 @@ export function Meter(person){
    Ink = a workout, track = none, a hit week sits on green, paused is dashed,
    today is the one yellow mark. Older months by scrolling back. */
 const MONTH = {month:'short', day:'numeric'};
-export function Timeline(person, o){
-  o = o || {};
+export function Timeline(person){
   const back = state.timelineBack, weeks = timelineWeeks(person.id, back);
   const real = weeks.filter(Boolean);
   const first = real[0], last = real[real.length - 1];
@@ -313,14 +312,6 @@ export function Timeline(person, o){
       IconButton({icon:'back', iconSize:16, act:'tlback', ariaLabel:'Earlier month', disabled:back >= TIMELINE_MAX_BACK}) +
       IconButton({icon:'chevron', iconSize:16, act:'tlforward', ariaLabel:'Later month', disabled:back === 0}) +
     '</div>';
-
-  /* compact: a thin strip. Caption (range, plus o.note such as the streak) and arrows on one line. */
-  if (o.compact){
-    return '<section class="timeline timeline--compact" aria-label="Consistency, ' + esc(range) + '">' +
-      '<div class="row"><p class="timeline__caption num"><b>' + esc(range) + '</b>' + (o.note ? ' <span>' + esc(o.note) + '</span>' : '') + '</p>' + nav + '</div>' +
-      '<div class="timeline__grid">' + cells + '</div>' +
-    '</section>';
-  }
 
   return '<section class="timeline" aria-label="Consistency, ' + esc(range) + '">' +
     '<div class="row"><div class="timeline__head"><span class="eyebrow">Consistency</span><b class="num">' + esc(range) + '</b></div>' +
