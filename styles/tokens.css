@@ -85,8 +85,8 @@
   /* ---- Type ---- */
   /* One family for the whole app. Two tokens stay so headings and body can
      diverge again later without touching components. */
-  --font-display:'Manrope','Avenir Next','Segoe UI',system-ui,sans-serif;
-  --font-body:'Manrope','Segoe UI',system-ui,-apple-system,sans-serif;
+  --font-display:'DM Sans','Avenir Next','Segoe UI',system-ui,sans-serif;
+  --font-body:'DM Sans','Segoe UI',system-ui,-apple-system,sans-serif;
 
   --text-xs:12px;       /* eyebrows, captions, tab labels */
   --text-sm:13px;       /* secondary lines, small buttons */
