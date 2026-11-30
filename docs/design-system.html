@@ -38,7 +38,9 @@
     <button class="button button--ghost" id="theme" type="button">Toggle dark</button>
   </header>
 
-  <section><h2>Colour</h2><div class="demo"><div class="grid" id="colors"></div></div></section>
+  <section><h2>Palette</h2><p class="muted">The raw brand colours. Only <code>styles/tokens.css</code> reads these; components use the semantic roles below.</p><div class="demo"><div class="grid" id="palette"></div></div></section>
+  <section><h2>Colour roles · 60-30-10</h2><p class="muted"><b>60</b> neutral surfaces and ink text. <b>30</b> pastel tints for the week card, selection and tile status. <b>10</b> yellow accent for calls to action and celebration.</p>
+    <div class="demo demo--col" style="max-width:none"><span class="eyebrow">60 · Neutral</span><div class="grid" id="c60"></div><span class="eyebrow">30 · Tint</span><div class="grid" id="c30"></div><span class="eyebrow">10 · Accent</span><div class="grid" id="c10"></div><span class="eyebrow">Lines &amp; meaning</span><div class="grid" id="cmeta"></div></div></section>
   <section><h2>People</h2><p class="muted">One flat colour per person, set as <code>--tone</code> on a parent so avatars, rings, dots and chips pick it up.</p><div class="demo"><div class="grid" id="people"></div></div></section>
   <section><h2>Type</h2><div class="demo" id="type"></div></section>
   <section><h2>Space &amp; radius</h2><div class="demo"><div class="grid" id="space" style="grid-template-columns:1fr"></div><div class="grid" id="radius"></div></div></section>
@@ -49,22 +51,30 @@
   <section><h2>Chip &amp; Banner</h2><div class="demo demo--col" id="chips"></div></section>
   <section><h2>ListItem &amp; DeviceRow</h2><div class="demo demo--col demo--bg" id="lists"></div></section>
   <section><h2>ProgressBar &amp; PageHeader</h2><div class="demo demo--col" id="misc"></div></section>
+  <section><h2>CrewTile</h2><p class="muted">Raised while in progress, <code>surface-celebrate</code> when the goal is hit, <code>surface-calm</code> when paused.</p><div class="demo demo--col demo--bg"><div class="tile-grid" id="tiles"></div></div></section>
   <section><h2>WeekCard</h2><div class="demo demo--col demo--bg" id="weekcards"></div></section>
   <section><h2>WorkoutCard</h2><div class="demo demo--col demo--bg" id="workouts"></div></section>
 </div>
 
 <script type="module">
-import {PEOPLE, WORKOUTS} from './src/data.js';
-import {Button, IconButton, Avatar, Ring, Chip, Banner, ListItem, ProgressBar, Stepper, PageHeader, DeviceRow, WeekCard, WorkoutCard, toneAttr} from './src/components.js';
-import {DEVICE_LIST} from './src/data.js';
+import {PEOPLE, WORKOUTS, CREW, DEVICE_LIST} from '../src/data.js';
+import {Button, IconButton, Avatar, Ring, Chip, Banner, ListItem, ProgressBar, Stepper, PageHeader, DeviceRow, WeekCard, WorkoutCard, toneAttr} from '../src/components.js';
+import {CrewTile} from '../src/pages/home.js';
 const $ = s => document.querySelector(s);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const sw = (n) => '<div class="sw"><i style="background:var(' + n + ')"></i><b>' + n.replace('--color-','') + '</b><span data-v="' + n + '"></span></div>';
+const sw = (n) => '<div class="sw"><i style="background:var(' + n + ')"></i><b>' + n.replace('--color-','').replace('--palette-','') + '</b><span data-v="' + n + '"></span></div>';
 
-const colors = ['--color-surface','--color-surface-raised','--color-surface-inverse','--color-text','--color-text-muted','--color-border','--color-track','--color-accent','--color-success','--color-cheer'];
-$('#colors').innerHTML = colors.map(sw).join('');
+$('#palette').innerHTML = ['white','ink','gray-600','gray-500','blue-50','blue-200','pink-200','cream-100','yellow-200','yellow-400'].map(n => sw('--palette-' + n)).join('');
+$('#c60').innerHTML = ['surface','surface-raised','surface-inverse','text','text-muted','text-subtle'].map(n => sw('--color-' + n)).join('');
+$('#c30').innerHTML = ['surface-tint','selected','surface-celebrate','surface-calm'].map(n => sw('--color-' + n)).join('');
+$('#c10').innerHTML = ['accent','accent-soft'].map(n => sw('--color-' + n)).join('');
+$('#cmeta').innerHTML = ['border','track','focus','ring','success','cheer','on-tone'].map(n => sw('--color-' + n)).join('');
 $('#people').innerHTML = Object.values(PEOPLE).map(p => sw(p.tone)).join('');
-function fillValues(){ document.querySelectorAll('[data-v]').forEach(e => e.textContent = css(e.dataset.v)); }
+/* Show each token as the colour it resolves to (tokens reference the palette, so the raw value is a var()). */
+function resolved(n){ const i = document.createElement('i'); i.style.color = 'var(' + n + ')'; document.body.appendChild(i); const c = getComputedStyle(i).color; i.remove();
+  const m = c.match(/^color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)/);
+  return m ? 'rgb(' + [m[1], m[2], m[3]].map(v => Math.round(v * 255)).join(', ') + ')' : c; }
+function fillValues(){ document.querySelectorAll('[data-v]').forEach(e => e.textContent = resolved(e.dataset.v)); }
 
 $('#type').innerHTML = [
   ['display-2xl','--display-2xl','Stepper 4'],['display-xl','--display-xl','Onboarding title'],['display-lg','--display-lg','Page title'],
@@ -86,7 +96,7 @@ $('#icons').innerHTML = ['home','crew','devices','me','back','down','check','plu
 $('#rings').innerHTML = Object.values(PEOPLE).map(p => '<span' + toneAttr(p) + '>' + Avatar(p) + '</span><span' + toneAttr(p) + '>' + Avatar(p, {size:'lg'}) + '</span>').join('') +
   Object.values(PEOPLE).map(p => Ring(p, 96, 10, 32)).join('');
 
-$('#chips').innerHTML = '<div class="button-row">' + Chip({label:'Garmin'}) + Chip({label:'Synced', ok:true}) + Chip({label:'Maya', tone:'--color-person-maya', remove:{act:'x', id:'maya', label:'Remove Maya'}}) + '</div>' +
+$('#chips').innerHTML = '<div class="button-row">' + Chip({label:'Garmin'}) + Chip({label:'Synced', ok:true}) + Chip({label:'Nice work!', variant:'accent'}) + Chip({label:'6-week streak', variant:'accent-soft'}) + Chip({label:'Maya', tone:'--color-person-maya', remove:{act:'x', id:'maya', label:'Remove Maya'}}) + '</div>' +
   Banner({text:'Connect a device so your workouts count.'}) +
   Banner({text:'Sam is paused this week.', tone:'--color-person-sam'}) +
   Banner({text:'Dev has not moved today.', tone:'--color-person-dev', trailing:Button({label:'Nudge', size:'sm', variant:'accent'})});
@@ -96,6 +106,8 @@ $('#lists').innerHTML = ListItem({tone:'--color-person-maya', leading:Avatar(PEO
 
 $('#misc').innerHTML = ProgressBar({steps:5, current:0}) + ProgressBar({steps:5, current:2}) + ProgressBar({steps:5, current:4}) +
   PageHeader({eyebrow:'Sunday, Nov 29', title:'Good evening', lead:'Here is how your crew is doing.'});
+
+$('#tiles').innerHTML = CREW.map(id => CrewTile(PEOPLE[id])).join('');
 
 $('#weekcards').innerHTML = '<p class="eyebrow">Mine</p>' + WeekCard(PEOPLE.me, true) + '<p class="eyebrow">A friend</p>' + WeekCard(PEOPLE.maya, false) + '<p class="eyebrow">Paused</p>' + WeekCard(PEOPLE.sam, false);
 

@@ -21,7 +21,6 @@ function FriendRow(id){
 
 function InvitedRow(name){
   return ListItem({
-    tone: '--color-text-muted',
     leading: Avatar({name:name}),
     title: name,
     subtitle: 'Invite sent. Waiting for them to join.',

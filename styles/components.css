@@ -12,7 +12,8 @@
    ========================================================================== */
 
 /* ---- Button ----
-   Variants: (default) primary · --accent · --ghost · --text
+   Variants: (default) primary (ink) · --accent (yellow call to action)
+             --ghost (raised pill) · --text
    Sizes:    --sm · (default) md · --lg     Modifier: --block */
 .button{
   min-height:var(--control-md);
@@ -29,7 +30,7 @@
   flex:none;
 }
 .button--accent{background:var(--color-accent);color:var(--color-on-accent)}
-.button--ghost{background:transparent;border:var(--border-width-strong) solid var(--color-border);color:var(--color-text)}
+.button--ghost{background:var(--color-surface-raised);border:var(--border-width-strong) solid var(--color-border);color:var(--color-text)}
 .button--text{background:transparent;color:var(--color-text-muted);padding:0 var(--space-4)}
 .button[disabled]{background:transparent;border:var(--border-width-strong) solid var(--color-border);color:var(--color-text-muted);cursor:default}
 .button--sm{min-height:var(--control-sm);padding:0 var(--space-12);font-size:var(--text-sm)}
@@ -62,13 +63,15 @@
 }
 .icon-button[disabled]{opacity:.4;cursor:default}
 
-/* ---- Card ---- */
+/* ---- Card ----
+   Flat: raised white on the gray page, no outline. --tint swaps to surface-tint. */
 .card{
   background:var(--color-surface-raised);
-  border:var(--border-width) solid var(--color-border);
+  border:0;
   border-radius:var(--radius-2xl);
   padding:var(--space-18);
 }
+.card--tint{background:var(--color-surface-tint)}
 
 /* ---- Avatar (reads --tone) ---- */
 .avatar{
@@ -81,9 +84,8 @@
   font-family:var(--font-display);
   font-weight:var(--weight-bold);
   font-size:var(--text-sm);
-  background:color-mix(in srgb,var(--tone,var(--color-text-muted)) 24%,var(--color-surface-raised));
-  color:var(--color-text);
-  border:var(--border-width-avatar) solid var(--tone,var(--color-text-muted));
+  background:var(--tone,var(--color-track));
+  color:var(--color-on-tone);
 }
 .avatar--lg{width:56px;height:56px;font-size:var(--display-sm)}
 
@@ -93,10 +95,11 @@
 .ring__total{fill:var(--color-text-muted);font-weight:var(--weight-semibold)}
 .ring__seg{fill:none;stroke-linecap:round}
 .ring__seg--off{stroke:var(--color-track)}
-.ring__seg--on{stroke:var(--tone,var(--color-accent))}
+.ring__seg--on{stroke:var(--color-ring)}
 .ring__seg--paused{stroke:var(--color-track);stroke-dasharray:.5 7}
 
-/* ---- Chip (tinted by --tone, neutral without one) ---- */
+/* ---- Chip (filled with --tone, neutral without one) ----
+   Variants: --ok (goal hit) · --accent (celebration, 10%) · --accent-soft */
 .chip{
   display:inline-flex;
   align-items:center;
@@ -105,28 +108,30 @@
   font-weight:var(--weight-semibold);
   padding:3px 9px;
   border-radius:var(--radius-pill);
-  background:color-mix(in srgb,var(--tone,var(--color-text-muted)) 16%,var(--color-surface-raised));
-  color:var(--color-text);
+  background:var(--tone,var(--color-track));
+  color:var(--color-on-tone);
 }
-.chip--ok{--tone:var(--color-success)}
+.chip--ok{--tone:var(--color-surface-celebrate);color:var(--color-text)}
+.chip--accent{--tone:var(--color-accent)}
+.chip--accent-soft{--tone:var(--color-accent-soft)}
 .chip__remove{
   width:24px;
   height:24px;
   border-radius:50%;
   display:grid;
   place-items:center;
-  background:color-mix(in srgb,var(--color-text) 10%,transparent);
+  background:color-mix(in srgb,var(--color-on-tone) 10%,transparent);
 }
 .chip-group{display:flex;flex-wrap:wrap;gap:var(--space-8)}
 .chip-group .chip{padding:var(--space-6) var(--space-6) var(--space-6) var(--space-12);font-size:var(--text-md);gap:var(--space-6)}
 
-/* ---- Banner (tinted by --tone) ---- */
+/* ---- Banner (tint surface, edged with --tone) ---- */
 .banner{
   display:flex;
   gap:var(--space-10);
   align-items:flex-start;
-  background:color-mix(in srgb,var(--tone,var(--color-accent)) 14%,var(--color-surface-raised));
-  border:var(--border-width) solid color-mix(in srgb,var(--tone,var(--color-accent)) 40%,var(--color-border));
+  background:var(--color-surface-tint);
+  border:var(--border-width-avatar) solid var(--tone,var(--color-selected));
   border-radius:var(--radius-lg);
   padding:var(--space-12) var(--space-14);
   font-size:var(--text-md);
@@ -137,7 +142,7 @@
 .list{display:flex;flex-direction:column;gap:var(--space-10)}
 .list-item{
   background:var(--color-surface-raised);
-  border:var(--border-width) solid var(--color-border);
+  border:0;
   border-radius:var(--radius-xl);
   padding:var(--space-12) var(--space-12) var(--space-12) var(--space-14);
   display:flex;
@@ -150,15 +155,16 @@
 .list-item__title--display{font-family:var(--font-display);font-size:var(--display-xs);font-weight:var(--weight-bold)}
 .list-item__subtitle{font-size:var(--text-sm);color:var(--color-text-muted)}
 
-/* ---- Tab bar ---- */
+/* ---- Tab bar (floating card above the home indicator) ---- */
 .tab-bar{
   flex:none;
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:var(--space-4);
-  padding:var(--space-8) var(--space-10) max(var(--space-10),env(safe-area-inset-bottom));
+  margin:0 var(--gutter) max(var(--space-12),env(safe-area-inset-bottom));
+  padding:var(--space-8);
   background:var(--color-surface-raised);
-  border-top:var(--border-width) solid var(--color-border);
+  border-radius:var(--radius-2xl);
 }
 .tab{
   display:flex;
@@ -173,7 +179,7 @@
   font-weight:var(--weight-semibold);
   color:var(--color-text-muted);
 }
-.tab[aria-current="page"]{color:var(--color-on-accent);background:var(--color-accent)}
+.tab[aria-current="page"]{color:var(--color-on-selected);background:var(--color-selected)}
 
 /* ---- Toast ---- */
 .toast{
@@ -224,7 +230,7 @@
   font:inherit;
   font-size:var(--text-lg);
 }
-.input:focus{outline:2px solid var(--color-accent);outline-offset:1px;border-color:var(--color-accent)}
+.input:focus{outline:2px solid var(--color-focus);outline-offset:1px;border-color:var(--color-focus)}
 .input--compact{min-height:var(--control-lg);border-radius:var(--radius-md);padding:0 var(--space-14);font-size:var(--text-md)}
 .input-group{display:flex;gap:var(--space-8)}
 .input-group .input{flex:1;min-width:0}
@@ -243,7 +249,7 @@
 /* ---- Progress (segmented steps) ---- */
 .progress{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--space-6)}
 .progress__step{height:6px;border-radius:3px;background:var(--color-track)}
-.progress__step--on{background:var(--color-accent)}
+.progress__step--on{background:var(--color-ring)}
 
 /* ---- Cheer button (toggle) ---- */
 .cheer-button{
@@ -257,8 +263,8 @@
   font-size:var(--text-sm);
   font-weight:var(--weight-semibold);
 }
-.cheer-button--on{background:color-mix(in srgb,var(--color-cheer) 16%,var(--color-surface-raised));border-color:var(--color-cheer)}
-.cheer-button--on svg{fill:var(--color-cheer);stroke:var(--color-cheer)}
+.cheer-button--on{background:var(--color-cheer);border-color:var(--color-cheer);color:var(--color-on-tone)}
+.cheer-button--on svg{fill:currentColor;stroke:currentColor}
 
 /* ---- Disclosure label ("Details" + chevron) ---- */
 .disclosure{display:inline-flex;align-items:center;gap:var(--space-4);font-size:var(--text-sm);color:var(--color-text-muted);font-weight:var(--weight-semibold)}

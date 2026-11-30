@@ -7,7 +7,10 @@
    for free.
 
    Layers
-     colour     surfaces, text, lines, meaning (accent/success), people
+     palette    the nine raw brand colours (+ white). The ONLY hex values in
+                the app. Nothing outside this file reads --palette-* directly.
+     colour     semantic roles built from the palette: surfaces, text, lines,
+                meaning (accent/selected/success), people
      type       families, size scale, weights, leading, tracking
      space      4px grid, named by pixel value (--space-12 = 12px)
      shape      radii, border widths
@@ -19,36 +22,65 @@
    is about". A parent sets it (style="--tone:var(--color-person-maya)") and
    avatars, rings, dots and chips inside pick it up. It is deliberately NOT
    defined on :root, so components can fall back when no person is in scope.
+
+   60-30-10
+     60  neutral   surface, surface-raised, text, text-muted (grays + ink)
+     30  tint      surface-tint, selected, surface-celebrate, surface-calm
+     10  accent    accent, accent-soft (yellow: calls to action, celebration)
    ========================================================================== */
 
 :root{
-  /* ---- Colour · surfaces ---- */
-  --color-surface:#E9EDEC;          /* page background */
-  --color-surface-raised:#FFFFFF;   /* cards, sheets, list rows */
-  --color-surface-inverse:#11181A;  /* toast, primary button */
-  --color-scrim:rgba(8,14,15,.5);
+  /* ---- Palette (primitives) ---- */
+  --palette-white:#FFFFFF;
+  --palette-ink:#191919;
+  --palette-gray-600:#5A5A5A;
+  --palette-gray-500:#747474;
+  --palette-blue-50:#E8F0FE;
+  --palette-blue-200:#AECBFA;
+  --palette-pink-200:#FFC9C9;
+  --palette-cream-100:#F6ECC3;
+  --palette-yellow-200:#F8E492;
+  --palette-yellow-400:#FFCC00;
+
+  /* ---- Colour · surfaces (60) ---- */
+  --color-surface:color-mix(in srgb,var(--palette-ink) 5%,var(--palette-white));  /* page background */
+  --color-surface-raised:var(--palette-white);   /* cards, sheets, list rows, tab bar */
+  --color-surface-inverse:var(--palette-ink);    /* toast, primary button */
+  --color-scrim:color-mix(in srgb,var(--palette-ink) 50%,transparent);
+
+  /* ---- Colour · tinted surfaces (30) ---- */
+  --color-surface-tint:var(--palette-blue-50);        /* week card, info banner */
+  --color-surface-celebrate:var(--palette-pink-200);  /* goal hit */
+  --color-surface-calm:var(--palette-cream-100);      /* paused, resting */
 
   /* ---- Colour · text ---- */
-  --color-text:#11181A;
-  --color-text-muted:#566669;
-  --color-text-inverse:#E9EDEC;     /* text on surface-inverse */
+  --color-text:var(--palette-ink);
+  --color-text-muted:var(--palette-gray-600);    /* 4.5:1+ on every surface */
+  --color-text-subtle:var(--palette-gray-500);   /* text on white only (4.25:1 on the gray page) */
+  --color-text-inverse:var(--palette-white);     /* text on surface-inverse */
 
   /* ---- Colour · lines ---- */
-  --color-border:#D8DFDE;
-  --color-track:#D9E0DF;            /* empty ring segments, progress rail */
+  --color-border:color-mix(in srgb,var(--palette-ink) 12%,var(--palette-white));
+  --color-track:color-mix(in srgb,var(--palette-ink) 9%,var(--palette-white));   /* empty ring segments, progress rail */
+  --color-focus:var(--palette-ink);
 
   /* ---- Colour · meaning ---- */
-  --color-accent:#2A44F5;           /* "you" and primary actions */
-  --color-on-accent:#FFFFFF;
-  --color-success:#0F7F57;          /* goal hit */
-  --color-cheer:#E4532F;            /* filled heart */
+  --color-accent:var(--palette-yellow-400);      /* (10) calls to action, celebration */
+  --color-accent-soft:var(--palette-yellow-200); /* quieter highlight chips */
+  --color-on-accent:var(--palette-ink);
+  --color-selected:var(--palette-blue-200);      /* active tab, done day */
+  --color-on-selected:var(--palette-ink);
+  --color-ring:var(--palette-ink);               /* filled ring segments, progress */
+  --color-success:var(--palette-ink);            /* "goal hit" text */
+  --color-cheer:var(--palette-pink-200);         /* cheered state */
+  --color-on-tone:var(--palette-ink);            /* text on any person colour or pastel */
 
-  /* ---- Colour · people (one flat magnet colour each) ---- */
-  --color-person-me:#2A44F5;
-  --color-person-maya:#E4532F;
-  --color-person-dev:#17A56F;
-  --color-person-priya:#D79A00;
-  --color-person-sam:#7C55E6;
+  /* ---- Colour · people (one pastel each; always paired with on-tone text) ---- */
+  --color-person-me:var(--palette-blue-200);
+  --color-person-maya:var(--palette-pink-200);
+  --color-person-dev:var(--palette-cream-100);
+  --color-person-priya:var(--palette-yellow-200);
+  --color-person-sam:var(--palette-blue-50);
 
   /* ---- Type ---- */
   --font-display:'Bricolage Grotesque','Avenir Next','Segoe UI',system-ui,sans-serif;
@@ -107,7 +139,7 @@
   --control-xl:52px;
 
   /* ---- Elevation · motion · layering ---- */
-  --shadow-phone:0 24px 60px rgba(10,20,20,.18);
+  --shadow-phone:0 24px 60px color-mix(in srgb,var(--palette-ink) 18%,transparent);
   --duration-fast:.12s;
   --duration-base:.2s;
   --ease:ease;
@@ -124,46 +156,44 @@
 }
 
 /* ---- Dark theme ----
-   Same names, new values. Follows the OS unless data-theme forces a choice. */
+   Same names, new values. Follows the OS unless data-theme forces a choice.
+   Neutrals flip to ink; tinted surfaces become dark mixes of their pastel.
+   Accent, selected and person colours stay bright and keep ink text on top. */
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --color-surface:#0C1213;
-    --color-surface-raised:#162022;
-    --color-surface-inverse:#EDF2F1;
-    --color-text:#EDF2F1;
-    --color-text-muted:#97A8AB;
-    --color-text-inverse:#0C1213;
-    --color-border:#243134;
-    --color-track:#2A393C;
-    --color-accent:#8896FF;
-    --color-on-accent:#0C1213;
-    --color-success:#47DFA0;
-    --color-cheer:#FF8062;
-    --color-person-me:#8896FF;
-    --color-person-maya:#FF8062;
-    --color-person-dev:#3DDC97;
-    --color-person-priya:#FFC93C;
-    --color-person-sam:#B79CFF;
+    --color-surface:var(--palette-ink);
+    --color-surface-raised:color-mix(in srgb,var(--palette-white) 7%,var(--palette-ink));
+    --color-surface-inverse:var(--palette-blue-50);
+    --color-surface-tint:color-mix(in srgb,var(--palette-blue-200) 18%,var(--palette-ink));
+    --color-surface-celebrate:color-mix(in srgb,var(--palette-pink-200) 24%,var(--palette-ink));
+    --color-surface-calm:color-mix(in srgb,var(--palette-cream-100) 18%,var(--palette-ink));
+    --color-text:var(--palette-white);
+    --color-text-muted:color-mix(in srgb,var(--palette-white) 72%,var(--palette-ink));
+    --color-text-subtle:color-mix(in srgb,var(--palette-white) 60%,var(--palette-ink));
+    --color-text-inverse:var(--palette-ink);
+    --color-border:color-mix(in srgb,var(--palette-white) 16%,var(--palette-ink));
+    --color-track:color-mix(in srgb,var(--palette-white) 14%,var(--palette-ink));
+    --color-focus:var(--palette-white);
+    --color-ring:var(--palette-white);
+    --color-success:var(--palette-white);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --color-surface:#0C1213;
-  --color-surface-raised:#162022;
-  --color-surface-inverse:#EDF2F1;
-  --color-text:#EDF2F1;
-  --color-text-muted:#97A8AB;
-  --color-text-inverse:#0C1213;
-  --color-border:#243134;
-  --color-track:#2A393C;
-  --color-accent:#8896FF;
-  --color-on-accent:#0C1213;
-  --color-success:#47DFA0;
-  --color-cheer:#FF8062;
-  --color-person-me:#8896FF;
-  --color-person-maya:#FF8062;
-  --color-person-dev:#3DDC97;
-  --color-person-priya:#FFC93C;
-  --color-person-sam:#B79CFF;
+  --color-surface:var(--palette-ink);
+  --color-surface-raised:color-mix(in srgb,var(--palette-white) 7%,var(--palette-ink));
+  --color-surface-inverse:var(--palette-blue-50);
+  --color-surface-tint:color-mix(in srgb,var(--palette-blue-200) 18%,var(--palette-ink));
+  --color-surface-celebrate:color-mix(in srgb,var(--palette-pink-200) 24%,var(--palette-ink));
+  --color-surface-calm:color-mix(in srgb,var(--palette-cream-100) 18%,var(--palette-ink));
+  --color-text:var(--palette-white);
+  --color-text-muted:color-mix(in srgb,var(--palette-white) 72%,var(--palette-ink));
+  --color-text-subtle:color-mix(in srgb,var(--palette-white) 60%,var(--palette-ink));
+  --color-text-inverse:var(--palette-ink);
+  --color-border:color-mix(in srgb,var(--palette-white) 16%,var(--palette-ink));
+  --color-track:color-mix(in srgb,var(--palette-white) 14%,var(--palette-ink));
+  --color-focus:var(--palette-white);
+  --color-ring:var(--palette-white);
+  --color-success:var(--palette-white);
   color-scheme:dark;
 }

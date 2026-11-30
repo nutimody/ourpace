@@ -82,13 +82,13 @@ export function Ring(person, size, stroke, labelSize){
     '" role="img" aria-label="' + esc(person.name + ': ' + done + ' of ' + n + ' workouts this week') + '">' + segs + label + '</svg>';
 }
 
-/* ---- Chip ---- {label, tone, ok, remove:{act, id, label}} */
+/* ---- Chip ---- {label, tone, ok, variant:'accent'|'accent-soft', remove:{act, id, label}} */
 export function Chip(o){
   const remove = o.remove
     ? '<button class="chip__remove" type="button"' + attr('data-act', o.remove.act) + attr('data-id', o.remove.id) +
       attr('aria-label', o.remove.label) + '>' + icon('close', 12, 3) + '</button>'
     : '';
-  return '<span class="' + cx('chip', o.ok && 'chip--ok') + '"' + toneStyle(o.tone) + '>' + esc(o.label) + remove + '</span>';
+  return '<span class="' + cx('chip', o.ok && 'chip--ok', o.variant && 'chip--' + o.variant) + '"' + toneStyle(o.tone) + '>' + esc(o.label) + remove + '</span>';
 }
 
 /* ---- Banner ---- {text, tone, trailing} trailing is HTML, usually a Button */
@@ -157,6 +157,10 @@ function Stat(value, label){
 function headline(big, small){
   return '<span class="week-card__headline">' + esc(big) + '</span><span class="muted">' + esc(small) + '</span>';
 }
+/* Goal hit: the headline earns the yellow accent chip instead of a muted line */
+function celebration(big, label){
+  return '<span class="week-card__headline">' + esc(big) + '</span>' + Chip({label:label, variant:'accent'});
+}
 export function WeekCard(person, mine){
   const w = weekOf(person.id), left = person.goal - w.done;
   let copy;
@@ -165,7 +169,7 @@ export function WeekCard(person, mine){
   } else if (mine){
     copy = left > 0
       ? headline(left + ' more to hit your goal', 'Today is the last day of the week.')
-      : headline('Weekly goal hit', 'Nice work.');
+      : celebration('Weekly goal hit', 'Nice work!');
   } else {
     copy = headline(statusOf(person.id).text, 'Goal: ' + person.goal + ' workouts a week');
   }
@@ -178,7 +182,7 @@ export function WeekCard(person, mine){
       (done ? icon('check', 16, 3) : '') + '</span>' + DAYS[i] + '</div>';
   }
 
-  return '<section class="card week-card"' + toneAttr(person) + ' aria-label="Weekly stats">' +
+  return '<section class="card card--tint week-card"' + toneAttr(person) + ' aria-label="Weekly stats">' +
     '<div class="week-card__top"><div class="week-card__ring">' + Ring(person, 104, 11, 34) + '</div>' +
     '<div class="week-card__copy"><span class="eyebrow">' + WEEK_LABEL + '</span>' + copy + '</div></div>' +
     '<div class="day-strip">' + days + '</div>' +

@@ -8,11 +8,12 @@
      Onboarding
    ========================================================================== */
 
-/* ---- Week card: ring + headline, seven day dots, three stats ---- */
+/* ---- Week card: ring + headline, seven day dots, three stats ----
+   Sits on surface-tint (the 30%). Done days fill with the person's --tone. */
 .week-card{display:flex;flex-direction:column;gap:var(--space-18)}
 .week-card__top{display:flex;align-items:center;gap:var(--space-16)}
 .week-card__ring{flex:none}
-.week-card__copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.week-card__copy{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-4);min-width:0}
 .week-card__headline{
   font-family:var(--font-display);
   font-weight:var(--weight-black);
@@ -24,21 +25,23 @@
 .day-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:var(--space-6)}
 .day{display:flex;flex-direction:column;align-items:center;gap:var(--space-6);font-size:var(--text-xs);font-weight:var(--weight-semibold);color:var(--color-text-muted)}
 .day--today{color:var(--color-text)}
-.day__dot{width:100%;max-width:38px;aspect-ratio:1;border-radius:50%;border:2px solid var(--color-border);display:grid;place-items:center}
-.day__dot--done{background:var(--tone);border-color:var(--tone);color:var(--color-on-accent)}
-.day__dot--today{border-color:var(--tone);border-style:dashed}
+.day__dot{width:100%;max-width:38px;aspect-ratio:1;border-radius:50%;border:var(--border-width-avatar) solid transparent;background:var(--color-surface-raised);display:grid;place-items:center}
+.day__dot--done{background:var(--tone,var(--color-selected));color:var(--color-on-tone)}
+.day__dot--today{border-color:var(--color-text);border-style:dashed}
 
-.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:var(--border-width) solid var(--color-border);padding-top:var(--space-14)}
-.stat{display:flex;flex-direction:column;gap:var(--space-2);padding-left:var(--space-12);border-left:var(--border-width) solid var(--color-border)}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.stat{display:flex;flex-direction:column;gap:var(--space-2);padding-left:var(--space-12);border-left:var(--border-width-strong) solid var(--color-selected)}
 .stat:first-child{padding-left:0;border-left:0}
 .stat__value{font-family:var(--font-display);font-size:var(--display-sm);font-weight:var(--weight-bold);letter-spacing:var(--tracking-snug)}
-.stat__label{font-size:var(--text-xs);color:var(--color-text-muted)}
+.stat__label{font-size:var(--text-sm);color:var(--color-text-muted)}
 
-/* ---- Crew tiles ---- */
+/* ---- Crew tiles ----
+   Name on top, ring beside the status. Background says how the week is going:
+   raised (in progress) · --hit surface-celebrate · --paused surface-calm */
 .tile-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-12)}
 .tile{
   background:var(--color-surface-raised);
-  border:var(--border-width) solid var(--color-border);
+  border:var(--border-width-strong) solid transparent;
   border-radius:var(--radius-2xl);
   padding:var(--space-14);
   display:flex;
@@ -47,13 +50,16 @@
   min-width:0;
   transition:transform var(--duration-fast) var(--ease),border-color var(--duration-fast) var(--ease);
 }
-.tile:hover{border-color:var(--tone)}
+.tile--hit{background:var(--color-surface-celebrate)}
+.tile--paused{background:var(--color-surface-calm)}
+.tile:hover{border-color:var(--color-text-subtle)}
 .tile:active{transform:scale(.98)}
-.tile__top{display:flex;align-items:center;gap:var(--space-8);min-width:0}
-.tile__name{font-weight:var(--weight-semibold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tile__ring{display:flex;justify-content:center;padding:var(--space-2) 0}
-.tile__status{font-size:var(--text-sm);color:var(--color-text-muted);text-align:center}
-.tile__status--hit{color:var(--color-success);font-weight:var(--weight-semibold)}
+.tile__name{font-family:var(--font-display);font-size:var(--display-xs);font-weight:var(--weight-bold);letter-spacing:var(--tracking-snug);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile__body{display:flex;align-items:center;gap:var(--space-12)}
+.tile__ring{flex:none}
+.tile__status{display:flex;flex-direction:column;gap:var(--space-2);min-width:0;font-size:var(--text-sm);color:var(--color-text-muted)}
+.tile__status b{color:var(--color-text);font-weight:var(--weight-bold)}
+.tile__status--hit b{color:var(--color-success)}
 
 /* ---- Profile ---- */
 .top-bar{display:flex;align-items:center;gap:var(--space-10);margin:-4px 0 -6px}
@@ -65,7 +71,7 @@
 .feed{display:flex;flex-direction:column;gap:var(--space-10)}
 .workout{
   background:var(--color-surface-raised);
-  border:var(--border-width) solid var(--color-border);
+  border:0;
   border-left:5px solid var(--tone);
   border-radius:var(--radius-xl);
   padding:var(--space-14);
@@ -111,7 +117,7 @@
 .caption{text-align:center;font-weight:var(--weight-semibold)}
 .points{display:flex;flex-direction:column;gap:var(--space-8);font-size:var(--text-md);color:var(--color-text-muted)}
 .points p{display:flex;gap:var(--space-10)}
-.points p::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--color-accent);margin-top:7px;flex:none}
+.points p::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--color-selected);margin-top:7px;flex:none}
 
 .recap{display:flex;flex-direction:column}
 .recap div{display:flex;justify-content:space-between;gap:var(--space-12);padding:var(--space-12) 0;border-bottom:var(--border-width) solid var(--color-border)}
