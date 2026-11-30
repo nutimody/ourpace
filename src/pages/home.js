@@ -33,13 +33,12 @@ export function CircleWeek(){
 }
 
 /* One tap nudges every friend who is behind and not nudged today. Docked at the
-   bottom, in thumb reach, and names who it will nudge. Once nobody is left, it
-   settles into a disabled "Nudged". */
+   bottom, in thumb reach. Its accessible name lists who it will nudge. Once
+   nobody is left, it settles into a disabled "Nudged". */
 function NudgeAll(){
   const ids = nudgeable(), names = ids.map(function(id){ return PEOPLE[id].name; });
-  const who = names.length > 3 ? names.length + ' friends' : listNames(names);
   return '<div class="cta-dock">' + (ids.length
-    ? Button({label:'Nudge ' + who, variant:'action', size:'lg', block:true, icon:'bell', act:'nudgeall', ariaLabel:'Nudge ' + listNames(names)})
+    ? Button({label:'Nudge', variant:'action', size:'lg', block:true, icon:'bell', act:'nudgeall', ariaLabel:'Nudge ' + listNames(names)})
     : Button({label:'Nudged', size:'lg', block:true, icon:'check', iconWeight:3, disabled:true, ariaLabel:'Everyone who can be nudged has been'})) + '</div>';
 }
 
