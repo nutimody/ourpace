@@ -94,18 +94,21 @@
   --font-display:'DM Sans','Avenir Next','Segoe UI',system-ui,sans-serif;
   --font-body:'DM Sans','Segoe UI',system-ui,-apple-system,sans-serif;
 
+  /* Scale: body is 12px and also the floor; nothing goes above 32px.
+     Small text is told apart by weight, colour and caps, not by size.
+     Roles keep their own tokens so they can diverge again later. */
   --text-xs:12px;       /* eyebrows, captions, tab labels */
-  --text-sm:13px;       /* secondary lines, small buttons */
-  --text-md:14px;       /* buttons, body in dense rows */
-  --text-base:15px;     /* default body */
-  --text-lg:17px;       /* lead paragraphs, inputs */
+  --text-sm:12px;       /* secondary lines, small buttons */
+  --text-md:12px;       /* buttons, body in dense rows */
+  --text-base:12px;     /* default body */
+  --text-lg:14px;       /* lead paragraphs, inputs */
 
-  --display-xs:18px;    /* workout type, device name, h2 */
-  --display-sm:21px;    /* stat values, week headline */
-  --display-md:28px;    /* profile name */
-  --display-lg:30px;    /* page title */
-  --display-xl:34px;    /* onboarding title */
-  --display-2xl:44px;   /* stepper value */
+  --display-xs:16px;    /* workout type, device name, h2, tile name */
+  --display-sm:20px;    /* stat values, week headline */
+  --display-md:24px;    /* profile name */
+  --display-lg:28px;    /* page title */
+  --display-xl:32px;    /* onboarding title (largest) */
+  --display-2xl:32px;   /* stepper value (largest) */
 
   --weight-regular:400;
   --weight-medium:500;

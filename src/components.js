@@ -185,7 +185,7 @@ export function WeekCard(person, mine){
   }
 
   return '<section class="card card--tint week-card"' + toneAttr(person) + ' aria-label="Weekly stats">' +
-    '<div class="week-card__top"><div class="week-card__ring">' + Ring(person, 104, 11, 34) + '</div>' +
+    '<div class="week-card__top"><div class="week-card__ring">' + Ring(person, 96, 10, 32) + '</div>' +
     '<div class="week-card__copy"><span class="eyebrow">' + WEEK_LABEL + '</span>' + copy + '</div></div>' +
     '<div class="day-strip">' + days + '</div>' +
     '<div class="stat-grid">' +
