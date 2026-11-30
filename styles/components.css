@@ -295,9 +295,8 @@
 .progress__step{height:var(--size-progress);border-radius:var(--radius-pill);background:var(--color-track)}
 .progress__step--on{background:var(--color-ring)}
 
-/* ---- Cheer toggle (a .button--ghost that fills when on) ---- */
-.cheer-button--on{background:var(--color-cheer);box-shadow:none;color:var(--color-on-tone)}
-.cheer-button--on svg{fill:currentColor;stroke:currentColor}
+/* ---- Cheer toggle (a .button--ghost; when on, only the heart fills pink) ---- */
+.cheer-button--on svg{fill:var(--color-cheer);stroke:currentColor}
 
 /* ---- Disclosure label ("Details" + chevron) ---- */
 .disclosure{display:inline-flex;align-items:center;gap:var(--space-8);font-size:var(--text-sm);color:var(--color-text-muted);font-weight:var(--weight-semibold)}
