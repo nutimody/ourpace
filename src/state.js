@@ -2,10 +2,11 @@
    State · what the user has done, saved to localStorage, plus the selectors
    that derive week totals and goal status from the data.
    ========================================================================== */
-import {PEOPLE, DEVICE_LIST, WORKOUTS} from './data.js';
+import {PEOPLE, DEVICE_LIST, WORKOUTS, DEFAULT_NAME} from './data.js';
 
-/* v2: v1 always saved the goal, so a stale default would override data.js */
-const STORAGE_KEY = 'crew-week-v2';
+/* v3: earlier versions saved the default name and goal on every action, so a
+   stale default could override data.js. Now only values the user chose are saved. */
+const STORAGE_KEY = 'crew-week-v3';
 const DEFAULT_GOAL = PEOPLE.me.goal;
 
 let saved = {};
@@ -58,7 +59,7 @@ export function persist(){
       cheered: state.cheered,
       invited: state.invited,
       onboarded: state.onboarded,
-      meName: PEOPLE.me.name,
+      meName: PEOPLE.me.name !== DEFAULT_NAME ? PEOPLE.me.name : undefined, /* only a name the user chose */
       meGoal: PEOPLE.me.goal !== DEFAULT_GOAL ? PEOPLE.me.goal : undefined, /* only a goal the user chose */
       mePaused: !!PEOPLE.me.paused,
       prefs: state.prefs
