@@ -22,7 +22,7 @@ export function ProfilePage(pid){
   const identity = '<header class="identity"' + toneAttr(p) + '>' + Avatar(p, {size:'lg'}) +
     '<div class="identity__meta"><h1 class="h1">' + esc(p.name) + '</h1>' +
     '<span class="muted">' + (mine ? 'Your profile · ' : '') + 'Goal: ' + p.goal + ' workouts a week · ' + esc(p.device) + '</span></div>' +
-    (mine ? IconButton({icon:'settings', go:'settings', ariaLabel:'Settings'}) : '') + '</header>';
+    (mine ? IconButton({icon:'settings', iconSize:16, go:'settings', ariaLabel:'Settings'}) : '') + '</header>';
 
   const pausedBanner = (p.paused && !mine)
     ? Banner({inactive:true, text:'Paused this week. ' + p.name + ' is taking a break, so no goal and no nudges until they are back.'})

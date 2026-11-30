@@ -43,10 +43,12 @@ export function Button(o){
     (o.icon ? icon(o.icon, o.iconSize || 16, o.iconWeight) : '') + esc(o.label || '') + '</button>';
 }
 
-/* ---- IconButton ---- {icon, act, id, go, ariaLabel, disabled} */
+/* ---- IconButton ---- {icon, iconSize:16|24, act, id, go, ariaLabel, disabled}
+   Always 32px square: a 24px icon (default) or a 16px one with more padding. */
 export function IconButton(o){
-  return '<button class="button button--ghost button--icon" type="button"' + attr('data-act', o.act) + attr('data-id', o.id) + attr('data-go', o.go) +
-    attr('aria-label', o.ariaLabel) + (o.disabled ? ' disabled' : '') + '>' + icon(o.icon, 24) + '</button>';
+  const small = o.iconSize === 16;
+  return '<button class="' + cx('button', 'button--ghost', 'button--icon', small && 'button--icon-sm') + '" type="button"' + attr('data-act', o.act) + attr('data-id', o.id) + attr('data-go', o.go) +
+    attr('aria-label', o.ariaLabel) + (o.disabled ? ' disabled' : '') + '>' + icon(o.icon, small ? 16 : 24) + '</button>';
 }
 
 /* ---- Avatar ---- person needs a name; colour comes from the surrounding --tone.

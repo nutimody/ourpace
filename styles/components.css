@@ -44,6 +44,7 @@
 .button[disabled]{background:transparent;box-shadow:inset 0 0 0 var(--border-width-strong) var(--color-border);color:var(--color-text-muted);cursor:default}
 .button--block{width:100%;justify-content:center}
 .button--icon{padding:var(--button-pad-y)}   /* 4 + 24 icon + 4 = 32px square */
+.button--icon-sm{padding:var(--space-8)}     /* 8 + 16 icon + 8 = 32px square */
 .button--lg{padding-top:var(--space-8);padding-bottom:var(--space-8)}   /* 8 + 24 + 8 = 40px */
 
 /* ---- Card ----
