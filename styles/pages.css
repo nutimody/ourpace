@@ -131,6 +131,13 @@
 .workout__meta{display:flex;align-items:center;gap:var(--space-8)}
 .workout__cheers{font-size:var(--text-sm);color:var(--color-text-muted)}
 .workout--open .disclosure svg{transform:rotate(180deg)}
+.workout--manual .workout__foot .button--text{margin-right:calc(-1 * var(--space-16))}   /* line Delete up with the card edge */
+
+/* ---- Log a workout ---- */
+.field-error{font-size:var(--text-sm);color:var(--color-text);font-weight:var(--weight-semibold)}
+.field-error::before{content:"! ";color:var(--color-text)}
+.input[aria-invalid="true"]{border-color:var(--color-text);border-width:var(--border-width-strong)}
+select.input{appearance:auto;cursor:pointer}
 
 /* ---- Onboarding ---- */
 .onboarding{display:flex;flex-direction:column;gap:var(--space-24);flex:1;min-height:0}

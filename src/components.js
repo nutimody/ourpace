@@ -239,6 +239,7 @@ function Detail(label, value){
   return '<div><small>' + esc(label) + '</small><b class="num">' + esc(value) + '</b></div>';
 }
 export function WorkoutCard(w, mine){
+  if (w.manual) return ManualWorkoutCard(w);
   const person = PEOPLE[w.who], open = !!state.open[w.id], cheered = !!state.cheered[w.id];
   const count = (w.id.length * 3 + w.mins) % 5 + 1 + (cheered ? 1 : 0); /* stable sample count */
 
@@ -268,5 +269,18 @@ export function WorkoutCard(w, mine){
     '</button>' +
     '<div class="workout__foot">' + Chip({label:w.device}) +
       '<span class="workout__meta"><span class="disclosure" aria-hidden="true">' + (open ? 'Less' : 'Details') + icon('down', 16) + '</span>' + cheer + '</span>' +
+    '</div></article>';
+}
+
+/* ---- ManualWorkoutCard ---- a workout you logged by hand. Only what you
+   entered (type, day, duration, note), marked as manual, and deletable.
+   No details panel: there is no heart rate, distance or calorie data. */
+function ManualWorkoutCard(w){
+  return '<article class="workout workout--manual"' + toneAttr(PEOPLE.me) + '>' +
+    '<div class="workout__head"><span class="workout__type">' + esc(w.type) + '</span><span class="workout__date">' + fmtDate(w.week, w.d) + '</span></div>' +
+    '<div class="workout__line"><span><b class="num">' + w.mins + '</b> min</span></div>' +
+    (w.note ? '<p class="workout__note">' + esc(w.note) + '</p>' : '') +
+    '<div class="workout__foot">' + Chip({label:w.device}) +
+      Button({label:'Delete', variant:'text', act:'deletelog', id:w.id, ariaLabel:'Delete ' + w.type + ' on ' + fmtDate(w.week, w.d)}) +
     '</div></article>';
 }

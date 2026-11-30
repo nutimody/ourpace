@@ -46,7 +46,10 @@ export function ProfilePage(pid){
     }) + '</div>';
 
   return back + identity + pausedBanner + WeekCard(p, mine) + tools + empty +
-    '<section class="stack stack--lg" aria-label="Workouts"><h2 class="h2">' + (mine ? 'Your workouts' : 'Workouts') + '</h2>' +
+    '<section class="stack stack--lg" aria-label="Workouts">' +
+      (mine
+        ? '<div class="row"><h2 class="h2">Your workouts</h2>' + Button({label:'Log', variant:'ghost', icon:'plus', go:'log', ariaLabel:'Log a workout'}) + '</div>'
+        : '<h2 class="h2">Workouts</h2>') +
       WeekGroup(pid, 'this', mine) + WeekGroup(pid, 'last', mine) +
     '</section>' + cta;
 }

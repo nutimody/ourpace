@@ -1,6 +1,6 @@
 /* ==========================================================================
    Router · maps the URL hash to a page and paints it.
-     #home  #crew  #devices  #me  #settings  #friend-<id>  #welcome
+     #home  #crew  #devices  #me  #settings  #log  #friend-<id>  #welcome
    ========================================================================== */
 import {PEOPLE} from './data.js';
 import {NavIcon} from './icons.js';
@@ -11,6 +11,7 @@ import {DevicesPage} from './pages/devices.js';
 import {ProfilePage} from './pages/profile.js';
 import {OnboardingPage} from './pages/onboarding.js';
 import {SettingsPage, resetDraft} from './pages/settings.js';
+import {LogPage, resetLogDraft} from './pages/log.js';
 
 export const TABS = [
   {id:'home',    label:'Home',    icon:'home'},
@@ -25,7 +26,8 @@ const PAGES = {
   devices: DevicesPage,
   profile: ProfilePage,
   onboarding: OnboardingPage,
-  settings: SettingsPage
+  settings: SettingsPage,
+  log: LogPage
 };
 
 /* -> {page, tab, id}. tab is the highlighted tab, or null to hide the tab bar. */
@@ -40,6 +42,7 @@ export function route(){
   if (h === 'devices') return {page:'devices', tab:'devices'};
   if (h === 'me') return {page:'profile', tab:'me', id:'me'};
   if (h === 'settings') return {page:'settings', tab:'me'};
+  if (h === 'log') return {page:'log', tab:'me'};
   return {page:'home', tab:'home'};
 }
 
@@ -56,6 +59,7 @@ let lastPage = '';
 export function render(keepScroll){
   const r = route(), view = $('#view'), tabs = $('#tabs'), scrollTop = view.scrollTop;
   if (r.page === 'settings' && lastPage !== 'settings') resetDraft();   /* fresh draft on arrival */
+  if (r.page === 'log' && lastPage !== 'log') resetLogDraft();
   lastPage = r.page;
   view.innerHTML = PAGES[r.page](r.id);
   view.scrollTop = (keepScroll && location.hash === lastHash) ? scrollTop : 0;

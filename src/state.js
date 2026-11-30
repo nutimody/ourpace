@@ -21,8 +21,30 @@ export const state = {
   open: {},                      /* workoutId -> expanded (not saved) */
   connecting: {},                /* deviceId -> in progress (not saved) */
   deviceQuery: '',               /* Devices page search text (not saved) */
-  prefs: loadPrefs(saved.prefs)  /* Settings page choices */
+  prefs: loadPrefs(saved.prefs), /* Settings page choices */
+  manual: []                     /* workouts you logged by hand (saved, merged into WORKOUTS) */
 };
+
+/* ---- manual workouts ----
+   Stored as {id, type, d, mins, note}. They join WORKOUTS so rings, day dots,
+   streaks and nudges count them like synced ones. This week only. */
+export const MANUAL_DEVICE = 'Logged manually';
+function asWorkout(m){
+  return {id:m.id, who:'me', week:'this', d:m.d, type:m.type, mins:m.mins, kcal:0, hr:0, km:0,
+    note:m.note || '', time:'', device:MANUAL_DEVICE, manual:true};
+}
+export function addManual(m){
+  state.manual.push(m);
+  WORKOUTS.push(asWorkout(m));
+}
+export function removeManual(id){
+  state.manual = state.manual.filter(function(m){ return m.id !== id; });
+  const i = WORKOUTS.findIndex(function(w){ return w.id === id; });
+  if (i !== -1) WORKOUTS.splice(i, 1);
+}
+(Array.isArray(saved.manual) ? saved.manual : []).forEach(function(m){
+  if (m && m.id && m.type && m.mins > 0 && m.d >= 0 && m.d <= 6) addManual(m);
+});
 
 /* Settings defaults. Heart rate is private unless you choose to share it. */
 export const SHARE_FIELDS = [
@@ -62,7 +84,8 @@ export function persist(){
       meName: PEOPLE.me.name !== DEFAULT_NAME ? PEOPLE.me.name : undefined, /* only a name the user chose */
       meGoal: PEOPLE.me.goal !== DEFAULT_GOAL ? PEOPLE.me.goal : undefined, /* only a goal the user chose */
       mePaused: !!PEOPLE.me.paused,
-      prefs: state.prefs
+      prefs: state.prefs,
+      manual: state.manual
     }));
   } catch (e) { /* storage can be blocked; the demo still works for the session */ }
 }
