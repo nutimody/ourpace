@@ -32,14 +32,15 @@ export function CircleWeek(){
     [].concat('me', CREW).map(function(id){ return CircleRow(PEOPLE[id]); }).join('') + '</div>';
 }
 
-/* One tap nudges every friend who is behind and not nudged today.
-   Once nobody is left, it settles into a disabled "Nudged". */
+/* One tap nudges every friend who is behind and not nudged today. Docked at the
+   bottom, in thumb reach, and names who it will nudge. Once nobody is left, it
+   settles into a disabled "Nudged". */
 function NudgeAll(){
-  const ids = nudgeable();
-  return ids.length
-    ? Button({label:'Nudge', variant:'ghost', icon:'bell', act:'nudgeall',
-        ariaLabel:'Nudge ' + listNames(ids.map(function(id){ return PEOPLE[id].name; }))})
-    : Button({label:'Nudged', icon:'check', iconWeight:3, disabled:true, ariaLabel:'Everyone who can be nudged has been'});
+  const ids = nudgeable(), names = ids.map(function(id){ return PEOPLE[id].name; });
+  const who = names.length > 3 ? names.length + ' friends' : listNames(names);
+  return '<div class="cta-dock">' + (ids.length
+    ? Button({label:'Nudge ' + who, variant:'action', size:'lg', block:true, icon:'bell', act:'nudgeall', ariaLabel:'Nudge ' + listNames(names)})
+    : Button({label:'Nudged', size:'lg', block:true, icon:'check', iconWeight:3, disabled:true, ariaLabel:'Everyone who can be nudged has been'})) + '</div>';
 }
 
 export function HomePage(){
@@ -52,7 +53,8 @@ export function HomePage(){
     noDevice +
     WeekNote(PEOPLE.me) +
     '<section class="stack" aria-label="Your circle">' +
-      '<div class="row"><h2 class="h2">Your circle</h2>' + NudgeAll() + '</div>' +
+      '<h2 class="h2">Your circle</h2>' +
       CircleWeek() +
-    '</section>';
+    '</section>' +
+    NudgeAll();
 }
