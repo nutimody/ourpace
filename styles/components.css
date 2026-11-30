@@ -14,7 +14,7 @@
 /* ---- Button ----
    Variants: (default) primary (ink) · --accent (yellow call to action)
              --tint (blue, the page's main action in a calm context,
-             e.g. Resume my week) · --danger (pink, destructive: Delete)
+             e.g. Resume my week) · --danger (red, destructive: Delete)
              · --ghost (outlined) · --text
    Modifiers: --block (full width) · --icon (icon only, 4px all round)
               --lg (8px top/bottom, 40px tall: flow navigation like

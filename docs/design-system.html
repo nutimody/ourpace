@@ -68,7 +68,7 @@ const $ = s => document.querySelector(s);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const sw = (n) => '<div class="sw"><i style="background:var(' + n + ')"></i><b>' + n.replace('--color-','').replace('--palette-','') + '</b><span data-v="' + n + '"></span></div>';
 
-$('#palette').innerHTML = ['white','ink','gray-600','gray-500','blue-50','blue-200','green-200','pink-200','cream-100','yellow-200','yellow-400'].map(n => sw('--palette-' + n)).join('');
+$('#palette').innerHTML = ['white','ink','gray-600','gray-500','blue-50','blue-200','green-200','pink-200','cream-100','yellow-200','yellow-400','red-600'].map(n => sw('--palette-' + n)).join('');
 $('#c60').innerHTML = ['surface','surface-raised','surface-inverse','surface-inactive','text','text-muted','text-subtle'].map(n => sw('--color-' + n)).join('');
 $('#c30').innerHTML = ['surface-tint','selected','surface-celebrate'].map(n => sw('--color-' + n)).join('');
 $('#c10').innerHTML = ['accent','accent-soft'].map(n => sw('--color-' + n)).join('');
