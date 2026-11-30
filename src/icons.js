@@ -17,8 +17,8 @@ export const ICONS = {
   bell:    'M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15zM10 21h4'
 };
 
-/* NavIcon(name) · a tab-bar icon from assets/icons/<name>.png.
-   The PNG is used as a CSS mask, so only its shape counts and the colour
+/* NavIcon(name) · a tab-bar icon from assets/icons/<name>.svg.
+   The SVG is used as a CSS mask, so only its shape counts and the colour
    still comes from the surrounding text (see .nav-icon in components.css). */
 export const NAV_ICONS = ['home', 'crew', 'devices', 'me'];
 

@@ -181,8 +181,8 @@
 }
 .tab[aria-current="page"]{color:var(--color-on-selected);background:var(--color-selected)}
 
-/* ---- Nav icon (PNG shape, token colour) ----
-   assets/icons/*.png are single-colour glyphs on transparency. Using them as a
+/* ---- Nav icon (SVG shape, token colour) ----
+   assets/icons/*.svg are single-path glyphs. Using them as a
    mask means currentColor fills the shape, so active/inactive tabs and dark
    mode recolour them like any text. Every icon is scaled to the same height
    (--icon-nav) and keeps its own width, so the set reads as one weight. */
@@ -194,10 +194,10 @@
   -webkit-mask:var(--nav-icon) center / auto var(--icon-nav) no-repeat;
   mask:var(--nav-icon) center / auto var(--icon-nav) no-repeat;
 }
-.nav-icon--home{--nav-icon:url(../assets/icons/home.png)}
-.nav-icon--crew{--nav-icon:url(../assets/icons/crew.png)}
-.nav-icon--devices{--nav-icon:url(../assets/icons/devices.png)}
-.nav-icon--me{--nav-icon:url(../assets/icons/me.png)}
+.nav-icon--home{--nav-icon:url(../assets/icons/home.svg)}
+.nav-icon--crew{--nav-icon:url(../assets/icons/crew.svg)}
+.nav-icon--devices{--nav-icon:url(../assets/icons/devices.svg)}
+.nav-icon--me{--nav-icon:url(../assets/icons/me.svg)}
 
 /* ---- Toast ---- */
 .toast{
