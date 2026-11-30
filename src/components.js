@@ -231,7 +231,8 @@ function headline(big, small){
 function celebration(big, label){
   return '<span class="week-card__headline">' + esc(big) + '</span>' + Chip({label:label, ok:true});
 }
-export function WeekCard(person, mine){
+/* The week in words, shared by the WeekCard and the Home note */
+function weekCopy(person, mine){
   const w = weekOf(person.id), left = person.goal - w.done, paused = !!person.paused;
   let copy;
   if (mine && paused){
@@ -245,6 +246,23 @@ export function WeekCard(person, mine){
   } else {
     copy = headline(statusOf(person.id).text, 'Goal: ' + person.goal + ' workouts a week');
   }
+  return copy;
+}
+
+/* ---- WeekNote ---- your week condensed, centred and with room around it:
+   the date range, the count (4/5) in large type, then what is left and the
+   day (or "Weekly goal hit" and its badge). No card. Sits above the circle on Home. */
+export function WeekNote(person){
+  const w = weekOf(person.id);
+  return '<section class="week-note" aria-label="Your week">' +
+    '<span class="eyebrow">' + WEEK_LABEL + '</span>' +
+    '<b class="week-note__count num">' + w.done + '<span>/' + person.goal + '</span></b>' +
+    '<div class="week-note__copy">' + weekCopy(person, true) + '</div></section>';
+}
+
+export function WeekCard(person, mine){
+  const w = weekOf(person.id), paused = !!person.paused;
+  const copy = weekCopy(person, mine);
 
   let days = '';
   for (let i = 0; i < 7; i++){

@@ -1,7 +1,7 @@
-/* Home · the whole circle's week in one grid. Your own week and month live on your profile. */
+/* Home · a short note on your week, then the whole circle's week in one grid. Your weekly card and month live on your profile. */
 import {PEOPLE, CREW, DAYS, TODAY_IDX, TODAY_LABEL} from '../data.js';
 import {anyDevice, statusOf, nudgeable, weekOf} from '../state.js';
-import {Avatar, Banner, Button} from '../components.js';
+import {Avatar, Banner, Button, WeekNote} from '../components.js';
 import {cx, esc, listNames} from '../utils.js';
 
 /* The circle's week in one grid: a row per person (you first), a column per day.
@@ -48,7 +48,11 @@ export function HomePage(){
     trailing: Button({label:'Connect', variant:'action', go:'devices'})
   });
 
-  return '<header class="page-header"><div class="page-header__top"><span class="eyebrow">' + esc(TODAY_LABEL) + '</span>' + NudgeAll() + '</div>' +
-    '<h1 class="h1">Your circle</h1></header>' +
-    noDevice + CircleWeek();
+  return '<header class="page-header"><span class="eyebrow">' + esc(TODAY_LABEL) + '</span><h1 class="h1">Your week</h1></header>' +
+    noDevice +
+    WeekNote(PEOPLE.me) +
+    '<section class="stack" aria-label="Your circle">' +
+      '<div class="row"><h2 class="h2">Your circle</h2>' + NudgeAll() + '</div>' +
+      CircleWeek() +
+    '</section>';
 }
