@@ -23,17 +23,14 @@
 }
 
 /* Friend's card: colour means status, not identity (blue is yours only).
-   White by default, green when their goal is hit. Day dots: filled with the
+   Always white; when their goal is hit the ring turns green. Day dots: filled with the
    friend colour plus a dark check when done, an empty outlined circle when
    not. The check carries the meaning (about 15:1), so the soft fill is fine. */
 .week-card--friend{background:var(--color-surface-raised)}
 .week-card--friend .stat{border-left-color:var(--color-border)}
 .week-card--friend .day__dot{background:transparent;border-color:var(--color-border)}
 .week-card--friend .day__dot--done{background:var(--tone);border-color:transparent;color:var(--color-on-tone)}
-.week-card--hit{
-  background:var(--color-surface-celebrate);
-  --color-text-muted:var(--color-text);   /* muted gray is 4.47:1 on green, just under AA */
-}
+.week-card--hit .ring__seg--on{stroke:var(--color-success-ring)}
 
 /* Paused: same layout, greyed out like a paused crew tile */
 .week-card--paused{background:var(--color-surface-inactive)}

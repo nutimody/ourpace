@@ -178,7 +178,8 @@ export function DeviceRow(device){
    mine = true shows the signed-in person's own wording and today marker.
    A paused person's card is greyed out (week-card--paused), even if the
    goal was already hit before they paused. Blue tint is yours only: a
-   friend's card is white, green when their goal is hit, gray when paused. */
+   friend's card is white, with a green ring when their goal is hit, and
+   gray when paused. */
 function Stat(value, label){
   return '<div class="stat"><b class="stat__value num">' + esc(value) + '</b><span class="stat__label">' + esc(label) + '</span></div>';
 }
