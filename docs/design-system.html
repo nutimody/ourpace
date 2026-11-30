@@ -107,7 +107,8 @@ $('#lists').innerHTML = ListItem({tone:'--color-person-maya', leading:Avatar(PEO
   DEVICE_LIST.slice(0,2).map(DeviceRow).join('');
 
 $('#misc').innerHTML = ProgressBar({steps:5, current:0}) + ProgressBar({steps:5, current:2}) + ProgressBar({steps:5, current:4}) +
-  PageHeader({eyebrow:'Sunday, Nov 29', title:'Good evening', lead:'Here is how your crew is doing.'});
+  PageHeader({eyebrow:'Sunday, Nov 29', title:'Good evening', lead:'Here is how your crew is doing.'}) +
+  PageHeader({eyebrow:'Sunday, Nov 29', title:'Your week', badge:Chip({label:'6-week streak', variant:'accent-soft'})});
 
 $('#tabbar').innerHTML = ['home','crew','me'].map(id => '<nav class="tab-bar" style="margin:0">' + TabBar(id) + '</nav>').join('');
 

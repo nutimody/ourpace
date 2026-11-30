@@ -28,6 +28,8 @@ export const WEEK_YEAR = 2026;
 export const WEEK_MONTH = 10; /* zero-based: November */
 export const WEEK_START_DAY = {this:23, last:16};
 export const WEEKS_ON_GOAL = '6 of 8';
+/* Weeks in a row on goal BEFORE this one. This week adds 1 once the goal is hit. */
+export const STREAK_BEFORE_THIS_WEEK = 5;
 
 export const DEVICE_LIST = [
   {id:'garmin', name:'Garmin',              sub:'Garmin Connect'},

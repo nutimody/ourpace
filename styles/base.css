@@ -70,5 +70,6 @@ svg{display:block}
 .stack--lg{gap:var(--space-14)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-12)}
 .page-header{display:flex;flex-direction:column;gap:var(--space-4)}
+.page-header__top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-12)}
 .button-row{display:flex;gap:var(--space-8);flex-wrap:wrap}
 .cta-dock{position:sticky;bottom:0;padding-top:var(--space-4)}

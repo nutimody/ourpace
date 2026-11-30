@@ -122,10 +122,12 @@ export function Stepper(o){
     '</div>';
 }
 
-/* ---- PageHeader ---- {eyebrow, title, lead} */
+/* ---- PageHeader ---- {eyebrow, title, lead, badge}
+   badge is HTML (usually a Chip) shown at the end of the eyebrow line. */
 export function PageHeader(o){
+  const eyebrow = o.eyebrow ? '<span class="eyebrow">' + esc(o.eyebrow) + '</span>' : '';
   return '<header class="page-header">' +
-    (o.eyebrow ? '<span class="eyebrow">' + esc(o.eyebrow) + '</span>' : '') +
+    (o.badge ? '<div class="page-header__top">' + eyebrow + o.badge + '</div>' : eyebrow) +
     '<h1 class="h1">' + esc(o.title) + '</h1>' +
     (o.lead ? '<p class="muted">' + esc(o.lead) + '</p>' : '') + '</header>';
 }

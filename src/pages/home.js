@@ -1,7 +1,7 @@
 /* Home · your week at the top, your crew's rings below. */
-import {PEOPLE, CREW, TODAY_LABEL} from '../data.js';
+import {PEOPLE, CREW, TODAY_LABEL, STREAK_BEFORE_THIS_WEEK} from '../data.js';
 import {anyDevice, statusOf} from '../state.js';
-import {Banner, Button, PageHeader, Ring, WeekCard, toneAttr} from '../components.js';
+import {Banner, Button, Chip, PageHeader, Ring, WeekCard, toneAttr} from '../components.js';
 import {cx, esc} from '../utils.js';
 
 /* Short two-line status shown beside the ring */
@@ -22,6 +22,12 @@ export function CrewTile(person){
     '</button>';
 }
 
+/* Weeks in a row on goal, counting this week only once it is hit */
+function streakBadge(){
+  const weeks = STREAK_BEFORE_THIS_WEEK + (statusOf('me').kind === 'hit' ? 1 : 0);
+  return weeks > 1 ? Chip({label:weeks + '-week streak', variant:'accent-soft'}) : '';
+}
+
 export function HomePage(){
   const noDevice = anyDevice() ? '' : Banner({
     tone: '--color-selected',
@@ -29,7 +35,7 @@ export function HomePage(){
     trailing: Button({label:'Connect', variant:'accent', size:'sm', go:'devices'})
   });
 
-  return PageHeader({eyebrow:TODAY_LABEL, title:'Your week'}) +
+  return PageHeader({eyebrow:TODAY_LABEL, title:'Your week', badge:streakBadge()}) +
     noDevice +
     WeekCard(PEOPLE.me, true) +
     '<section class="stack" aria-label="Your crew">' +
