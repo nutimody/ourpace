@@ -44,6 +44,7 @@
   --palette-blue-50:#E8F0FE;
   --palette-blue-200:#AECBFA;
   --palette-pink-200:#FFC9C9;
+  --palette-green-200:#B8D8BE;
   --palette-cream-100:#F6ECC3;
   --palette-yellow-200:#F8E492;
   --palette-yellow-400:#FFCC00;
@@ -57,7 +58,7 @@
 
   /* ---- Colour · tinted surfaces (30) ---- */
   --color-surface-tint:var(--palette-blue-50);        /* week card, info banner */
-  --color-surface-celebrate:var(--palette-pink-200);  /* goal hit */
+  --color-surface-celebrate:var(--palette-green-200); /* goal hit (muted text fails here, use text) */
 
   /* ---- Colour · text ---- */
   --color-text:var(--palette-ink);
@@ -192,7 +193,7 @@
   --color-surface-raised:color-mix(in srgb,var(--palette-white) 7%,var(--palette-ink));
   --color-surface-inverse:var(--palette-blue-50);
   --color-surface-tint:color-mix(in srgb,var(--palette-blue-200) 18%,var(--palette-ink));
-  --color-surface-celebrate:color-mix(in srgb,var(--palette-pink-200) 24%,var(--palette-ink));
+  --color-surface-celebrate:color-mix(in srgb,var(--palette-green-200) 24%,var(--palette-ink));
   --color-surface-inactive:color-mix(in srgb,var(--palette-white) 4%,var(--palette-ink));
   --color-text:var(--palette-white);
   --color-text-muted:color-mix(in srgb,var(--palette-white) 72%,var(--palette-ink));

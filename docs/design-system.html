@@ -39,7 +39,7 @@
   </header>
 
   <section><h2>Palette</h2><p class="muted">The raw brand colours. Only <code>styles/tokens.css</code> reads these; components use the semantic roles below.</p><div class="demo"><div class="grid" id="palette"></div></div></section>
-  <section><h2>Colour roles · 60-30-10</h2><p class="muted"><b>60</b> neutral surfaces and ink text. <b>30</b> pastel tints for the week card, selection and goal-hit tiles. <b>10</b> yellow accent for calls to action and celebration.</p>
+  <section><h2>Colour roles · 60-30-10</h2><p class="muted"><b>60</b> neutral surfaces and ink text. <b>30</b> pastel tints: blue for the week card and selection, green for goal hit. <b>10</b> yellow accent for calls to action and celebration.</p>
     <div class="demo demo--col" style="max-width:none"><span class="eyebrow">60 · Neutral</span><div class="grid" id="c60"></div><span class="eyebrow">30 · Tint</span><div class="grid" id="c30"></div><span class="eyebrow">10 · Accent</span><div class="grid" id="c10"></div><span class="eyebrow">Lines &amp; meaning</span><div class="grid" id="cmeta"></div></div></section>
   <section><h2>People</h2><p class="muted">One flat colour per person, set as <code>--tone</code> on a parent so avatars, rings, dots and chips pick it up.</p><div class="demo"><div class="grid" id="people"></div></div></section>
   <section><h2>Type</h2><div class="demo" id="type"></div></section>
@@ -66,7 +66,7 @@ const $ = s => document.querySelector(s);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const sw = (n) => '<div class="sw"><i style="background:var(' + n + ')"></i><b>' + n.replace('--color-','').replace('--palette-','') + '</b><span data-v="' + n + '"></span></div>';
 
-$('#palette').innerHTML = ['white','ink','gray-600','gray-500','blue-50','blue-200','pink-200','cream-100','yellow-200','yellow-400'].map(n => sw('--palette-' + n)).join('');
+$('#palette').innerHTML = ['white','ink','gray-600','gray-500','blue-50','blue-200','green-200','pink-200','cream-100','yellow-200','yellow-400'].map(n => sw('--palette-' + n)).join('');
 $('#c60').innerHTML = ['surface','surface-raised','surface-inverse','surface-inactive','text','text-muted','text-subtle'].map(n => sw('--color-' + n)).join('');
 $('#c30').innerHTML = ['surface-tint','selected','surface-celebrate'].map(n => sw('--color-' + n)).join('');
 $('#c10').innerHTML = ['accent','accent-soft'].map(n => sw('--color-' + n)).join('');
