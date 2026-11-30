@@ -1,4 +1,4 @@
-"""Local dev server for Crew Week.
+"""Local dev server for OurPace.
 
 Same as `python3 -m http.server`, but tells the browser not to cache, so a
 normal reload always picks up edited CSS and JS modules.
@@ -18,5 +18,5 @@ class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
-    print(f"Serving Crew Week at http://localhost:{port}/ (no cache)")
+    print(f"Serving OurPace at http://localhost:{port}/ (no cache)")
     http.server.ThreadingHTTPServer(("", port), NoCacheHandler).serve_forever()

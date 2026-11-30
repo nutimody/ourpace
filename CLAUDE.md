@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Crew Week: a mobile-first prototype built with plain HTML, CSS and ES modules. No build step, no dependencies. See `README.md` for the folder map and how to run it.
+OurPace: a mobile-first prototype built with plain HTML, CSS and ES modules. No build step, no dependencies. See `README.md` for the folder map and how to run it.
 
 ## Conventions
 

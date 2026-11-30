@@ -1,4 +1,4 @@
-"""Check that Crew Week follows the 8-point grid.
+"""Check that OurPace follows the 8-point grid.
 
     python3 check_grid.py
 

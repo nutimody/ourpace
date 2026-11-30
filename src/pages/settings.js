@@ -92,7 +92,7 @@ export function SettingsHelpPage(){
 export function SettingsAboutPage(){
   return BackToSettings() + Header('About & legal') +
     '<div class="card faq-list">' +
-      QA('Crew Week', 'A prototype for staying active with friends. Version 0.1.') +
+      QA('OurPace', 'A prototype for staying active with friends. Version 0.1.') +
       QA('Your data', 'Everything you change is saved in this browser only. Nothing is sent anywhere.') +
       QA('Photos', 'Profile photos in this demo are sample portraits.') +
     '</div>';
