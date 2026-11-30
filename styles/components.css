@@ -79,7 +79,7 @@
 .ring__total{fill:var(--color-text-muted);font-weight:var(--weight-semibold)}
 .ring__seg{fill:none;stroke-linecap:round}
 .ring__seg--off{stroke:var(--color-track)}
-.ring__seg--on{stroke:var(--color-ring)}
+.ring__seg--on{stroke:var(--color-success-ring)}
 .ring__seg--paused{stroke:var(--color-track);stroke-dasharray:.5 7}
 
 /* ---- Chip (neutral gray; --ok is goal hit green) ---- */

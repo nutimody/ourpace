@@ -67,9 +67,9 @@ const $ = s => document.querySelector(s);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const sw = (n) => '<div class="sw"><i style="background:var(' + n + ')"></i><b>' + n.replace('--color-','').replace('--palette-','') + '</b><span data-v="' + n + '"></span></div>';
 
-$('#palette').innerHTML = ['white','ink','gray-600','gray-500','blue-200','blue-600','green-200','yellow-400','red-600'].map(n => sw('--palette-' + n)).join('');
+$('#palette').innerHTML = ['white','ink','gray-600','gray-500','blue-200','blue-600','green-200','green-600','yellow-400','red-600'].map(n => sw('--palette-' + n)).join('');
 $('#c60').innerHTML = ['surface','surface-raised','surface-inverse','surface-inactive','text','text-muted','text-subtle'].map(n => sw('--color-' + n)).join('');
-$('#c30').innerHTML = ['action','selected','accent','surface-celebrate','success-ring','surface-inactive','danger'].map(n => sw('--color-' + n)).join('');
+$('#c30').innerHTML = ['action','selected','accent','surface-celebrate','success-ring','goal-ring','surface-inactive','danger'].map(n => sw('--color-' + n)).join('');
 $('#cmeta').innerHTML = ['border','track','focus','ring','success','on-tone'].map(n => sw('--color-' + n)).join('');
 /* Show each token as the colour it resolves to (tokens reference the palette, so the raw value is a var()). */
 function resolved(n){ const i = document.createElement('i'); i.style.color = 'var(' + n + ')'; document.body.appendChild(i); const c = getComputedStyle(i).color; i.remove();
