@@ -21,8 +21,9 @@
      Every padding, margin, gap and component size is a multiple of 8.
      Exempt: type (font size, line height, tracking), border and stroke
      widths, radii, focus-ring offsets, and the phone frame.
-     Deliberate exceptions, both inside buttons: --button-pad-y (4px top and
-     bottom) and --gap-icon (4px icon to label). Buttons still land on 32px.
+     Deliberate exceptions: --button-pad-y (4px top and bottom) and
+     --gap-icon (4px icon to label) inside buttons and tabs, and --icon-nav
+     (18px tab-bar icons). Buttons still land on 32px, tabs on 56px.
      motion     durations, easing
      layout     app frame
 
@@ -99,7 +100,8 @@
   /* Scale: body is 12px and also the floor; nothing goes above 32px.
      Small text is told apart by weight, colour and caps, not by size.
      Roles keep their own tokens so they can diverge again later. */
-  --text-xs:12px;       /* eyebrows, captions, tab labels */
+  --text-xs:12px;       /* eyebrows, captions */
+  --text-nav:10px;      /* tab-bar labels only (deliberately under the 12px floor) */
   --text-sm:12px;       /* secondary lines, small buttons */
   --text-md:12px;       /* buttons, body in dense rows */
   --text-base:12px;     /* default body */
@@ -167,7 +169,7 @@
   --control-xl:56px;
 
   /* ---- Icons ---- */
-  --icon-nav:24px;      /* tab-bar icon height; SVGs scale to it, widths stay proportional */
+  --icon-nav:18px;      /* tab-bar icon box; each SVG is fitted inside 18 x 18 */
 
   /* ---- Elevation · motion · layering ---- */
   --shadow-phone:0 24px 60px color-mix(in srgb,var(--palette-ink) 18%,transparent);
