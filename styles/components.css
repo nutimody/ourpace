@@ -184,14 +184,15 @@
 /* ---- Nav icon (PNG shape, token colour) ----
    assets/icons/*.png are single-colour glyphs on transparency. Using them as a
    mask means currentColor fills the shape, so active/inactive tabs and dark
-   mode recolour them like any text. Drawn at natural size to stay crisp. */
+   mode recolour them like any text. Every icon is scaled to the same height
+   (--icon-nav) and keeps its own width, so the set reads as one weight. */
 .nav-icon{
   display:block;
   width:100%;
   height:var(--icon-nav);
   background-color:currentColor;
-  -webkit-mask:var(--nav-icon) center / auto no-repeat;
-  mask:var(--nav-icon) center / auto no-repeat;
+  -webkit-mask:var(--nav-icon) center / auto var(--icon-nav) no-repeat;
+  mask:var(--nav-icon) center / auto var(--icon-nav) no-repeat;
 }
 .nav-icon--home{--nav-icon:url(../assets/icons/home.png)}
 .nav-icon--crew{--nav-icon:url(../assets/icons/crew.png)}

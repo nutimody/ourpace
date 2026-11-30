@@ -139,7 +139,7 @@
   --control-xl:52px;
 
   /* ---- Icons ---- */
-  --icon-nav:26px;      /* tab-bar icon box height; PNGs render at natural 1x size inside */
+  --icon-nav:24px;      /* tab-bar icon height; source PNGs are 56px tall, scaled down for Retina */
 
   /* ---- Elevation · motion · layering ---- */
   --shadow-phone:0 24px 60px color-mix(in srgb,var(--palette-ink) 18%,transparent);
