@@ -21,8 +21,8 @@
      Every padding, margin, gap and component size is a multiple of 8.
      Exempt: type (font size, line height, tracking), border and stroke
      widths, radii, focus-ring offsets, and the phone frame.
-     One deliberate exception: --gap-icon (4px) between a button's icon
-     and its label.
+     Deliberate exceptions, both inside buttons: --button-pad-y (4px top and
+     bottom) and --gap-icon (4px icon to label). Buttons still land on 32px.
      motion     durations, easing
      layout     app frame
 
@@ -135,6 +135,7 @@
   --space-24:24px;
   --space-32:32px;
   --gap-icon:4px;       /* exception: icon to label inside a button */
+  --button-pad-y:4px;   /* exception: button top/bottom padding (4 + 24 + 4 = 32) */
 
   /* ---- Size (fixed component dimensions, multiples of 8) ---- */
   --size-bullet:8px;       /* list bullets */

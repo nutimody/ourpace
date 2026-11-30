@@ -14,14 +14,14 @@
 /* ---- Button ----
    Variants: (default) primary (ink) · --accent (yellow call to action)
              --ghost (outlined) · --text
-   Modifiers: --block (full width) · --icon (icon only, 8px all round)
+   Modifiers: --block (full width) · --icon (icon only, 4px all round)
    Every clickable button uses this: IconButton, the back link and the
    cheer toggle are .button too, so they share one size and shape.
-   One size everywhere: 12px label, 8px / 16px padding, 4px icon gap,
-   10px radius, so every button is 40px tall (8 + 24 line + 8). Outlines
+   One size everywhere: 12px label, 4px / 16px padding, 4px icon gap,
+   10px radius, so every button is 32px tall (4 + 24 line + 4). Outlines
    are inset shadows so they don't add to that height. */
 .button{
-  padding:var(--space-8) var(--space-16);
+  padding:var(--button-pad-y) var(--space-16);
   border-radius:var(--radius-button);
   font-weight:var(--weight-semibold);
   font-size:var(--text-button);
@@ -39,7 +39,7 @@
 .button--text{background:transparent;color:var(--color-text-muted)}
 .button[disabled]{background:transparent;box-shadow:inset 0 0 0 var(--border-width-strong) var(--color-border);color:var(--color-text-muted);cursor:default}
 .button--block{width:100%;justify-content:center}
-.button--icon{padding:var(--space-8)}   /* 8 + 24 icon + 8 = 40px square */
+.button--icon{padding:var(--button-pad-y)}   /* 4 + 24 icon + 4 = 32px square */
 
 /* ---- Card ----
    Flat: raised white on the gray page, no outline. --tint swaps to surface-tint. */
