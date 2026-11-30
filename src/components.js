@@ -224,16 +224,14 @@ export function DeviceRow(device){
 function Stat(value, label){
   return '<div class="stat"><b class="stat__value num">' + esc(value) + '</b><span class="stat__label">' + esc(label) + '</span></div>';
 }
-/* A week's wording as {title, sub}: sub is HTML shown under the title */
 function headline(big, small){
-  return {title:big, sub:'<span class="muted">' + esc(small) + '</span>'};
+  return '<span class="week-card__headline">' + esc(big) + '</span><span class="muted">' + esc(small) + '</span>';
 }
 /* Goal hit: the headline earns a green chip instead of a muted line */
 function celebration(big, label){
-  return {title:big, sub:Chip({label:label, ok:true})};
+  return '<span class="week-card__headline">' + esc(big) + '</span>' + Chip({label:label, ok:true});
 }
-/* The week in words, shared by the WeekCard and the Home note */
-function weekCopy(person, mine){
+export function WeekCard(person, mine){
   const w = weekOf(person.id), left = person.goal - w.done, paused = !!person.paused;
   let copy;
   if (mine && paused){
@@ -247,24 +245,6 @@ function weekCopy(person, mine){
   } else {
     copy = headline(statusOf(person.id).text, 'Goal: ' + person.goal + ' workouts a week');
   }
-  return copy;
-}
-
-/* ---- WeekNote ---- your week as a few words, no card: the date range, what is
-   left and the day; the count (4/5) in large type at the right edge, tied to
-   the headline by a dotted leader. Sits above the circle on Home. */
-export function WeekNote(person){
-  const w = weekOf(person.id), c = weekCopy(person, true);
-  return '<section class="week-note" aria-label="Your week">' +
-    '<span class="eyebrow">' + WEEK_LABEL + '</span>' +
-    '<div class="week-note__line"><span class="week-card__headline">' + esc(c.title) + '</span><i class="week-note__leader" aria-hidden="true"></i>' +
-      '<b class="week-note__count num">' + w.done + '<span>/' + person.goal + '</span></b></div>' + c.sub + '</section>';
-}
-
-export function WeekCard(person, mine){
-  const w = weekOf(person.id), paused = !!person.paused;
-  const c = weekCopy(person, mine);
-  const copy = '<span class="week-card__headline">' + esc(c.title) + '</span>' + c.sub;
 
   let days = '';
   for (let i = 0; i < 7; i++){
