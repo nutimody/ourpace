@@ -79,7 +79,7 @@
 .tl-week--none{border-style:dashed;background:transparent}
 
 /* ---- Week note (Home): the count in large type, the words beside it ---- */
-.week-note{display:flex;align-items:center;gap:var(--space-16);padding:var(--space-16) 0;border-top:var(--border-width) solid var(--color-border);border-bottom:var(--border-width) solid var(--color-border)}
+.week-note{display:flex;align-items:center;gap:var(--space-16)}
 .week-note__count{flex:none;font-family:var(--font-display);font-size:var(--display-xl);font-weight:var(--weight-bold);letter-spacing:var(--tracking-tight);line-height:var(--leading-tight)}
 .week-note__count span{color:var(--color-text-muted)}
 
