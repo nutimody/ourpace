@@ -208,6 +208,8 @@ export function WeekCard(person, mine){
     copy = left > 0
       ? headline(left + ' more to hit your goal', 'Today is the last day of the week.')
       : celebration('Weekly goal hit', 'Nice work!');
+  } else if (statusOf(person.id).kind === 'hit'){
+    copy = celebration('Goal hit', 'Crushed it!');   /* a friend's version of your Nice work! */
   } else {
     copy = headline(statusOf(person.id).text, 'Goal: ' + person.goal + ' workouts a week');
   }
