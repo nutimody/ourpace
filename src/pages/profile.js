@@ -40,7 +40,7 @@ export function ProfilePage(pid){
   const cta = (mine || s.kind === 'paused') ? '' :
     '<div class="cta-dock">' + Button({
       label: (hit ? 'Cheer ' : 'Nudge ') + p.name,
-      variant: 'accent', block: true,
+      variant: 'accent', size: 'lg', block: true,
       icon: hit ? 'heart' : 'bell', iconSize: 16,
       act: hit ? 'cheerfriend' : 'nudge', id: pid
     }) + '</div>';
