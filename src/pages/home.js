@@ -48,8 +48,8 @@ export function HomePage(){
     trailing: Button({label:'Connect', variant:'action', go:'devices'})
   });
 
-  return '<p class="wordmark">OurPace</p>' +
-    '<header class="page-header"><span class="eyebrow">' + esc(TODAY_LABEL) + '</span><h1 class="h1">Your week</h1></header>' +
+  return '<div class="app-bar"><p class="wordmark">OurPace</p><span class="eyebrow">' + esc(TODAY_LABEL) + '</span></div>' +
+    '<header class="page-header"><h1 class="h1">Your week</h1></header>' +
     noDevice +
     WeekNote(PEOPLE.me) +
     '<section class="stack" aria-label="Your circle">' +

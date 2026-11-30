@@ -64,6 +64,7 @@ svg{display:block}
 /* ---- Typography ---- */
 .h1{font-family:var(--font-display);font-weight:var(--weight-bold);font-size:var(--display-lg);line-height:var(--leading-tight);letter-spacing:var(--tracking-tight);text-wrap:balance}
 .h2{font-family:var(--font-display);font-weight:var(--weight-semibold);font-size:var(--display-xs);letter-spacing:var(--tracking-snug)}
+.app-bar{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-16)}   /* name left, date right: balanced top corners */
 .wordmark{font-family:var(--font-display);font-size:var(--display-xs);font-weight:var(--weight-bold);letter-spacing:var(--tracking-tight)}   /* the app name, top of Home */
 .eyebrow{font-size:var(--text-xs);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-caps);text-transform:uppercase;color:var(--color-text-muted)}
 .muted{color:var(--color-text-muted)}
