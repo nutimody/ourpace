@@ -1,103 +1,169 @@
 /* ==========================================================================
-   OurPace · Design tokens (single source of truth)
+   Crew Week · Design tokens
    --------------------------------------------------------------------------
-   Every colour, font, type size, spacing, radius and component size lives
-   here. Components reference these variables only: no hex values, font
-   names or pixel numbers anywhere else (scripts/check-tokens.mjs enforces it).
+   Every token is named for what it MEANS, not what it looks like. Components
+   never use a raw colour or pixel value; they ask for "surface", "text-muted",
+   "space-12". Dark mode re-points the same names, so every component is themed
+   for free.
 
-   Colour rules (WCAG 2.2 AA, verified in tests/contrast.test.mjs)
-     Text: --text-primary works on every surface EXCEPT --blue, where it is
-           allowed only as large text (>= 24px regular, >= 18.66px bold).
-           --text-secondary only on --surface-base.
-           --surface-base text only on --text-primary (toast).
-     Fills only (never text or icons): --blue-soft, --blue, --accent-pink,
-           --highlight-cream, --highlight-yellow.
-     Icons: --text-primary only.
-     Interactive parts and meaningful graphics get a 2px --text-primary
-     border (or 1px on tappable cards).
+   Layers
+     colour     surfaces, text, lines, meaning (accent/success), people
+     type       families, size scale, weights, leading, tracking
+     space      4px grid, named by pixel value (--space-12 = 12px)
+     shape      radii, border widths
+     controls   touch-target heights
+     motion     durations, easing
+     layout     app frame
 
-   60-30-10
-     60 neutral  --surface-base (page), --surface-muted (rows, tracks)
-     30 blue     --blue-soft (cards, tiles, nav), --blue (primary, selected, fill)
-     10 accent   --accent-pink (Nudge, celebration), --highlight-yellow and
-                 --highlight-cream (streaks, personal best, "you")
+   --tone is a contextual token: "the colour of the person this piece of UI
+   is about". A parent sets it (style="--tone:var(--color-person-maya)") and
+   avatars, rings, dots and chips inside pick it up. It is deliberately NOT
+   defined on :root, so components can fall back when no person is in scope.
    ========================================================================== */
 
 :root{
-  /* ---- Colour · the only nine colours in the app ---- */
-  --surface-base:#fefefe;
-  --surface-muted:#f4f4f4;
-  --blue-soft:#e8f0fe;
-  --blue:#aecbfa;
-  --accent-pink:#ffc9c9;
-  --highlight-cream:#ffffbe;
-  --highlight-yellow:#f9f93d;
-  --text-primary:#5a5a5a;
-  --text-secondary:#747474;
+  /* ---- Colour · surfaces ---- */
+  --color-surface:#E9EDEC;          /* page background */
+  --color-surface-raised:#FFFFFF;   /* cards, sheets, list rows */
+  --color-surface-inverse:#11181A;  /* toast, primary button */
+  --color-scrim:rgba(8,14,15,.5);
 
-  /* ---- Type · families (bundled in assets/fonts, see styles/fonts.css) ---- */
-  --font-heading:"Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-body:"DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* ---- Colour · text ---- */
+  --color-text:#11181A;
+  --color-text-muted:#566669;
+  --color-text-inverse:#E9EDEC;     /* text on surface-inverse */
+
+  /* ---- Colour · lines ---- */
+  --color-border:#D8DFDE;
+  --color-track:#D9E0DF;            /* empty ring segments, progress rail */
+
+  /* ---- Colour · meaning ---- */
+  --color-accent:#2A44F5;           /* "you" and primary actions */
+  --color-on-accent:#FFFFFF;
+  --color-success:#0F7F57;          /* goal hit */
+  --color-cheer:#E4532F;            /* filled heart */
+
+  /* ---- Colour · people (one flat magnet colour each) ---- */
+  --color-person-me:#2A44F5;
+  --color-person-maya:#E4532F;
+  --color-person-dev:#17A56F;
+  --color-person-priya:#D79A00;
+  --color-person-sam:#7C55E6;
+
+  /* ---- Type ---- */
+  --font-display:'Bricolage Grotesque','Avenir Next','Segoe UI',system-ui,sans-serif;
+  --font-body:'Instrument Sans','Segoe UI',system-ui,-apple-system,sans-serif;
+
+  --text-xs:12px;       /* eyebrows, captions, tab labels */
+  --text-sm:13px;       /* secondary lines, small buttons */
+  --text-md:14px;       /* buttons, body in dense rows */
+  --text-base:15px;     /* default body */
+  --text-lg:17px;       /* lead paragraphs, inputs */
+
+  --display-xs:18px;    /* workout type, device name, h2 */
+  --display-sm:21px;    /* stat values, week headline */
+  --display-md:28px;    /* profile name */
+  --display-lg:30px;    /* page title */
+  --display-xl:34px;    /* onboarding title */
+  --display-2xl:44px;   /* stepper value */
 
   --weight-regular:400;
+  --weight-medium:500;
   --weight-semibold:600;
   --weight-bold:700;
+  --weight-black:800;
 
-  /* ---- Type · scale (rem so it follows browser and OS text size) ---- */
-  --text-screen-title:2rem;        /* 32px, Manrope 700 */
-  --leading-screen-title:2.5rem;   /* 40px */
-  --text-section-title:1.5rem;     /* 24px, Manrope 700 */
-  --leading-section-title:2rem;    /* 32px */
-  --text-card-title:1.125rem;      /* 18px, Manrope 600 */
-  --leading-card-title:1.5rem;     /* 24px */
-  --text-body:1rem;                /* 16px, DM Sans 400; labels and buttons 600-700 */
-  --leading-body:1.5rem;           /* 24px */
-  --text-button-primary:1.125rem;  /* 18px bold, primary button label */
-  --leading-button-primary:1.5rem; /* 24px */
-  --measure:70ch;                  /* max line length for body text */
+  --leading-tight:1.05;
+  --leading-snug:1.1;
+  --leading-base:1.4;
 
-  /* ---- Space · strict 8-pt scale ---- */
-  --space-1:8px;   /* related items */
-  --space-2:16px;  /* groups, fields, card padding, screen padding */
-  --space-3:24px;  /* large card padding, section separation */
-  --space-4:32px;  /* section separation */
+  --tracking-tight:-.02em;
+  --tracking-snug:-.01em;
+  --tracking-caps:.06em;
+
+  /* ---- Space (named by px) ---- */
+  --space-2:2px;  --space-4:4px;   --space-6:6px;   --space-8:8px;
+  --space-10:10px; --space-12:12px; --space-14:14px; --space-16:16px;
+  --space-18:18px; --space-20:20px; --space-22:22px; --space-24:24px;
 
   /* ---- Shape ---- */
-  --radius-sm:8px;     /* inputs, small chips */
-  --radius-md:16px;    /* buttons, cards */
-  --radius-pill:999px; /* avatars, chips, rings, dots */
+  --radius-sm:8px;      /* focus rings */
+  --radius-md:14px;     /* tabs, compact inputs */
+  --radius-lg:16px;     /* banners, toast, inputs */
+  --radius-xl:18px;     /* list rows, workout cards */
+  --radius-2xl:22px;    /* cards, tiles */
+  --radius-sheet:26px;
+  --radius-phone:38px;
+  --radius-pill:999px;
 
-  --border-thin:1px;   /* tappable cards, dividers */
-  --border-thick:2px;  /* buttons, inputs, avatars, rings, dots */
+  --border-width:1px;
+  --border-width-strong:1.5px;
+  --border-width-avatar:2px;
 
-  /* ---- Controls ---- */
-  --button-height:32px;          /* minimum and default visible height of every button */
-  --hit-extend:var(--space-1);   /* invisible hit area beyond each edge: 32 + 8 + 8 = 48 */
-  --focus-width:2px;             /* outline */
-  --focus-gap:2px;               /* --surface-base gap between element and outline */
+  /* ---- Controls (min touch targets) ---- */
+  --control-sm:34px;
+  --control-md:40px;
+  --control-lg:48px;
+  --control-xl:52px;
 
-  /* ---- Component sizes (multiples of 8) ---- */
-  --icon-sm:16px;
-  --icon-md:24px;
-  --icon-lg:32px;
-  --avatar-sm:32px;
-  --avatar-lg:64px;
-  --day-dot:32px;
-  --tab-indicator:56px;          /* selected-tab pill width */
-  --progress-height:8px;
-  --ring-sm:80px;   --ring-sm-stroke:8px;    /* crew tiles */
-  --ring-md:96px;   --ring-md-stroke:8px;    /* week card */
-  --ring-xl:160px;  --ring-xl-stroke:16px;   /* onboarding preview */
-
-  /* ---- Motion and layering ---- */
+  /* ---- Elevation · motion · layering ---- */
+  --shadow-phone:0 24px 60px rgba(10,20,20,.18);
   --duration-fast:.12s;
+  --duration-base:.2s;
   --ease:ease;
-  --toast-ms:8000;      /* confirmations auto-hide; errors stay until dismissed */
+  --z-toast:5;
   --z-sheet:10;
 
   /* ---- Layout ---- */
-  --app-width:432px;
-  --app-height:864px;
+  --app-width:430px;
+  --app-height:860px;
+  --gutter:16px;
+  --toast-offset:88px;
 
   color-scheme:light;
+}
+
+/* ---- Dark theme ----
+   Same names, new values. Follows the OS unless data-theme forces a choice. */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --color-surface:#0C1213;
+    --color-surface-raised:#162022;
+    --color-surface-inverse:#EDF2F1;
+    --color-text:#EDF2F1;
+    --color-text-muted:#97A8AB;
+    --color-text-inverse:#0C1213;
+    --color-border:#243134;
+    --color-track:#2A393C;
+    --color-accent:#8896FF;
+    --color-on-accent:#0C1213;
+    --color-success:#47DFA0;
+    --color-cheer:#FF8062;
+    --color-person-me:#8896FF;
+    --color-person-maya:#FF8062;
+    --color-person-dev:#3DDC97;
+    --color-person-priya:#FFC93C;
+    --color-person-sam:#B79CFF;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --color-surface:#0C1213;
+  --color-surface-raised:#162022;
+  --color-surface-inverse:#EDF2F1;
+  --color-text:#EDF2F1;
+  --color-text-muted:#97A8AB;
+  --color-text-inverse:#0C1213;
+  --color-border:#243134;
+  --color-track:#2A393C;
+  --color-accent:#8896FF;
+  --color-on-accent:#0C1213;
+  --color-success:#47DFA0;
+  --color-cheer:#FF8062;
+  --color-person-me:#8896FF;
+  --color-person-maya:#FF8062;
+  --color-person-dev:#3DDC97;
+  --color-person-priya:#FFC93C;
+  --color-person-sam:#B79CFF;
+  color-scheme:dark;
 }

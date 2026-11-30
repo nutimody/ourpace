@@ -1,6 +1,7 @@
 /* ==========================================================================
-   OurPace · Page compositions
-   Larger patterns built out of the component library. Tokens only.
+   Crew Week · Page compositions
+   Larger patterns built out of the component library. Each block belongs to
+   one screen (or is the signature pattern of the app, like the week card).
 
    Index
      Week card (Home, Profile) · Crew tiles (Home) · Profile + workout feed
@@ -8,119 +9,112 @@
    ========================================================================== */
 
 /* ---- Week card: ring + headline, seven day dots, three stats ---- */
-.week-card{display:flex;flex-direction:column;gap:var(--space-3)}
-.week-card__top{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
-.week-card__copy{flex:1 1 0;min-width:min(100%,10rem);display:flex;flex-direction:column;gap:var(--space-1)}
-
-.day-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--space-1)}
-.day{display:flex;flex-direction:column;align-items:center;gap:var(--space-1);min-width:0}
-.day--today{font-weight:var(--weight-bold)}
-.day__dot{
-  width:100%;
-  max-width:var(--day-dot);
-  aspect-ratio:1;
-  border:var(--border-thick) solid var(--text-primary);
-  border-radius:var(--radius-pill);
-  background:var(--surface-muted);
-  display:grid;
-  place-items:center;
+.week-card{display:flex;flex-direction:column;gap:var(--space-18)}
+.week-card__top{display:flex;align-items:center;gap:var(--space-16)}
+.week-card__ring{flex:none}
+.week-card__copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.week-card__headline{
+  font-family:var(--font-display);
+  font-weight:var(--weight-black);
+  font-size:var(--display-sm);
+  letter-spacing:-.015em;
+  line-height:var(--leading-snug);
 }
-.day__dot--done{background:var(--blue)}
-.day__dot--today{border-style:dashed}
 
-.stat-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,5rem),1fr));
-  gap:var(--space-2);
-  padding-top:var(--space-2);
-  border-top:var(--border-thin) solid var(--text-primary);
-}
-.stat{display:flex;flex-direction:column;min-width:0}
-.stat__value{font-weight:var(--weight-bold);font-size:var(--text-section-title);line-height:var(--leading-section-title)}
+.day-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:var(--space-6)}
+.day{display:flex;flex-direction:column;align-items:center;gap:var(--space-6);font-size:var(--text-xs);font-weight:var(--weight-semibold);color:var(--color-text-muted)}
+.day--today{color:var(--color-text)}
+.day__dot{width:100%;max-width:38px;aspect-ratio:1;border-radius:50%;border:2px solid var(--color-border);display:grid;place-items:center}
+.day__dot--done{background:var(--tone);border-color:var(--tone);color:var(--color-on-accent)}
+.day__dot--today{border-color:var(--tone);border-style:dashed}
 
-/* ---- Crew tiles (links to a friend's profile) ---- */
-.tile-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,8rem),1fr));gap:var(--space-2)}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:var(--border-width) solid var(--color-border);padding-top:var(--space-14)}
+.stat{display:flex;flex-direction:column;gap:var(--space-2);padding-left:var(--space-12);border-left:var(--border-width) solid var(--color-border)}
+.stat:first-child{padding-left:0;border-left:0}
+.stat__value{font-family:var(--font-display);font-size:var(--display-sm);font-weight:var(--weight-bold);letter-spacing:var(--tracking-snug)}
+.stat__label{font-size:var(--text-xs);color:var(--color-text-muted)}
+
+/* ---- Crew tiles ---- */
+.tile-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-12)}
 .tile{
+  background:var(--color-surface-raised);
+  border:var(--border-width) solid var(--color-border);
+  border-radius:var(--radius-2xl);
+  padding:var(--space-14);
   display:flex;
   flex-direction:column;
-  align-items:center;
-  gap:var(--space-1);
+  gap:var(--space-10);
   min-width:0;
-  text-decoration:none;
-  text-align:center;
+  transition:transform var(--duration-fast) var(--ease),border-color var(--duration-fast) var(--ease);
 }
-.tile:active{background:var(--surface-muted)}
-.tile__top{display:flex;align-items:center;gap:var(--space-1);align-self:stretch;min-width:0}
+.tile:hover{border-color:var(--tone)}
+.tile:active{transform:scale(.98)}
+.tile__top{display:flex;align-items:center;gap:var(--space-8);min-width:0}
+.tile__name{font-weight:var(--weight-semibold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile__ring{display:flex;justify-content:center;padding:var(--space-2) 0}
+.tile__status{font-size:var(--text-sm);color:var(--color-text-muted);text-align:center}
+.tile__status--hit{color:var(--color-success);font-weight:var(--weight-semibold)}
 
 /* ---- Profile ---- */
-.identity{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
-.identity__meta{flex:1 1 0;min-width:min(100%,10rem);display:flex;flex-direction:column}
+.top-bar{display:flex;align-items:center;gap:var(--space-10);margin:-4px 0 -6px}
+.identity{display:flex;align-items:center;gap:var(--space-14)}
+.identity__meta{display:flex;flex-direction:column;gap:var(--space-2)}
+.identity .h1{font-size:var(--display-md)}
 
-/* ---- Workout feed (rows on --surface-muted; tappable, so outlined) ---- */
-.feed{display:flex;flex-direction:column;gap:var(--space-2)}
+/* ---- Workout feed ---- */
+.feed{display:flex;flex-direction:column;gap:var(--space-10)}
 .workout{
+  background:var(--color-surface-raised);
+  border:var(--border-width) solid var(--color-border);
+  border-left:5px solid var(--tone);
+  border-radius:var(--radius-xl);
+  padding:var(--space-14);
   display:flex;
   flex-direction:column;
-  background:var(--surface-muted);
-  border:var(--border-thin) solid var(--text-primary);
-  border-radius:var(--radius-md);
-}
-.workout__toggle{
-  display:flex;
-  flex-direction:column;
-  gap:var(--space-1);
+  gap:var(--space-10);
   width:100%;
-  padding:var(--space-2);
-  border-radius:var(--radius-md);
-  text-align:start;
 }
-.workout__head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 var(--space-2)}
-.workout__line{display:flex;flex-wrap:wrap;gap:0 var(--space-2)}
-.workout__more{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));
-  gap:var(--space-2);
-  margin:0 var(--space-2) var(--space-2);
-  padding-top:var(--space-2);
-  border-top:var(--border-thin) dashed var(--text-primary);
-}
-.workout__more div{display:flex;flex-direction:column}
-.workout__foot{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  justify-content:space-between;
-  gap:var(--space-2);
-  padding:0 var(--space-2) var(--space-2);
-}
+.workout__toggle{display:flex;flex-direction:column;gap:var(--space-10);width:100%}
+.workout__head{display:flex;justify-content:space-between;gap:var(--space-10);align-items:baseline}
+.workout__type{font-family:var(--font-display);font-weight:var(--weight-bold);font-size:var(--display-xs);letter-spacing:var(--tracking-snug)}
+.workout__date{font-size:var(--text-sm);color:var(--color-text-muted);white-space:nowrap}
+.workout__line{display:flex;gap:var(--space-14);font-size:var(--text-md);flex-wrap:wrap}
+.workout__line b{font-weight:var(--weight-semibold)}
+.workout__more{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-10) var(--space-14);padding-top:var(--space-10);border-top:1px dashed var(--color-border)}
+.workout__more div{display:flex;flex-direction:column;gap:1px}
+.workout__more small{font-size:var(--text-xs);color:var(--color-text-muted)}
+.workout__more b{font-weight:var(--weight-semibold)}
+.workout__note{font-size:var(--text-md);color:var(--color-text-muted)}
+.workout__foot{display:flex;align-items:center;justify-content:space-between;gap:var(--space-10)}
+.workout__meta{display:flex;align-items:center;gap:var(--space-10)}
+.workout__cheers{font-size:var(--text-sm);color:var(--color-text-muted)}
+.workout--open .disclosure svg{transform:rotate(180deg)}
 
 /* ---- Onboarding ---- */
-.onboarding{display:flex;flex-direction:column;gap:var(--space-3);flex:1 0 auto}
-.onboarding__top{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
-.onboarding__body{display:flex;flex-direction:column;gap:var(--space-3)}
+.onboarding{display:flex;flex-direction:column;gap:var(--space-22);flex:1;min-height:0}
+.onboarding__top{display:flex;align-items:center;gap:var(--space-14)}
+.onboarding__body{display:flex;flex-direction:column;gap:var(--space-18)}
+.onboarding__body .h1{font-size:var(--display-xl)}
 .onboarding__foot{
   margin-top:auto;
   position:sticky;
   bottom:0;
   display:flex;
-  flex-wrap:wrap;
-  gap:var(--space-2);
-  padding-block:var(--space-2) 0;
-  background:var(--surface-base);
+  gap:var(--space-10);
+  padding:var(--space-14) 0 var(--space-4);
+  background:linear-gradient(to bottom,transparent,var(--color-surface) 28%);
 }
-.onboarding__foot .button{flex:1 1 auto}
+.onboarding__foot .button{flex:1;justify-content:center;min-height:var(--control-xl);font-size:var(--text-lg)}
+.onboarding__foot .button--ghost{flex:0 0 auto;padding:0 var(--space-20)}
 
-.preview{display:flex;justify-content:center}
-.goal-caption{text-align:center;font-weight:var(--weight-semibold)}
-.points{list-style:disc;padding-inline-start:var(--space-3);display:flex;flex-direction:column;gap:var(--space-1)}
+.preview{display:flex;justify-content:center;padding:var(--space-6) 0}
+.caption{text-align:center;font-weight:var(--weight-semibold)}
+.points{display:flex;flex-direction:column;gap:var(--space-8);font-size:var(--text-md);color:var(--color-text-muted)}
+.points p{display:flex;gap:var(--space-10)}
+.points p::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--color-accent);margin-top:7px;flex:none}
 
 .recap{display:flex;flex-direction:column}
-.recap div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 var(--space-2);padding:var(--space-2) 0;border-bottom:var(--border-thin) solid var(--text-primary)}
-.recap div:first-child{padding-top:0}
-.recap div:last-child{padding-bottom:0;border-bottom:0}
-.recap dd{font-weight:var(--weight-semibold);text-align:end}
-
-/* Tiles live in list items; let each tile fill its grid cell */
-.tile-grid > li{display:flex;min-width:0}
-.tile-grid .tile{flex:1}
-.workout__cheers{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
+.recap div{display:flex;justify-content:space-between;gap:var(--space-12);padding:var(--space-12) 0;border-bottom:var(--border-width) solid var(--color-border)}
+.recap div:last-child{border-bottom:0}
+.recap span{color:var(--color-text-muted)}
+.recap b{font-weight:var(--weight-semibold);text-align:right}

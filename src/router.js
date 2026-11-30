@@ -1,11 +1,6 @@
 /* ==========================================================================
    Router · maps the URL hash to a page and paints it.
      #home  #crew  #devices  #me  #friend-<id>  #welcome
-   Focus management (WCAG 2.4.3):
-     - a new screen moves focus to its h1, so screen readers announce it
-     - re-painting the same screen after an action puts focus back on the
-       control that was used (data-focus-key, or data-focus-alias when that
-       control has been replaced by its next state)
    ========================================================================== */
 import {PEOPLE} from './data.js';
 import {icon} from './icons.js';
@@ -14,7 +9,7 @@ import {HomePage} from './pages/home.js';
 import {CrewPage} from './pages/crew.js';
 import {DevicesPage} from './pages/devices.js';
 import {ProfilePage} from './pages/profile.js';
-import {OnboardingPage, ob, STEPS} from './pages/onboarding.js';
+import {OnboardingPage} from './pages/onboarding.js';
 
 export const TABS = [
   {id:'home',    label:'Home',    icon:'home'},
@@ -45,72 +40,20 @@ export function route(){
   return {page:'home', tab:'home'};
 }
 
-function pageTitle(r){
-  if (r.page === 'onboarding') return 'Set up, step ' + (ob.step + 1) + ' of ' + STEPS;
-  if (r.page === 'profile') return r.id === 'me' ? 'Me' : PEOPLE[r.id].name;
-  return {home:'Your week', crew:'Crew', devices:'Devices'}[r.page];
-}
-
 export function TabBar(activeId){
   return TABS.map(function(t){
-    return '<a class="tab" href="#' + t.id + '"' + (activeId === t.id ? ' aria-current="page"' : '') + '>' +
-      '<span class="tab__indicator">' + icon(t.icon, 24) + '</span><span>' + t.label + '</span></a>';
+    return '<button class="tab" type="button" data-go="' + t.id + '"' + (activeId === t.id ? ' aria-current="page"' : '') + '>' + icon(t.icon, 22) + t.label + '</button>';
   }).join('');
 }
 
-function focusKeyOf(el){
-  if (!el || el === document.body) return null;
-  return el.getAttribute('data-focus-key') || (el.id ? '#' + el.id : null);
-}
+let lastHash = '';
 
-function findByKey(view, key){
-  if (key.charAt(0) === '#') return document.getElementById(key.slice(1));
-  const all = view.querySelectorAll('[data-focus-key],[data-focus-alias]');
-  let alias = null;
-  for (let i = 0; i < all.length; i++){
-    if (all[i].getAttribute('data-focus-key') === key) return all[i];
-    if (!alias && (' ' + (all[i].getAttribute('data-focus-alias') || '') + ' ').indexOf(' ' + key + ' ') >= 0) alias = all[i];
-  }
-  return alias;
-}
-
-function focusHeading(view){
-  const h = view.querySelector('h1');
-  const target = h || view;
-  target.setAttribute('tabindex', '-1');
-  target.focus({preventScroll:true});
-}
-
-let lastHash = null;
-
-/* opts.keep    stay put (scroll and focus) when re-painting the same screen after an action
-   opts.focus   selector to focus after painting (overrides the default)
-   opts.initial first paint: don't move focus */
-export function render(opts){
-  opts = opts || {};
+/* keepScroll: stay put when re-painting the same page after an action */
+export function render(keepScroll){
   const r = route(), view = $('#view'), tabs = $('#tabs'), scrollTop = view.scrollTop;
-  const same = lastHash === location.hash;
-  const keep = !!opts.keep && same;
-  const active = document.activeElement;
-  const key = keep && view.contains(active) ? focusKeyOf(active) : null;
-
   view.innerHTML = PAGES[r.page](r.id);
-  view.scrollTop = keep ? scrollTop : 0;
-  tabs.hidden = !r.tab;
-  tabs.innerHTML = TabBar(r.tab);
-  document.title = pageTitle(r) + ' · OurPace';
+  view.scrollTop = (keepScroll && location.hash === lastHash) ? scrollTop : 0;
   lastHash = location.hash;
-
-  if (opts.initial) return;
-  const wanted = opts.focus ? $(opts.focus) : null;
-  if (wanted){ wanted.focus({preventScroll:keep}); return; }
-  if (keep){
-    if (key){
-      const el = findByKey(view, key);
-      if (el){ el.focus({preventScroll:true}); return; }
-      view.focus({preventScroll:true});
-    }
-    return;
-  }
-  focusHeading(view);
+  tabs.style.display = r.tab ? '' : 'none';
+  tabs.innerHTML = TabBar(r.tab);
 }

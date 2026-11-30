@@ -4,12 +4,13 @@
    pages keep working as long as the shapes stay the same.
    ========================================================================== */
 
+/* tone = the design token holding this person's colour (see styles/tokens.css) */
 export const PEOPLE = {
-  me:    {id:'me',    name:'Nuti',  goal:4, device:'Garmin'},
-  maya:  {id:'maya',  name:'Maya',  goal:4, device:'Apple Watch'},
-  dev:   {id:'dev',   name:'Dev',   goal:4, device:'Fitbit'},
-  sam:   {id:'sam',   name:'Sam',   goal:3, device:'Garmin', paused:true},
-  priya: {id:'priya', name:'Priya', goal:4, device:'Oura'}
+  me:    {id:'me',    name:'Nuti',  goal:4, tone:'--color-person-me',    device:'Garmin'},
+  maya:  {id:'maya',  name:'Maya',  goal:4, tone:'--color-person-maya',  device:'Apple Watch'},
+  dev:   {id:'dev',   name:'Dev',   goal:4, tone:'--color-person-dev',   device:'Fitbit'},
+  sam:   {id:'sam',   name:'Sam',   goal:3, tone:'--color-person-sam',   device:'Garmin', paused:true},
+  priya: {id:'priya', name:'Priya', goal:4, tone:'--color-person-priya', device:'Oura'}
 };
 
 export const DEFAULT_NAME = 'Nuti';
@@ -20,7 +21,6 @@ export const CREW = ['maya','dev','sam','priya'];
 /* The demo is frozen on Sunday Nov 29, 2026.
    This week: Mon Nov 23 to Sun Nov 29. Last week: Mon Nov 16 to Sun Nov 22. */
 export const DAYS = ['M','T','W','T','F','S','S'];
-export const DAY_NAMES = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 export const TODAY_IDX = 6;
 export const TODAY_LABEL = 'Sunday, Nov 29';
 export const WEEK_LABEL = 'Nov 23 to 29';
