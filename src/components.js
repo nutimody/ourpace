@@ -11,7 +11,7 @@
      data-act="nudge" data-id="maya" run a named action
 
    Primitives   Button · IconButton · Avatar · Ring · Chip · Banner
-                ListItem · ProgressBar · Stepper · PageHeader
+                ListItem · ProgressBar · Stepper · PageHeader · SearchField
    Patterns     DeviceRow · WeekCard · WorkoutCard
    ========================================================================== */
 import {icon} from './icons.js';
@@ -119,6 +119,17 @@ export function Stepper(o){
     '<div class="stepper__value num" aria-live="polite">' + o.value + '</div>' +
     IconButton({icon:'plus', act:o.plusAct, ariaLabel:o.plusLabel, disabled:o.value >= o.max}) +
     '</div>';
+}
+
+/* ---- SearchField ---- {id, value, label, placeholder}
+   A native search input (clear button and Esc for free) with a leading icon.
+   Not wrapped in a <form>, so Enter never reloads the page. label is read
+   by screen readers only. */
+export function SearchField(o){
+  return '<div class="search" role="search">' + icon('search', 16) +
+    '<input id="' + o.id + '" class="input input--compact search__input" type="search" value="' + esc(o.value || '') + '"' +
+    ' placeholder="' + esc(o.placeholder || 'Search') + '" aria-label="' + esc(o.label || o.placeholder || 'Search') + '"' +
+    ' autocomplete="off" spellcheck="false" enterkeyhint="search"></div>';
 }
 
 /* ---- PageHeader ---- {eyebrow, title, lead, badge}

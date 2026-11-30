@@ -18,7 +18,8 @@ export const state = {
   invited: saved.invited || [],  /* names of friends invited during onboarding */
   onboarded: !!saved.onboarded,
   open: {},                      /* workoutId -> expanded (not saved) */
-  connecting: {}                 /* deviceId -> in progress (not saved) */
+  connecting: {},                /* deviceId -> in progress (not saved) */
+  deviceQuery: ''                /* Devices page search text (not saved) */
 };
 
 /* The signed-in person's own settings live on PEOPLE.me */

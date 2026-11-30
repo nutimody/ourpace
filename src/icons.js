@@ -14,7 +14,8 @@ export const ICONS = {
   minus:   'M5 12h14',
   close:   'M6 6l12 12M18 6L6 18',
   heart:   'M12 20.5C5 16 3 12.5 3 9.5A4.5 4.5 0 0 1 12 7.6 4.5 4.5 0 0 1 21 9.5c0 3-2 6.5-9 11z',
-  bell:    'M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15zM10 21h4'
+  bell:    'M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15zM10 21h4',
+  search:  'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M20 20l-4.2-4.2'
 };
 
 /* NavIcon(name) · a tab-bar icon from assets/icons/<name>.svg.

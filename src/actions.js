@@ -10,6 +10,7 @@ import {state, persist, todayKey, deviceById} from './state.js';
 import {render} from './router.js';
 import {toast, openSheet, closeSheet} from './ui.js';
 import {ob, STEPS, GOAL_MIN, GOAL_MAX, inviteLink, resetOnboarding} from './pages/onboarding.js';
+import {DeviceListItems} from './pages/devices.js';
 import {Button} from './components.js';
 import {$, esc} from './utils.js';
 
@@ -122,6 +123,11 @@ export function bindEvents(){
   });
 
   document.addEventListener('input', function(e){
+    if (e.target.id === 'device-search'){
+      state.deviceQuery = e.target.value;
+      const list = $('#device-list');
+      if (list) list.innerHTML = DeviceListItems(state.deviceQuery);
+    }
     if (e.target.id === 'ob-invite') ob.invite = e.target.value;
     if (e.target.id === 'ob-name'){
       ob.name = e.target.value;

@@ -7,7 +7,7 @@
 
    Index
      Button (incl. icon and cheer variants) · Card · Avatar · Ring · Chip
-     Banner · List + List item · Tab bar · Nav icon · Toast · Sheet · Field + Input
+     Banner · List + List item · Search field · Tab bar · Nav icon · Toast · Sheet · Field + Input
      Stepper · Progress · Cheer button · Disclosure
    ========================================================================== */
 
@@ -119,6 +119,7 @@
 
 /* ---- List + list item ---- */
 .list{display:flex;flex-direction:column;gap:var(--space-8)}
+.list__empty{padding:var(--space-8);font-size:var(--text-md)}
 .list-item{
   background:var(--color-surface-raised);
   border:0;
@@ -133,6 +134,12 @@
 .list-item__title{font-weight:var(--weight-semibold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .list-item__title--display{font-family:var(--font-display);font-size:var(--display-xs);font-weight:var(--weight-bold)}
 .list-item__subtitle{font-size:var(--text-sm);color:var(--color-text-muted)}
+
+/* ---- Search field (icon inside a compact input) ---- */
+.search{position:relative}
+.search > svg{position:absolute;left:var(--space-16);top:50%;transform:translateY(-50%);color:var(--color-text-muted);pointer-events:none}
+.search .search__input{padding-left:calc(var(--space-16) * 2 + var(--space-8))}   /* 16 inset + 16 icon + 8 gap */
+.search__input::placeholder{color:var(--color-text-muted)}
 
 /* ---- Tab bar (floating card above the home indicator) ---- */
 .tab-bar{

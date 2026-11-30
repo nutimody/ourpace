@@ -50,6 +50,7 @@
   <section><h2>IconButton &amp; Stepper</h2><div class="demo" id="icons"></div></section>
   <section><h2>Avatar &amp; Ring</h2><div class="demo" id="rings"></div></section>
   <section><h2>Chip &amp; Banner</h2><div class="demo demo--col" id="chips"></div></section>
+  <section><h2>SearchField</h2><p class="muted">Native search input with a leading icon. Used on Devices, where it filters the list as you type.</p><div class="demo demo--col demo--bg" id="search"></div></section>
   <section><h2>ListItem &amp; DeviceRow</h2><div class="demo demo--col demo--bg" id="lists"></div></section>
   <section><h2>ProgressBar &amp; PageHeader</h2><div class="demo demo--col" id="misc"></div></section>
   <section><h2>CrewTile</h2><p class="muted">Raised while in progress, <code>surface-celebrate</code> when the goal is hit, <code>surface-inactive</code> (greyed out) when paused.</p><div class="demo demo--col demo--bg"><div class="tile-grid" id="tiles"></div></div></section>
@@ -59,7 +60,7 @@
 
 <script type="module">
 import {PEOPLE, WORKOUTS, CREW, DEVICE_LIST} from '../src/data.js';
-import {Button, IconButton, Avatar, Ring, Chip, Banner, ListItem, ProgressBar, Stepper, PageHeader, DeviceRow, WeekCard, WorkoutCard, toneAttr} from '../src/components.js';
+import {Button, IconButton, Avatar, Ring, Chip, Banner, ListItem, ProgressBar, Stepper, PageHeader, DeviceRow, WeekCard, WorkoutCard, SearchField, toneAttr} from '../src/components.js';
 import {CrewTile} from '../src/pages/home.js';
 import {TabBar} from '../src/router.js';
 const $ = s => document.querySelector(s);
@@ -102,6 +103,8 @@ $('#chips').innerHTML = '<div class="button-row">' + Chip({label:'Garmin'}) + Ch
   Banner({text:'Connect a device so your workouts count.'}) +
   Banner({text:'Sam is paused this week.', tone:'--color-person-sam'}) +
   Banner({text:'Dev has not moved today.', tone:'--color-person-dev', trailing:Button({label:'Nudge', variant:'accent'})});
+
+$('#search').innerHTML = SearchField({id:'demo-search', placeholder:'Search devices'}) + SearchField({id:'demo-search-2', value:'Garmin', placeholder:'Search devices'});
 
 $('#lists').innerHTML = ListItem({tone:'--color-person-maya', leading:Avatar(PEOPLE.maya), title:'Maya', titleDisplay:true, subtitle:'Goal: 4 a week', trailing:Button({label:'Nudge', size:'sm', variant:'ghost'})}) +
   DEVICE_LIST.slice(0,2).map(DeviceRow).join('');
