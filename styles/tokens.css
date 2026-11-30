@@ -22,8 +22,9 @@
      Exempt: type (font size, line height, tracking), border and stroke
      widths, radii, focus-ring offsets, and the phone frame.
      Deliberate exceptions: --button-pad-y (4px top and bottom) and
-     --gap-icon (4px icon to label) inside buttons, and --icon-nav (20px
-     tab-bar icon height). Buttons still land on 32px.
+     --gap-icon (4px icon to label) inside buttons, --icon-nav (20px
+     tab-bar icon height) and --avatar-profile (45px profile photo).
+     Buttons still land on 32px.
      motion     durations, easing
      layout     app frame
 
@@ -145,7 +146,7 @@
   --size-chip:24px;        /* chip height, chip remove button */
   --size-avatar:32px;
   --size-day-dot:32px;     /* max width of a day dot in the week strip */
-  --size-avatar-lg:56px;
+
 
   /* ---- Shape ---- */
   --radius-sm:8px;      /* focus rings */
@@ -170,6 +171,7 @@
   --control-xl:56px;
 
   /* ---- Icons ---- */
+  --avatar-profile:45px;   /* profile header photo (grid exception) */
   --icon-nav:20px;      /* tab-bar icon height (grid exception). All SVGs share one source
                            height, so one height = one scale = identical stroke weight */
 
