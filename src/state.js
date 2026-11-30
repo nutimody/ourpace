@@ -72,7 +72,6 @@ function loadPrefs(p){
 if (saved.meName) PEOPLE.me.name = saved.meName;
 if (saved.meGoal) PEOPLE.me.goal = saved.meGoal;
 if (saved.mePaused) PEOPLE.me.paused = true;
-if (typeof saved.mePhoto === 'string' && saved.mePhoto.indexOf('data:image/') === 0) PEOPLE.me.photoData = saved.mePhoto;
 
 export function persist(){
   try {
@@ -85,7 +84,6 @@ export function persist(){
       meName: PEOPLE.me.name !== DEFAULT_NAME ? PEOPLE.me.name : undefined, /* only a name the user chose */
       meGoal: PEOPLE.me.goal !== DEFAULT_GOAL ? PEOPLE.me.goal : undefined, /* only a goal the user chose */
       mePaused: !!PEOPLE.me.paused,
-      mePhoto: PEOPLE.me.photoData || undefined,   /* only a photo picked in onboarding */
       prefs: state.prefs,
       manual: state.manual
     }));

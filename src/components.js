@@ -56,7 +56,6 @@ export function IconButton(o){
    initial on the tone colour. Decorative: the name is always written next to it.
    {size:'lg', tone:true} tone:true sets --tone on the avatar itself. */
 export function photoUrl(person){
-  if (person.photoData) return person.photoData;   /* a photo you picked in onboarding */
   return person.photo ? new URL('../assets/avatars/' + person.photo, import.meta.url).href : '';
 }
 export function Avatar(person, o){
