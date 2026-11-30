@@ -82,6 +82,8 @@ svg{display:block}
 .page-header__top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16)}
 .button-row{display:flex;gap:var(--space-8);flex-wrap:wrap}
 .cta-dock{position:sticky;bottom:0;padding-top:var(--space-24)}
+.cta-dock--narrow{display:flex;justify-content:center}   /* Home: a centred button, not edge to edge */
+.cta-dock--narrow .button{width:75%}
 
 /* ---- Floating button backdrop ----
    Anything pinned to the bottom (.cta-dock, onboarding footer) sits on a

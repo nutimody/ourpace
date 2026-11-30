@@ -37,7 +37,7 @@ export function CircleWeek(){
    nobody is left, it settles into a disabled "Nudged". */
 function NudgeAll(){
   const ids = nudgeable(), names = ids.map(function(id){ return PEOPLE[id].name; });
-  return '<div class="cta-dock">' + (ids.length
+  return '<div class="cta-dock cta-dock--narrow">' + (ids.length
     ? Button({label:'Nudge', variant:'action', size:'lg', block:true, icon:'bell', act:'nudgeall', ariaLabel:'Nudge ' + listNames(names)})
     : Button({label:'Nudged', size:'lg', block:true, icon:'check', iconWeight:3, disabled:true, ariaLabel:'Everyone who can be nudged has been'})) + '</div>';
 }
