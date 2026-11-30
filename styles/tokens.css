@@ -175,6 +175,7 @@
   --duration-fast:.12s;
   --duration-base:.2s;
   --ease:ease;
+  --z-tab-bar:4;
   --z-toast:5;
   --z-sheet:10;
 
@@ -182,7 +183,11 @@
   --app-width:430px;
   --app-height:860px;
   --gutter:16px;
-  --toast-offset:88px;
+  --tab-bar-height:72px;   /* 8 + 56 tab + 8 */
+  --tab-bar-offset:var(--space-16);   /* gap between the floating tab bar and the screen bottom */
+  /* Space the floating tab bar takes from the bottom of the screen */
+  --tab-bar-space:calc(var(--tab-bar-height) + max(var(--tab-bar-offset),env(safe-area-inset-bottom)));
+  --toast-offset:calc(var(--tab-bar-space) + var(--space-16));
 
   color-scheme:light;
 }

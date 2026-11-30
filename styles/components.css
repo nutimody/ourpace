@@ -164,16 +164,26 @@
 .option__label{font-weight:var(--weight-semibold)}
 .option__hint{font-size:var(--text-sm);color:var(--color-text-muted)}
 
-/* ---- Tab bar (floating card above the home indicator) ---- */
+/* ---- Tab bar (floating card above the home indicator) ----
+   In the app it floats over the page: content scrolls underneath and is
+   blurred through the slightly translucent bar. .app-view pads its bottom
+   by --tab-bar-space so nothing ends up hidden behind it. */
 .tab-bar{
-  flex:none;
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:var(--space-8);
-  margin:0 var(--gutter) max(var(--space-16),env(safe-area-inset-bottom));
   padding:var(--space-8);
-  background:var(--color-surface-raised);
+  background:color-mix(in srgb,var(--color-surface-raised) 80%,transparent);
+  -webkit-backdrop-filter:blur(var(--blur-dock));
+  backdrop-filter:blur(var(--blur-dock));
   border-radius:var(--radius-2xl);
+}
+.app-shell > .tab-bar{
+  position:absolute;
+  left:var(--gutter);
+  right:var(--gutter);
+  bottom:max(var(--tab-bar-offset),env(safe-area-inset-bottom));
+  z-index:var(--z-tab-bar);
 }
 .tab{
   display:flex;

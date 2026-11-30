@@ -53,6 +53,13 @@ svg{display:block}
   scrollbar-width:none;
 }
 .app-view::-webkit-scrollbar{display:none}
+/* With the floating tab bar showing, leave room for it under the content
+   and lift pinned buttons above it. Their backdrop runs down behind the bar. */
+.has-tabs .app-view{padding-bottom:calc(var(--tab-bar-space) + var(--space-16))}
+/* Sticky offsets count from inside that padding, so .cta-dock keeps bottom:0
+   and already sits 16px above the bar; its backdrop just runs down to the
+   screen edge, behind the bar. */
+.has-tabs .cta-dock::before{bottom:calc(-1 * (var(--tab-bar-space) + var(--space-16)))}
 
 /* ---- Typography ---- */
 .h1{font-family:var(--font-display);font-weight:var(--weight-bold);font-size:var(--display-lg);line-height:var(--leading-tight);letter-spacing:var(--tracking-tight);text-wrap:balance}

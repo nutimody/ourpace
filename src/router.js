@@ -61,5 +61,6 @@ export function render(keepScroll){
   view.scrollTop = (keepScroll && location.hash === lastHash) ? scrollTop : 0;
   lastHash = location.hash;
   tabs.style.display = r.tab ? '' : 'none';
+  $('#app').classList.toggle('has-tabs', !!r.tab);   /* floating tab bar: see .has-tabs in base.css */
   tabs.innerHTML = TabBar(r.tab);
 }
