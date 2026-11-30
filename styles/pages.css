@@ -52,7 +52,8 @@
   transition:transform var(--duration-fast) var(--ease),border-color var(--duration-fast) var(--ease);
 }
 .tile--hit{background:var(--color-surface-celebrate)}
-.tile--hit .tile__status{color:var(--color-text)}   /* text-muted is 4.47:1 on green; weight carries the hierarchy */
+.tile--hit .tile__status{color:var(--color-text)}
+.tile--hit .ring__total{fill:var(--color-text)}   /* text-muted is 4.47:1 on green; weight carries the hierarchy */
 .tile--paused{background:var(--color-surface-inactive)}
 .tile--paused .tile__name,.tile--paused .tile__status b{color:var(--color-text-muted)}
 .tile--paused .ring text{fill:var(--color-text-muted)}

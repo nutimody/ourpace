@@ -76,7 +76,7 @@ export function Ring(person, size, stroke, labelSize){
       : '<path class="' + cls + '" d="' + arc(c, c, r, a0, a1) + '" stroke-width="' + stroke + '"/>';
   }
   const label = '<text x="' + c + '" y="' + (c + labelSize * 0.36) + '" text-anchor="middle" font-size="' + labelSize + '">' + done +
-    '<tspan class="ring__total" font-size="' + (labelSize * 0.6) + '">/' + n + '</tspan></text>';
+    '<tspan class="ring__total">/' + n + '</tspan></text>';   /* same size as the count; colour sets it apart */
   return '<svg class="ring"' + toneAttr(person) + ' width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size +
     '" role="img" aria-label="' + esc(person.name + ': ' + done + ' of ' + n + ' workouts this week') + '">' + segs + label + '</svg>';
 }
