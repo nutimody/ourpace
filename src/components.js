@@ -162,7 +162,9 @@ export function DeviceRow(device){
 }
 
 /* ---- WeekCard ---- ring + headline, seven day dots, three stats.
-   mine = true shows the signed-in person's own wording and today marker. */
+   mine = true shows the signed-in person's own wording and today marker.
+   A paused person's card is greyed out (week-card--paused), even if the
+   goal was already hit before they paused. */
 function Stat(value, label){
   return '<div class="stat"><b class="stat__value num">' + esc(value) + '</b><span class="stat__label">' + esc(label) + '</span></div>';
 }
@@ -174,9 +176,9 @@ function celebration(big, label){
   return '<span class="week-card__headline">' + esc(big) + '</span>' + Chip({label:label, variant:'accent'});
 }
 export function WeekCard(person, mine){
-  const w = weekOf(person.id), left = person.goal - w.done;
+  const w = weekOf(person.id), left = person.goal - w.done, paused = !!person.paused;
   let copy;
-  if (mine && person.paused && w.done < person.goal){
+  if (mine && paused){
     copy = headline('Paused this week', 'Your goal comes back next Monday.');
   } else if (mine){
     copy = left > 0
@@ -194,7 +196,7 @@ export function WeekCard(person, mine){
       (done ? icon('check', 16, 3) : '') + '</span>' + DAYS[i] + '</div>';
   }
 
-  return '<section class="card card--tint week-card"' + toneAttr(person) + ' aria-label="Weekly stats">' +
+  return '<section class="' + cx('card', 'card--tint', 'week-card', paused && 'week-card--paused') + '"' + toneAttr(person) + ' aria-label="Weekly stats' + (paused ? ', paused' : '') + '">' +
     '<div class="week-card__top"><div class="week-card__ring">' + Ring(person, 80, 8, 24) + '</div>' +
     '<div class="week-card__copy"><span class="eyebrow">' + WEEK_LABEL + '</span>' + copy + '</div></div>' +
     '<div class="day-strip">' + days + '</div>' +
