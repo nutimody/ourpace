@@ -22,7 +22,7 @@ function CircleRow(person){
     ' aria-label="' + esc(name + ', ' + words + '. Open workouts') + '">' +
     Avatar(person, {size:'sm'}) + '<span class="circle-row__name">' + esc(name) + '</span>' +
     '<span class="circle-row__days" aria-hidden="true">' + cells + '</span>' +
-    '<span class="' + cx('circle-row__count', 'num', hit && 'circle-row__count--hit') + '" aria-hidden="true">' + esc(count) + '</span></button>';
+    '<span class="circle-row__count num" aria-hidden="true">' + (hit ? '<b class="circle-row__hit">' + esc(count) + '</b>' : esc(count)) + '</span></button>';
 }
 
 export function CircleWeek(){
