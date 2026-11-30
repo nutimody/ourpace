@@ -155,30 +155,11 @@
   color-scheme:light;
 }
 
-/* ---- Dark theme ----
-   Same names, new values. Follows the OS unless data-theme forces a choice.
+/* ---- Dark theme (opt-in) ----
+   The app is light by default and does not follow the OS. Set
+   data-theme="dark" on <html> to switch (the design-system page's toggle does).
    Neutrals flip to ink; tinted surfaces become dark mixes of their pastel.
    Accent, selected and person colours stay bright and keep ink text on top. */
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --color-surface:var(--palette-ink);
-    --color-surface-raised:color-mix(in srgb,var(--palette-white) 7%,var(--palette-ink));
-    --color-surface-inverse:var(--palette-blue-50);
-    --color-surface-tint:color-mix(in srgb,var(--palette-blue-200) 18%,var(--palette-ink));
-    --color-surface-celebrate:color-mix(in srgb,var(--palette-pink-200) 24%,var(--palette-ink));
-    --color-surface-calm:color-mix(in srgb,var(--palette-cream-100) 18%,var(--palette-ink));
-    --color-text:var(--palette-white);
-    --color-text-muted:color-mix(in srgb,var(--palette-white) 72%,var(--palette-ink));
-    --color-text-subtle:color-mix(in srgb,var(--palette-white) 60%,var(--palette-ink));
-    --color-text-inverse:var(--palette-ink);
-    --color-border:color-mix(in srgb,var(--palette-white) 16%,var(--palette-ink));
-    --color-track:color-mix(in srgb,var(--palette-white) 14%,var(--palette-ink));
-    --color-focus:var(--palette-white);
-    --color-ring:var(--palette-white);
-    --color-success:var(--palette-white);
-    color-scheme:dark;
-  }
-}
 :root[data-theme="dark"]{
   --color-surface:var(--palette-ink);
   --color-surface-raised:color-mix(in srgb,var(--palette-white) 7%,var(--palette-ink));
