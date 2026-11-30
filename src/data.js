@@ -11,7 +11,7 @@
 export const PEOPLE = {
   me:    {id:'me',    name:'Jane',  goal:3, tone:'--color-person-me',        device:'Garmin', photo:'me.jpg'},
   maya:  {id:'maya',  name:'Maya',  goal:4, tone:'--color-person-friend',  device:'Apple Watch', photo:'maya.jpg'},
-  dev:   {id:'dev',   name:'Dev',   goal:4, tone:'--color-person-friend',  device:'Fitbit', photo:'dev.jpg'},
+  dev:   {id:'dev',   name:'Dave',  goal:4, tone:'--color-person-friend',  device:'Fitbit', photo:'dev.jpg'},
   sam:   {id:'sam',   name:'Sam',   goal:3, tone:'--color-person-friend',  device:'Garmin', photo:'sam.jpg', paused:true},
   priya: {id:'priya', name:'Priya', goal:4, tone:'--color-person-friend',  device:'Oura', photo:'priya.jpg'}
 };

@@ -104,7 +104,7 @@ $('#rings').innerHTML = Object.values(PEOPLE).map(p => '<span' + toneAttr(p) + '
 $('#chips').innerHTML = '<div class="button-row">' + Chip({label:'Garmin'}) + Chip({label:'Synced', ok:true}) + Chip({label:'Nice work!', variant:'accent'}) + Chip({label:'6-week streak', variant:'accent-soft'}) + Chip({label:'Maya', tone:'--color-person-friend', remove:{act:'x', id:'maya', label:'Remove Maya'}}) + '</div>' +
   Banner({text:'Connect a device so your workouts count.'}) +
   Banner({text:'Sam is paused this week.', inactive:true}) +
-  Banner({text:'Dev has not moved today.', tone:'--color-person-friend', trailing:Button({label:'Nudge', variant:'accent'})});
+  Banner({text:'Dave has not moved today.', tone:'--color-person-friend', trailing:Button({label:'Nudge', variant:'accent'})});
 
 $('#menurows').innerHTML = '<div class="card menu-list">' + MenuRow({title:'Personal details', hint:'Your name', go:'settings-profile'}) +
   SwitchRow({title:'Workout reminders', hint:'A little push to get moving', checked:true, toggle:'demo'}) +
