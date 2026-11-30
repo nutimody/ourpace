@@ -62,7 +62,7 @@ export function SettingsPage(){
   }).join(''));
 
   /* Always the solid primary CTA; saving with no changes just returns to Me */
-  const save = '<div class="cta-dock">' + Button({label:'Save', variant:'accent', block:true, act:'savesettings'}) + '</div>';
+  const save = '<div class="cta-dock">' + Button({label:'Save', variant:'accent', size:'lg', block:true, act:'savesettings'}) + '</div>';
 
   return back + '<header class="page-header"><h1 class="h1">Settings</h1></header>' +
     goal + name + reminders + nudges + share + save;
