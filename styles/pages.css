@@ -132,8 +132,7 @@
   bottom:0;
   display:flex;
   gap:var(--space-8);
-  padding:var(--space-16) 0 var(--space-8);
-  background:linear-gradient(to bottom,transparent,var(--color-surface) 28%);
+  padding:var(--space-24) 0 var(--space-8);   /* backdrop: see .cta-dock in base.css */
 }
 .onboarding__foot .button{flex:1;justify-content:center}
 .onboarding__foot .button--ghost{flex:0 0 auto}

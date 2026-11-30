@@ -171,6 +171,7 @@
 
   /* ---- Elevation · motion · layering ---- */
   --shadow-phone:0 24px 60px color-mix(in srgb,var(--palette-ink) 18%,transparent);
+  --blur-dock:8px;      /* backdrop blur behind floating buttons */
   --duration-fast:.12s;
   --duration-base:.2s;
   --ease:ease;

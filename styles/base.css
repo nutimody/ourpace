@@ -72,4 +72,26 @@ svg{display:block}
 .page-header{display:flex;flex-direction:column;gap:var(--space-8)}
 .page-header__top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16)}
 .button-row{display:flex;gap:var(--space-8);flex-wrap:wrap}
-.cta-dock{position:sticky;bottom:0;padding-top:var(--space-8)}
+.cta-dock{position:sticky;bottom:0;padding-top:var(--space-24)}
+
+/* ---- Floating button backdrop ----
+   Anything pinned to the bottom (.cta-dock, onboarding footer) sits on a
+   soft white gradient over a blur of the content scrolling underneath.
+   The blur fades in with a mask so there is no hard top edge. It lives on
+   ::before so the buttons themselves are never blurred or masked. */
+.cta-dock,.onboarding__foot{isolation:isolate}
+.cta-dock::before,.onboarding__foot::before{
+  content:"";
+  position:absolute;
+  inset:0 calc(-1 * var(--gutter)) calc(-1 * var(--space-24));
+  z-index:-1;
+  pointer-events:none;
+  background:linear-gradient(to bottom,
+    color-mix(in srgb,var(--color-surface-raised) 0%,transparent),
+    color-mix(in srgb,var(--color-surface-raised) 72%,transparent) 50%,
+    color-mix(in srgb,var(--color-surface-raised) 88%,transparent));
+  -webkit-backdrop-filter:blur(var(--blur-dock));
+  backdrop-filter:blur(var(--blur-dock));
+  -webkit-mask-image:linear-gradient(to bottom,transparent,black var(--space-24));
+  mask-image:linear-gradient(to bottom,transparent,black var(--space-24));
+}
