@@ -169,7 +169,7 @@
   --radius-sheet:4px;
   --radius-phone:38px;  /* device frame, not product UI */
   --radius-pill:2px;    /* chips, progress steps */
-  --radius-round:999px; /* switch track only */
+  --radius-round:999px; /* switch track and the goal-hit badge */
 
   --border-width:1px;
   --border-width-strong:1.5px;

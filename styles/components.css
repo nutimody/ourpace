@@ -96,7 +96,7 @@
   background:var(--tone,var(--color-track));
   color:var(--color-on-tone);
 }
-.chip--ok{--tone:var(--color-surface-celebrate);color:var(--color-text)}
+.chip--ok{--tone:var(--color-surface-celebrate);color:var(--color-text);border-radius:var(--radius-round)}   /* goal-hit badge: the one rounded pill */
 .chip__remove{
   width:var(--size-chip);
   height:var(--size-chip);
