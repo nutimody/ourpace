@@ -41,7 +41,7 @@
   <section><h2>Palette</h2><p class="muted">The raw brand colours. Only <code>styles/tokens.css</code> reads these; components use the semantic roles below.</p><div class="demo"><div class="grid" id="palette"></div></div></section>
   <section><h2>Colour roles · 60-30-10</h2><p class="muted"><b>60</b> neutral surfaces and ink text. <b>30</b> pastel tints: blue for the week card and selection, green for goal hit. <b>10</b> yellow accent for calls to action and celebration.</p>
     <div class="demo demo--col" style="max-width:none"><span class="eyebrow">60 · Neutral</span><div class="grid" id="c60"></div><span class="eyebrow">30 · Tint</span><div class="grid" id="c30"></div><span class="eyebrow">10 · Accent</span><div class="grid" id="c10"></div><span class="eyebrow">Lines &amp; meaning</span><div class="grid" id="cmeta"></div></div></section>
-  <section><h2>People</h2><p class="muted">One flat colour per person, set as <code>--tone</code> on a parent so avatars, rings, dots and chips pick it up.</p><div class="demo"><div class="grid" id="people"></div></div></section>
+  <section><h2>People</h2><p class="muted">Colour means a role, not a person: <b>you</b> are blue, <b>every friend</b> is cream. Set as <code>--tone</code> on a parent so avatars, day dots, chips and workout edges pick it up. Status has its own colours (green goal hit, gray paused).</p><div class="demo"><div class="grid" id="people"></div></div></section>
   <section><h2>Type</h2><div class="demo" id="type"></div></section>
   <section><h2>Space &amp; radius</h2><div class="demo"><div class="grid" id="space" style="grid-template-columns:1fr"></div><div class="grid" id="radius"></div></div></section>
 
@@ -73,7 +73,7 @@ $('#c60').innerHTML = ['surface','surface-raised','surface-inverse','surface-ina
 $('#c30').innerHTML = ['surface-tint','selected','surface-celebrate'].map(n => sw('--color-' + n)).join('');
 $('#c10').innerHTML = ['accent','accent-soft'].map(n => sw('--color-' + n)).join('');
 $('#cmeta').innerHTML = ['border','track','focus','ring','success','cheer','on-tone'].map(n => sw('--color-' + n)).join('');
-$('#people').innerHTML = Object.values(PEOPLE).map(p => sw(p.tone)).join('');
+$('#people').innerHTML = ['--color-person-me','--color-person-friend'].map(sw).join('');
 /* Show each token as the colour it resolves to (tokens reference the palette, so the raw value is a var()). */
 function resolved(n){ const i = document.createElement('i'); i.style.color = 'var(' + n + ')'; document.body.appendChild(i); const c = getComputedStyle(i).color; i.remove();
   const m = c.match(/^color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)/);
@@ -100,17 +100,17 @@ $('#icons').innerHTML = ['home','crew','devices','me','back','down','check','plu
 $('#rings').innerHTML = Object.values(PEOPLE).map(p => '<span' + toneAttr(p) + '>' + Avatar(p) + '</span><span' + toneAttr(p) + '>' + Avatar(p, {size:'lg'}) + '</span>').join('') +
   Object.values(PEOPLE).map(p => Ring(p, 96, 10, 32)).join('');
 
-$('#chips').innerHTML = '<div class="button-row">' + Chip({label:'Garmin'}) + Chip({label:'Synced', ok:true}) + Chip({label:'Nice work!', variant:'accent'}) + Chip({label:'6-week streak', variant:'accent-soft'}) + Chip({label:'Maya', tone:'--color-person-maya', remove:{act:'x', id:'maya', label:'Remove Maya'}}) + '</div>' +
+$('#chips').innerHTML = '<div class="button-row">' + Chip({label:'Garmin'}) + Chip({label:'Synced', ok:true}) + Chip({label:'Nice work!', variant:'accent'}) + Chip({label:'6-week streak', variant:'accent-soft'}) + Chip({label:'Maya', tone:'--color-person-friend', remove:{act:'x', id:'maya', label:'Remove Maya'}}) + '</div>' +
   Banner({text:'Connect a device so your workouts count.'}) +
-  Banner({text:'Sam is paused this week.', tone:'--color-person-sam'}) +
-  Banner({text:'Dev has not moved today.', tone:'--color-person-dev', trailing:Button({label:'Nudge', variant:'accent'})});
+  Banner({text:'Sam is paused this week.', tone:'--color-person-friend'}) +
+  Banner({text:'Dev has not moved today.', tone:'--color-person-friend', trailing:Button({label:'Nudge', variant:'accent'})});
 
 $('#options').innerHTML = '<div class="card option-list">' + Option({label:'Let my crew nudge me', hint:'Friends can send one gentle nudge a day', checked:true}) + Option({label:'Average heart rate'}) + '</div>' +
   '<div class="card option-list">' + ['Off','When I am behind','Every day'].map((l, i) => Option({type:'radio', name:'demo-r', label:l, checked:i === 1})).join('') + '</div>';
 
 $('#search').innerHTML = SearchField({id:'demo-search', placeholder:'Search devices'}) + SearchField({id:'demo-search-2', value:'Garmin', placeholder:'Search devices'});
 
-$('#lists').innerHTML = ListItem({tone:'--color-person-maya', leading:Avatar(PEOPLE.maya), title:'Maya', titleDisplay:true, subtitle:'Goal: 4 a week', trailing:Button({label:'Nudge', size:'sm', variant:'ghost'})}) +
+$('#lists').innerHTML = ListItem({tone:'--color-person-friend', leading:Avatar(PEOPLE.maya), title:'Maya', titleDisplay:true, subtitle:'Goal: 4 a week', trailing:Button({label:'Nudge', size:'sm', variant:'ghost'})}) +
   DEVICE_LIST.slice(0,2).map(DeviceRow).join('');
 
 $('#misc').innerHTML = ProgressBar({steps:5, current:0}) + ProgressBar({steps:5, current:2}) + ProgressBar({steps:5, current:4}) +

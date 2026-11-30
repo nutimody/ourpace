@@ -27,7 +27,7 @@
      layout     app frame
 
    --tone is a contextual token: "the colour of the person this piece of UI
-   is about". A parent sets it (style="--tone:var(--color-person-maya)") and
+   is about". A parent sets it (style="--tone:var(--color-person-friend)") and
    avatars, rings, dots and chips inside pick it up. It is deliberately NOT
    defined on :root, so components can fall back when no person is in scope.
 
@@ -84,12 +84,11 @@
   --color-cheer:var(--palette-pink-200);         /* cheered state */
   --color-on-tone:var(--palette-ink);            /* text on any person colour or pastel */
 
-  /* ---- Colour · people (one pastel each; always paired with on-tone text) ---- */
+  /* ---- Colour · people (a role, not an identity; always with on-tone text) ----
+     You are blue everywhere; every friend shares cream. Meaning colours stay
+     separate: green = goal hit, gray = paused, yellow = act, pink = cheer. */
   --color-person-me:var(--palette-blue-200);
-  --color-person-maya:var(--palette-pink-200);
-  --color-person-dev:var(--palette-cream-100);
-  --color-person-priya:var(--palette-yellow-200);
-  --color-person-sam:var(--palette-blue-50);
+  --color-person-friend:var(--palette-cream-100);
 
   /* ---- Type ---- */
   /* One family for the whole app. Two tokens stay so headings and body can

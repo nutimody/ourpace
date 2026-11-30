@@ -4,13 +4,15 @@
    pages keep working as long as the shapes stay the same.
    ========================================================================== */
 
-/* tone = the design token holding this person's colour (see styles/tokens.css) */
+/* tone = the design token for this person's colour. Colour means a role, not
+   an identity: you are one colour, every friend shares another. Status
+   (goal hit, paused) is shown separately by the tiles and cards. */
 export const PEOPLE = {
-  me:    {id:'me',    name:'Nuti',  goal:3, tone:'--color-person-me',    device:'Garmin'},
-  maya:  {id:'maya',  name:'Maya',  goal:4, tone:'--color-person-maya',  device:'Apple Watch'},
-  dev:   {id:'dev',   name:'Dev',   goal:4, tone:'--color-person-dev',   device:'Fitbit'},
-  sam:   {id:'sam',   name:'Sam',   goal:3, tone:'--color-person-sam',   device:'Garmin', paused:true},
-  priya: {id:'priya', name:'Priya', goal:4, tone:'--color-person-priya', device:'Oura'}
+  me:    {id:'me',    name:'Nuti',  goal:3, tone:'--color-person-me',        device:'Garmin'},
+  maya:  {id:'maya',  name:'Maya',  goal:4, tone:'--color-person-friend',  device:'Apple Watch'},
+  dev:   {id:'dev',   name:'Dev',   goal:4, tone:'--color-person-friend',  device:'Fitbit'},
+  sam:   {id:'sam',   name:'Sam',   goal:3, tone:'--color-person-friend',  device:'Garmin', paused:true},
+  priya: {id:'priya', name:'Priya', goal:4, tone:'--color-person-friend',  device:'Oura'}
 };
 
 export const DEFAULT_NAME = 'Nuti';
