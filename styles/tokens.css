@@ -21,6 +21,8 @@
      Every padding, margin, gap and component size is a multiple of 8.
      Exempt: type (font size, line height, tracking), border and stroke
      widths, radii, focus-ring offsets, and the phone frame.
+     One deliberate exception: --gap-icon (4px) between a button's icon
+     and its label.
      motion     durations, easing
      layout     app frame
 
@@ -103,7 +105,7 @@
   --text-md:12px;       /* buttons, body in dense rows */
   --text-base:12px;     /* default body */
   --text-lg:14px;       /* lead paragraphs, inputs */
-  --text-button:16px;   /* every .button label */
+  --text-button:12px;   /* every .button label */
 
   --display-xs:16px;    /* workout type, device name, h2, tile name */
   --display-sm:20px;    /* stat values, week headline */
@@ -132,6 +134,7 @@
   --space-16:16px;
   --space-24:24px;
   --space-32:32px;
+  --gap-icon:4px;       /* exception: icon to label inside a button */
 
   /* ---- Size (fixed component dimensions, multiples of 8) ---- */
   --size-bullet:8px;       /* list bullets */
