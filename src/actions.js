@@ -11,7 +11,7 @@ import {render} from './router.js';
 import {toast, openSheet, closeSheet} from './ui.js';
 import {ob, STEPS, GOAL_MIN, GOAL_MAX, inviteLink, resetOnboarding} from './pages/onboarding.js';
 import {DeviceListItems} from './pages/devices.js';
-import {sharePreview} from './pages/settings.js';
+import {draft, isDirty} from './pages/settings.js';
 import {Button} from './components.js';
 import {$, esc} from './utils.js';
 
@@ -73,8 +73,15 @@ export const actions = {
     toast(PEOPLE.me.paused ? 'Week paused. Your crew sees you are on a break.' : 'Welcome back. Your goal is on again.');
   },
   replay: function(){ resetOnboarding(); go('welcome'); },
-  setgoalminus: function(){ PEOPLE.me.goal = Math.max(GOAL_MIN, PEOPLE.me.goal - 1); persist(); render(true); keepFocus('setgoalminus'); },
-  setgoalplus: function(){ PEOPLE.me.goal = Math.min(GOAL_MAX, PEOPLE.me.goal + 1); persist(); render(true); keepFocus('setgoalplus'); },
+  setgoalminus: function(){ draft.goal = Math.max(GOAL_MIN, draft.goal - 1); render(true); keepFocus('setgoalminus'); },
+  setgoalplus: function(){ draft.goal = Math.min(GOAL_MAX, draft.goal + 1); render(true); keepFocus('setgoalplus'); },
+  savesettings: function(){
+    PEOPLE.me.goal = draft.goal;
+    PEOPLE.me.name = draft.name.trim() || DEFAULT_NAME;
+    state.prefs = JSON.parse(JSON.stringify(draft.prefs));
+    persist(); go('me');
+    toast('Settings saved.');
+  },
 
   /* ---- onboarding ---- */
   obnext: function(){
@@ -108,16 +115,24 @@ function keepFocus(act){
   if (el) el.focus();
 }
 
-/* A checkbox or radio on the Settings page changed: save it, update the
-   preview, no re-render. data-pref is 'reminders', 'allowNudges' or 'share.<field>'. */
+/* A checkbox or radio on the Settings page changed: update the draft, no
+   re-render. data-pref is 'reminders', 'allowNudges' or 'share.<field>'. */
 function setPref(input){
-  const key = input.getAttribute('data-pref'), p = state.prefs;
-  if (key === 'reminders') p.reminders = input.value;
+  const key = input.getAttribute('data-pref'), p = draft.prefs;
+  if (key === 'reminders'){
+    p.reminders = input.value;
+    const row = $('#reminder-time-row');
+    if (row) row.hidden = p.reminders !== 'daily';
+  }
   else if (key.indexOf('share.') === 0) p.share[key.slice(6)] = input.checked;
   else p[key] = input.checked;
-  persist();
-  const preview = $('#share-preview');
-  if (preview) preview.innerHTML = sharePreview(p.share);
+  syncSave();
+}
+
+/* Save is only enabled when the draft differs from what is saved */
+function syncSave(){
+  const btn = $('[data-act="savesettings"]');
+  if (btn) btn.disabled = !isDirty();
 }
 
 function addInvite(){
@@ -146,6 +161,8 @@ export function bindEvents(){
   });
 
   document.addEventListener('input', function(e){
+    if (e.target.id === 'set-name'){ draft.name = e.target.value; syncSave(); }
+    if (e.target.id === 'set-reminder-time'){ draft.prefs.reminderTime = e.target.value || '08:00'; syncSave(); }
     if (e.target.id === 'device-search'){
       state.deviceQuery = e.target.value;
       const list = $('#device-list');
@@ -161,12 +178,6 @@ export function bindEvents(){
 
   document.addEventListener('change', function(e){
     if (e.target.hasAttribute && e.target.hasAttribute('data-pref')) setPref(e.target);
-    if (e.target.id === 'set-name'){
-      PEOPLE.me.name = e.target.value.trim() || DEFAULT_NAME;
-      e.target.value = PEOPLE.me.name;
-      persist();
-      toast('Name saved.');
-    }
   });
 
   document.addEventListener('submit', function(e){

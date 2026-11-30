@@ -38,6 +38,7 @@ function loadPrefs(p){
   Object.keys(share).forEach(function(k){ if (p.share && typeof p.share[k] === 'boolean') share[k] = p.share[k]; });
   return {
     reminders: ['off', 'behind', 'daily'].indexOf(p.reminders) !== -1 ? p.reminders : 'behind',
+    reminderTime: /^\d\d:\d\d$/.test(p.reminderTime) ? p.reminderTime : '08:00',   /* used when reminders is 'daily' */
     allowNudges: p.allowNudges !== false,
     friendGoalAlerts: p.friendGoalAlerts !== false,
     share: share

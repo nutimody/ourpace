@@ -10,7 +10,7 @@ import {CrewPage} from './pages/crew.js';
 import {DevicesPage} from './pages/devices.js';
 import {ProfilePage} from './pages/profile.js';
 import {OnboardingPage} from './pages/onboarding.js';
-import {SettingsPage} from './pages/settings.js';
+import {SettingsPage, resetDraft} from './pages/settings.js';
 
 export const TABS = [
   {id:'home',    label:'Home',    icon:'home'},
@@ -50,10 +50,13 @@ export function TabBar(activeId){
 }
 
 let lastHash = '';
+let lastPage = '';
 
 /* keepScroll: stay put when re-painting the same page after an action */
 export function render(keepScroll){
   const r = route(), view = $('#view'), tabs = $('#tabs'), scrollTop = view.scrollTop;
+  if (r.page === 'settings' && lastPage !== 'settings') resetDraft();   /* fresh draft on arrival */
+  lastPage = r.page;
   view.innerHTML = PAGES[r.page](r.id);
   view.scrollTop = (keepScroll && location.hash === lastHash) ? scrollTop : 0;
   lastHash = location.hash;
