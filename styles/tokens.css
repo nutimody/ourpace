@@ -24,8 +24,8 @@
    defined on :root, so components can fall back when no person is in scope.
 
    60-30-10
-     60  neutral   surface, surface-raised, text, text-muted (grays + ink)
-     30  tint      surface-tint, selected, surface-celebrate, surface-calm
+     60  neutral   surface, surface-raised, surface-inactive, text, text-muted
+     30  tint      surface-tint, selected, surface-celebrate
      10  accent    accent, accent-soft (yellow: calls to action, celebration)
    ========================================================================== */
 
@@ -46,12 +46,12 @@
   --color-surface:color-mix(in srgb,var(--palette-ink) 5%,var(--palette-white));  /* page background */
   --color-surface-raised:var(--palette-white);   /* cards, sheets, list rows, tab bar */
   --color-surface-inverse:var(--palette-ink);    /* toast, primary button */
+  --color-surface-inactive:color-mix(in srgb,var(--palette-ink) 10%,var(--palette-white));  /* paused, greyed out */
   --color-scrim:color-mix(in srgb,var(--palette-ink) 50%,transparent);
 
   /* ---- Colour · tinted surfaces (30) ---- */
   --color-surface-tint:var(--palette-blue-50);        /* week card, info banner */
   --color-surface-celebrate:var(--palette-pink-200);  /* goal hit */
-  --color-surface-calm:var(--palette-cream-100);      /* paused, resting */
 
   /* ---- Colour · text ---- */
   --color-text:var(--palette-ink);
@@ -169,7 +169,7 @@
   --color-surface-inverse:var(--palette-blue-50);
   --color-surface-tint:color-mix(in srgb,var(--palette-blue-200) 18%,var(--palette-ink));
   --color-surface-celebrate:color-mix(in srgb,var(--palette-pink-200) 24%,var(--palette-ink));
-  --color-surface-calm:color-mix(in srgb,var(--palette-cream-100) 18%,var(--palette-ink));
+  --color-surface-inactive:color-mix(in srgb,var(--palette-white) 4%,var(--palette-ink));
   --color-text:var(--palette-white);
   --color-text-muted:color-mix(in srgb,var(--palette-white) 72%,var(--palette-ink));
   --color-text-subtle:color-mix(in srgb,var(--palette-white) 60%,var(--palette-ink));

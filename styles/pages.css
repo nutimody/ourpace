@@ -37,7 +37,8 @@
 
 /* ---- Crew tiles ----
    Name on top, ring beside the status. Background says how the week is going:
-   raised (in progress) · --hit surface-celebrate · --paused surface-calm */
+   raised (in progress) · --hit surface-celebrate · --paused surface-inactive
+   (greyed out: muted name and status, dotted ring) */
 .tile-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-12)}
 .tile{
   background:var(--color-surface-raised);
@@ -51,7 +52,9 @@
   transition:transform var(--duration-fast) var(--ease),border-color var(--duration-fast) var(--ease);
 }
 .tile--hit{background:var(--color-surface-celebrate)}
-.tile--paused{background:var(--color-surface-calm)}
+.tile--paused{background:var(--color-surface-inactive)}
+.tile--paused .tile__name,.tile--paused .tile__status b{color:var(--color-text-muted)}
+.tile--paused .ring text{fill:var(--color-text-muted)}
 .tile:hover{border-color:var(--color-text-subtle)}
 .tile:active{transform:scale(.98)}
 .tile__name{font-family:var(--font-display);font-size:var(--display-xs);font-weight:var(--weight-bold);letter-spacing:var(--tracking-snug);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
