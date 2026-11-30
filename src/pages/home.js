@@ -1,7 +1,7 @@
 /* Home · your week at the top, your crew's rings below. */
 import {PEOPLE, CREW, TODAY_LABEL, STREAK_BEFORE_THIS_WEEK} from '../data.js';
 import {anyDevice, statusOf, nudgeable} from '../state.js';
-import {Banner, Button, Chip, PageHeader, Ring, WeekCard, toneAttr} from '../components.js';
+import {Banner, Button, Chip, PageHeader, Ring, Timeline, WeekCard, toneAttr} from '../components.js';
 import {cx, esc, listNames} from '../utils.js';
 
 /* Short two-line status shown beside the ring */
@@ -47,6 +47,7 @@ export function HomePage(){
   return PageHeader({eyebrow:TODAY_LABEL, title:'Your week', badge:streakBadge()}) +
     noDevice +
     WeekCard(PEOPLE.me, true) +
+    Timeline(PEOPLE.me) +
     '<section class="stack" aria-label="Your crew">' +
       '<div class="row"><h2 class="h2">Your crew</h2>' + NudgeAll() + '</div>' +
       '<div class="tile-grid">' + CREW.map(function(id){ return CrewTile(PEOPLE[id]); }).join('') + '</div>' +

@@ -30,9 +30,22 @@ export const WEEK_LABEL = 'Nov 23 to 29';
 export const WEEK_YEAR = 2026;
 export const WEEK_MONTH = 10; /* zero-based: November */
 export const WEEK_START_DAY = {this:23, last:16};
+export const WEEKS_SHOWN = 5;   /* one month on the timeline at a time */
 export const WEEKS_ON_GOAL = '6 of 8';
 /* Weeks in a row on goal BEFORE this one. This week adds 1 once the goal is hit. */
 export const STREAK_BEFORE_THIS_WEEK = 5;
+
+/* Older weeks for the timeline. Index 0 is two weeks back, then further back.
+   Seven characters per week, Monday first, 1 = a workout that day. Last week and
+   this week come from WORKOUTS below. Goals are assumed unchanged.
+   Jane: five weeks on goal before this one, then two missed (6 of 8 weeks). */
+export const HISTORY = {
+  me:    ['1010100','0101010','1100101','1010100','0100100','0001001','1010100','1101000','0010010','1010101','1100100','0101010','1000110'],
+  maya:  ['1101100','1010110','1110100','0101011','1101001','1100110','0110101','1101100','1011010','0101110','1110001','1010101','1101100'],
+  dev:   ['1010101','0110100','1001010','1100100','0101010','1010011','0011010','1010100','1100101','0010110','1101000','0100110','1010100'],
+  priya: ['1011001','1010100','0101010','1100101','0011100','1010101','1101001','0110010','1011000','1100110','0101001','1010110','1101010'],
+  sam:   ['1010100','0101010','1010100','0100100','1010110','0011010','1100100','1010100','0100110','1010101','0101100','1100010','1010100']
+};
 
 /* Specific models, as they would show up nearby. battery = % shown once connected. */
 export const DEVICE_LIST = [

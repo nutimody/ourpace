@@ -17,7 +17,7 @@
    ========================================================================== */
 import {icon} from './icons.js';
 import {PEOPLE, DAYS, TODAY_IDX, WEEK_LABEL, WEEKS_ON_GOAL} from './data.js';
-import {state, weekOf, statusOf} from './state.js';
+import {state, weekOf, statusOf, timelineWeeks, TIMELINE_MAX_BACK} from './state.js';
 import {esc, cx, attr, fmtDate} from './utils.js';
 
 /* ---- tone helpers ----
@@ -263,6 +263,45 @@ export function WeekCard(person, mine){
       Stat(w.kcal.toLocaleString('en-US'), 'calories') +
       Stat(mine ? WEEKS_ON_GOAL : w.done + ' of ' + person.goal, mine ? 'weeks on goal' : 'workouts') +
     '</div></section>';
+}
+
+/* ---- Timeline ---- a month of weeks, one cell per week with seven day segments.
+   Ink = a workout, track = none, a hit week sits on green, paused is dashed,
+   today is the one yellow mark. Older months by scrolling back. */
+const MONTH = {month:'short', day:'numeric'};
+export function Timeline(person){
+  const back = state.timelineBack, weeks = timelineWeeks(person.id, back);
+  const real = weeks.filter(Boolean);
+  const first = real[0], last = real[real.length - 1];
+  const range = first.start.toLocaleDateString('en-US', MONTH) + ' to ' +
+    new Date(last.start.getFullYear(), last.start.getMonth(), last.start.getDate() + 6).toLocaleDateString('en-US', MONTH);
+  const hits = real.filter(function(w){ return w.kind === 'hit'; }).length;
+
+  const cells = weeks.map(function(w){
+    if (!w) return '<div class="tl-week tl-week--none" aria-hidden="true"></div>';
+    let segs = '';
+    for (let i = 0; i < 7; i++){
+      const cls = w.current && i === w.todayIdx ? 'now' : w.current && i > w.todayIdx ? 'later' : w.days[i] && w.kind !== 'paused' ? 'on' : '';
+      segs += '<i' + (cls ? ' class="' + cls + '"' : '') + '></i>';
+    }
+    const label = 'Week of ' + w.start.toLocaleDateString('en-US', MONTH) + ': ' + (w.kind === 'paused' ? 'paused' : w.done + ' of ' + w.goal + ' workouts' + (w.kind === 'hit' ? ', goal hit' : ''));
+    return '<div class="tl-week tl-week--' + w.kind + (w.current ? ' tl-week--current' : '') + '" role="img" aria-label="' + esc(label) + '">' + segs + '</div>';
+  }).join('');
+
+  const labels = weeks.map(function(w){
+    return '<span>' + (w ? w.start.toLocaleDateString('en-US', MONTH) : '') + '</span>';
+  }).join('');
+
+  return '<section class="timeline" aria-label="Consistency, ' + esc(range) + '">' +
+    '<div class="row"><div class="timeline__head"><span class="eyebrow">Consistency</span><b class="num">' + esc(range) + '</b></div>' +
+    '<div class="timeline__nav">' +
+      IconButton({icon:'back', iconSize:16, act:'tlback', ariaLabel:'Earlier month', disabled:back >= TIMELINE_MAX_BACK}) +
+      IconButton({icon:'chevron', iconSize:16, act:'tlforward', ariaLabel:'Later month', disabled:back === 0}) +
+    '</div></div>' +
+    '<div class="timeline__grid">' + cells + '</div>' +
+    '<div class="timeline__labels num" aria-hidden="true">' + labels + '</div>' +
+    '<p class="timeline__summary num">' + hits + ' of ' + real.length + ' weeks on goal</p>' +
+  '</section>';
 }
 
 /* ---- WorkoutCard ---- tap to expand details; friends' workouts can be cheered */

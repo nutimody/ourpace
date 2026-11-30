@@ -54,13 +54,14 @@
   <section><h2>ListItem &amp; DeviceRow</h2><div class="demo demo--col demo--bg" id="lists"></div></section>
   <section><h2>ProgressBar &amp; PageHeader</h2><div class="demo demo--col" id="misc"></div></section>
   <section><h2>CrewTile</h2><p class="muted">Raised while in progress, <code>surface-celebrate</code> when the goal is hit, <code>surface-inactive</code> (greyed out) when paused.</p><div class="demo demo--col demo--bg"><div class="tile-grid" id="tiles"></div></div></section>
+  <section><h2>Timeline</h2><p class="muted">A month of weeks, one cell per week, seven day segments. Ink is a workout, a green wash is a goal-hit week, dashed is paused, yellow is today. Arrows scroll back one month at a time.</p><div class="demo demo--col demo--bg" id="timeline"></div></section>
   <section><h2>WeekCard</h2><div class="demo demo--col demo--bg" id="weekcards"></div></section>
   <section><h2>WorkoutCard</h2><div class="demo demo--col demo--bg" id="workouts"></div></section>
 </div>
 
 <script type="module">
 import {PEOPLE, WORKOUTS, CREW, DEVICE_LIST} from '../src/data.js';
-import {Button, IconButton, Avatar, Ring, Chip, Banner, ListItem, ProgressBar, Stepper, PageHeader, DeviceRow, WeekCard, WorkoutCard, SearchField, Option, MenuRow, SwitchRow, toneAttr} from '../src/components.js';
+import {Button, IconButton, Avatar, Ring, Chip, Banner, ListItem, ProgressBar, Stepper, PageHeader, DeviceRow, WeekCard, Timeline, WorkoutCard, SearchField, Option, MenuRow, SwitchRow, toneAttr} from '../src/components.js';
 import {CrewTile} from '../src/pages/home.js';
 import {TabBar} from '../src/router.js';
 const $ = s => document.querySelector(s);
@@ -122,6 +123,7 @@ $('#tabbar').innerHTML = ['home','crew','me'].map(id => '<nav class="tab-bar" st
 
 $('#tiles').innerHTML = CREW.map(id => CrewTile(PEOPLE[id])).join('');
 
+$('#timeline').innerHTML = Timeline(PEOPLE.me) + Timeline(PEOPLE.sam);
 $('#weekcards').innerHTML = '<p class="eyebrow">Mine</p>' + WeekCard(PEOPLE.me, true) + '<p class="eyebrow">A friend</p>' + WeekCard(PEOPLE.maya, false) + '<p class="eyebrow">Paused</p>' + WeekCard(PEOPLE.sam, false);
 
 $('#workouts').innerHTML = WORKOUTS.filter(w => w.week === 'this' && w.who === 'maya').slice(0,2).map(w => WorkoutCard(w, false)).join('') +

@@ -22,7 +22,8 @@
      Exempt: type (font size, line height, tracking), border and stroke
      widths, radii, focus-ring offsets, and the phone frame.
      Deliberate exceptions: --button-pad-y (4px top and bottom) and
-     --gap-icon (4px icon to label) inside buttons, --icon-nav (20px
+     --gap-icon (4px icon to label) inside buttons, --gap-tick and --pad-tick
+     (2px / 4px inside a timeline week cell), --icon-nav (20px
      tab-bar icon height) and --avatar-list (45px Crew list photo).
      Buttons still land on 32px.
      motion     durations, easing
@@ -143,6 +144,8 @@
   --space-32:32px;
   --gap-icon:4px;       /* exception: icon to label inside a button */
   --button-pad-y:4px;   /* exception: button top/bottom padding (4 + 24 + 4 = 32) */
+  --gap-tick:2px;       /* exception: hairline gap between day segments in a timeline week */
+  --pad-tick:4px;       /* exception: inset of those segments inside the week cell */
 
   /* ---- Size (fixed component dimensions, multiples of 8) ---- */
   --size-bullet:8px;       /* list bullets */
