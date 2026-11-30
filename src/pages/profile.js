@@ -29,7 +29,7 @@ export function ProfilePage(pid){
 
   const tools = mine
     ? '<div class="button-row">' +
-        Button({label:p.paused ? 'Resume my week' : 'Pause my week', variant:'ghost', act:'pausetoggle'}) +
+        Button({label:p.paused ? 'Resume my week' : 'Pause my week', variant:p.paused ? 'tint' : 'ghost', act:'pausetoggle'})   /* Resume is the main action while paused */ +
         Button({label:'Replay setup', variant:'ghost', act:'replay'}) +
       '</div>'
     : '';

@@ -89,7 +89,7 @@ $('#type').innerHTML = [
 $('#space').innerHTML = [8,16,24,32].map(n => '<div class="row-demo"><small>--space-' + n + '</small><div class="bar" style="width:var(--space-' + n + ')"></div></div>').join('');
 $('#radius').innerHTML = ['sm','md','lg','xl','2xl','sheet','pill'].map(n => '<div class="sw"><i style="border-radius:var(--radius-' + n + ');background:var(--color-surface)"></i><b>radius-' + n + '</b></div>').join('');
 
-$('#buttons').innerHTML = ['primary','accent','ghost','text'].map(v =>
+$('#buttons').innerHTML = ['primary','accent','tint','ghost','text'].map(v =>
   Button({label:v, variant:v}) + Button({label:'disabled', variant:v, disabled:true})
 ).join('') + Button({label:'With icon', variant:'accent', icon:'plus'}) + Button({label:'Block', block:true});
 
