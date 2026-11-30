@@ -102,6 +102,7 @@
   --text-md:12px;       /* buttons, body in dense rows */
   --text-base:12px;     /* default body */
   --text-lg:14px;       /* lead paragraphs, inputs */
+  --text-button:16px;   /* every .button label */
 
   --display-xs:16px;    /* workout type, device name, h2, tile name */
   --display-sm:20px;    /* stat values, week headline */
@@ -119,6 +120,7 @@
   --leading-tight:1.05;
   --leading-snug:1.1;
   --leading-base:1.4;
+  --leading-button:24px;   /* fixed so buttons land on 40px: 8 + 24 + 8 */
 
   --tracking-tight:-.02em;
   --tracking-snug:-.01em;
@@ -140,6 +142,7 @@
 
   /* ---- Shape ---- */
   --radius-sm:8px;      /* focus rings */
+  --radius-button:10px; /* every .button */
   --radius-md:14px;     /* tabs, compact inputs */
   --radius-lg:16px;     /* banners, toast, inputs */
   --radius-xl:18px;     /* list rows, workout cards */

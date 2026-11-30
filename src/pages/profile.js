@@ -30,8 +30,8 @@ export function ProfilePage(pid){
 
   const tools = mine
     ? '<div class="button-row">' +
-        Button({label:p.paused ? 'Resume my week' : 'Pause my week', variant:'ghost', size:'sm', act:'pausetoggle'}) +
-        Button({label:'Replay setup', variant:'ghost', size:'sm', act:'replay'}) +
+        Button({label:p.paused ? 'Resume my week' : 'Pause my week', variant:'ghost', act:'pausetoggle'}) +
+        Button({label:'Replay setup', variant:'ghost', act:'replay'}) +
       '</div>'
     : '';
 
@@ -40,7 +40,7 @@ export function ProfilePage(pid){
   const cta = (mine || s.kind === 'paused') ? '' :
     '<div class="cta-dock">' + Button({
       label: (hit ? 'Cheer ' : 'Nudge ') + p.name,
-      variant: 'accent', size: 'lg', block: true,
+      variant: 'accent', block: true,
       icon: hit ? 'heart' : 'bell', iconSize: 16,
       act: hit ? 'cheerfriend' : 'nudge', id: pid
     }) + '</div>';

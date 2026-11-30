@@ -32,14 +32,14 @@ export function HomePage(){
   const noDevice = anyDevice() ? '' : Banner({
     tone: '--color-selected',
     text: 'No device connected yet. Connect one and workouts appear here on their own.',
-    trailing: Button({label:'Connect', variant:'accent', size:'sm', go:'devices'})
+    trailing: Button({label:'Connect', variant:'accent', go:'devices'})
   });
 
   return PageHeader({eyebrow:TODAY_LABEL, title:'Your week', badge:streakBadge()}) +
     noDevice +
     WeekCard(PEOPLE.me, true) +
     '<section class="stack" aria-label="Your crew">' +
-      '<div class="row"><h2 class="h2">Your crew</h2>' + Button({label:'Nudge', variant:'ghost', size:'sm', icon:'bell', go:'crew'}) + '</div>' +
+      '<div class="row"><h2 class="h2">Your crew</h2>' + Button({label:'Nudge', variant:'ghost', icon:'bell', go:'crew'}) + '</div>' +
       '<div class="tile-grid">' + CREW.map(function(id){ return CrewTile(PEOPLE[id]); }).join('') + '</div>' +
     '</section>';
 }

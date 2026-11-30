@@ -26,14 +26,13 @@ export function toneAttr(person){ return toneStyle(person.tone); }
 export function initial(person){ return (person.name || '?').charAt(0).toUpperCase(); }
 
 /* ---- Button ----
-   {label, variant:'primary'|'accent'|'ghost'|'text', size:'sm'|'md'|'lg', block,
+   One size only (see .button). {label, variant:'primary'|'accent'|'ghost'|'text', block,
     icon, iconSize, iconWeight, act, id, go, disabled, ariaLabel, type} */
 export function Button(o){
   o = o || {};
   const cls = cx(
     'button',
     o.variant && o.variant !== 'primary' && 'button--' + o.variant,
-    o.size && o.size !== 'md' && 'button--' + o.size,
     o.block && 'button--block'
   );
   return '<button class="' + cls + '" type="' + (o.type || 'button') + '"' +
