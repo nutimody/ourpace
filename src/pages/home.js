@@ -1,18 +1,34 @@
-/* Home · your streak and timeline, this week, then your crew as ruled rows. */
-import {PEOPLE, CREW, TODAY_LABEL, STREAK_BEFORE_THIS_WEEK} from '../data.js';
+/* Home · a thin month strip, your week, then the whole circle's week in one grid. */
+import {PEOPLE, CREW, DAYS, TODAY_IDX, TODAY_LABEL, STREAK_BEFORE_THIS_WEEK} from '../data.js';
 import {anyDevice, statusOf, nudgeable, weekOf} from '../state.js';
-import {Avatar, Banner, Button, Meter, PageHeader, Streak, Timeline, WeekCard, toneAttr} from '../components.js';
+import {Avatar, Banner, Button, PageHeader, Timeline, WeekCard} from '../components.js';
 import {cx, esc, listNames} from '../utils.js';
 
-/* One friend, one ruled row: photo, name, the week in words, the last five weeks as bars. Opens their page. */
-export function CrewRow(person){
-  const s = statusOf(person.id), w = weekOf(person.id);
-  const words = s.kind === 'paused' ? 'Paused this week' : s.kind === 'hit' ? w.done + '/' + person.goal + ' · Goal hit' : w.done + '/' + person.goal + ' · ' + s.text;
-  return '<button class="' + cx('crew-row', s.kind === 'paused' && 'crew-row--paused') + '" type="button"' + toneAttr(person) +
-    ' data-go="friend-' + person.id + '" aria-label="' + esc(person.name + ', ' + words + '. Open workouts') + '">' +
-    Avatar(person) +
-    '<span class="crew-row__body"><span class="crew-row__name">' + esc(person.name) + '</span><span class="crew-row__status num">' + esc(words) + '</span></span>' +
-    Meter(person) + '</button>';
+/* The circle's week in one grid: a row per person (you first), a column per day.
+   Ink = a workout, yellow = today, outline = still to come, dashed = paused.
+   The count at the end turns green when the goal is hit. Rows open that person. */
+function CircleRow(person){
+  const mine = person.id === 'me', s = statusOf(person.id), w = weekOf(person.id);
+  const paused = s.kind === 'paused', hit = s.kind === 'hit';
+  let cells = '';
+  for (let i = 0; i < 7; i++){
+    const cls = paused ? 'paused' : w.days[i] ? 'on' : i === TODAY_IDX ? 'now' : i > TODAY_IDX ? 'later' : '';
+    cells += '<i' + (cls ? ' class="' + cls + '"' : '') + '></i>';
+  }
+  const count = paused ? 'Paused' : w.done + '/' + person.goal;
+  const words = paused ? 'paused this week' : w.done + ' of ' + person.goal + ' workouts' + (hit ? ', goal hit' : '');
+  const name = mine ? 'You' : person.name;
+  return '<button class="' + cx('circle-row', mine && 'circle-row--me', paused && 'circle-row--paused') + '" type="button" data-go="' + (mine ? 'me' : 'friend-' + person.id) + '"' +
+    ' aria-label="' + esc(name + ', ' + words + '. Open workouts') + '">' +
+    Avatar(person, {size:'sm'}) + '<span class="circle-row__name">' + esc(name) + '</span>' +
+    '<span class="circle-row__days" aria-hidden="true">' + cells + '</span>' +
+    '<span class="' + cx('circle-row__count', 'num', hit && 'circle-row__count--hit') + '" aria-hidden="true">' + esc(count) + '</span></button>';
+}
+
+export function CircleWeek(){
+  const heads = DAYS.map(function(d, i){ return '<span' + (i === TODAY_IDX ? ' class="now"' : '') + '>' + d + '</span>'; }).join('');
+  return '<div class="circle-grid"><div class="circle-head" aria-hidden="true"><span class="circle-head__days">' + heads + '</span></div>' +
+    [].concat('me', CREW).map(function(id){ return CircleRow(PEOPLE[id]); }).join('') + '</div>';
 }
 
 /* Weeks in a row on goal, counting this week only once it is hit */
@@ -38,11 +54,10 @@ export function HomePage(){
 
   return PageHeader({eyebrow:TODAY_LABEL, title:'Your week'}) +
     noDevice +
-    Streak(streakWeeks()) +
-    Timeline(PEOPLE.me) +
+    Timeline(PEOPLE.me, {compact:true, note:streakWeeks() + '-week streak'}) +
     WeekCard(PEOPLE.me, true) +
-    '<section class="stack" aria-label="Your crew">' +
-      '<div class="row"><h2 class="h2">Your crew</h2>' + NudgeAll() + '</div>' +
-      '<div class="crew-list">' + CREW.map(function(id){ return CrewRow(PEOPLE[id]); }).join('') + '</div>' +
+    '<section class="stack" aria-label="Your circle">' +
+      '<div class="row"><h2 class="h2">Your circle</h2>' + NudgeAll() + '</div>' +
+      CircleWeek() +
     '</section>';
 }

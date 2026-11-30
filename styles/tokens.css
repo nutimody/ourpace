@@ -153,6 +153,7 @@
   --size-chip:24px;        /* chip height, chip remove button */
   --size-switch-w:48px;    /* toggle track */
   --size-switch-h:24px;
+  --size-avatar-sm:32px;   /* photo in the circle grid */
   --size-avatar-lg:56px;   /* profile header photo */
   --size-day-dot:32px;     /* max width of a day dot in the week strip */
 

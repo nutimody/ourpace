@@ -53,7 +53,8 @@
   <section><h2>SearchField</h2><p class="muted">Native search input with a leading icon. Not used in the app right now; kept for future lists.</p><div class="demo demo--col demo--bg" id="search"></div></section>
   <section><h2>ListItem &amp; DeviceRow</h2><div class="demo demo--col demo--bg" id="lists"></div></section>
   <section><h2>ProgressBar &amp; PageHeader</h2><div class="demo demo--col" id="misc"></div></section>
-  <section><h2>Crew row &amp; Meter</h2><p class="muted">One ruled row per friend: photo, name, the week in words, and the last five weeks as five bars (fill = workouts / goal: gray when short, solid ink when the goal is hit; dashed = paused; outlined = this week).</p><div class="demo demo--col demo--bg"><div class="crew-list" id="tiles"></div></div></section>
+  <section><h2>Circle grid</h2><p class="muted">The circle's week in one table: a row per person (you first), a column per day. Ink is a workout, yellow is today, outline is still to come, dashed is paused; the count turns green when the goal is hit. Used on Home.</p><div class="demo demo--col demo--bg"><div id="tiles"></div></div></section>
+  <section><h2>Meter</h2><p class="muted">The last five weeks as five bars (fill = workouts / goal: gray when short, solid ink when the goal is hit; dashed = paused; outlined = this week). Used on the Crew page.</p><div class="demo demo--col demo--bg"><div id="meters" style="display:flex;gap:var(--space-16)"></div></div></section>
   <section><h2>Timeline</h2><p class="muted">A month of weeks, one cell per week, seven day segments. Ink is a workout, a green wash is a goal-hit week, dashed is paused, yellow is today. Arrows scroll back one month at a time.</p><div class="demo demo--col demo--bg" id="timeline"></div></section>
   <section><h2>WeekCard</h2><div class="demo demo--col demo--bg" id="weekcards"></div></section>
   <section><h2>WorkoutCard</h2><div class="demo demo--col demo--bg" id="workouts"></div></section>
@@ -61,8 +62,8 @@
 
 <script type="module">
 import {PEOPLE, WORKOUTS, CREW, DEVICE_LIST} from '../src/data.js';
-import {Button, IconButton, Avatar, Ring, Chip, Banner, Meter, Streak, ListItem, ProgressBar, Stepper, PageHeader, DeviceRow, WeekCard, Timeline, WorkoutCard, SearchField, Option, MenuRow, SwitchRow, toneAttr} from '../src/components.js';
-import {CrewRow} from '../src/pages/home.js';
+import {Button, IconButton, Avatar, Ring, Chip, Banner, Meter, ListItem, ProgressBar, Stepper, PageHeader, DeviceRow, WeekCard, Timeline, WorkoutCard, SearchField, Option, MenuRow, SwitchRow, toneAttr} from '../src/components.js';
+import {CircleWeek} from '../src/pages/home.js';
 import {TabBar} from '../src/router.js';
 const $ = s => document.querySelector(s);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -121,9 +122,10 @@ $('#misc').innerHTML = ProgressBar({steps:5, current:0}) + ProgressBar({steps:5,
 
 $('#tabbar').innerHTML = ['home','crew','me'].map(id => '<nav class="tab-bar" style="margin:0">' + TabBar(id) + '</nav>').join('');
 
-$('#tiles').innerHTML = CREW.map(id => CrewRow(PEOPLE[id])).join('');
+$('#tiles').innerHTML = CircleWeek();
+$('#meters').innerHTML = CREW.map(id => Meter(PEOPLE[id])).join('');
 
-$('#timeline').innerHTML = Timeline(PEOPLE.me) + Timeline(PEOPLE.sam);
+$('#timeline').innerHTML = '<p class="eyebrow">Compact (Home)</p>' + Timeline(PEOPLE.me, {compact:true, note:'6-week streak'}) + '<p class="eyebrow">Full</p>' + Timeline(PEOPLE.me) + Timeline(PEOPLE.sam);
 $('#weekcards').innerHTML = '<p class="eyebrow">Mine</p>' + WeekCard(PEOPLE.me, true) + '<p class="eyebrow">A friend</p>' + WeekCard(PEOPLE.maya, false) + '<p class="eyebrow">Paused</p>' + WeekCard(PEOPLE.sam, false);
 
 $('#workouts').innerHTML = WORKOUTS.filter(w => w.week === 'this' && w.who === 'maya').slice(0,2).map(w => WorkoutCard(w, false)).join('') +

@@ -54,14 +54,14 @@ export function IconButton(o){
 /* ---- Avatar ---- person needs a name; colour comes from the surrounding --tone.
    With person.photo it shows the picture (from assets/avatars/), otherwise the
    initial on the tone colour. Decorative: the name is always written next to it.
-   {size:'lg', tone:true} tone:true sets --tone on the avatar itself. */
+   {size:'lg'|'sm', tone:true} tone:true sets --tone on the avatar itself. */
 export function photoUrl(person){
   return person.photo ? new URL('../assets/avatars/' + person.photo, import.meta.url).href : '';
 }
 export function Avatar(person, o){
   o = o || {};
   const photo = photoUrl(person);
-  return '<span class="' + cx('avatar', o.size === 'lg' && 'avatar--lg', photo && 'avatar--photo') + '"' +
+  return '<span class="' + cx('avatar', o.size === 'lg' && 'avatar--lg', o.size === 'sm' && 'avatar--sm', photo && 'avatar--photo') + '"' +
     (o.tone ? toneAttr(person) : '') + ' aria-hidden="true">' +
     (photo ? '<img class="avatar__img" src="' + esc(photo) + '" alt="" decoding="async">' : esc(initial(person))) + '</span>';
 }
@@ -281,17 +281,12 @@ export function Meter(person){
   return '<span class="meter" role="img" aria-label="' + esc('Last five weeks, oldest first: ' + words.join(', ')) + '">' + bars + '</span>';
 }
 
-/* ---- Streak ---- the hero: weeks in a row on goal, as one big number */
-export function Streak(weeks){
-  return '<section class="streak" aria-label="Streak"><b class="streak__n num">' + weeks + '</b>' +
-    '<span class="streak__label"><b>' + (weeks === 1 ? 'week' : 'weeks') + ' on goal</b><span class="muted">in a row</span></span></section>';
-}
-
 /* ---- Timeline ---- a month of weeks, one cell per week with seven day segments.
    Ink = a workout, track = none, a hit week sits on green, paused is dashed,
    today is the one yellow mark. Older months by scrolling back. */
 const MONTH = {month:'short', day:'numeric'};
-export function Timeline(person){
+export function Timeline(person, o){
+  o = o || {};
   const back = state.timelineBack, weeks = timelineWeeks(person.id, back);
   const real = weeks.filter(Boolean);
   const first = real[0], last = real[real.length - 1];
@@ -314,12 +309,22 @@ export function Timeline(person){
     return '<span>' + (w ? w.start.toLocaleDateString('en-US', MONTH) : '') + '</span>';
   }).join('');
 
-  return '<section class="timeline" aria-label="Consistency, ' + esc(range) + '">' +
-    '<div class="row"><div class="timeline__head"><span class="eyebrow">Consistency</span><b class="num">' + esc(range) + '</b></div>' +
-    '<div class="timeline__nav">' +
+  const nav = '<div class="timeline__nav">' +
       IconButton({icon:'back', iconSize:16, act:'tlback', ariaLabel:'Earlier month', disabled:back >= TIMELINE_MAX_BACK}) +
       IconButton({icon:'chevron', iconSize:16, act:'tlforward', ariaLabel:'Later month', disabled:back === 0}) +
-    '</div></div>' +
+    '</div>';
+
+  /* compact: a thin strip. Caption (range, plus o.note such as the streak) and arrows on one line. */
+  if (o.compact){
+    return '<section class="timeline timeline--compact" aria-label="Consistency, ' + esc(range) + '">' +
+      '<div class="row"><p class="timeline__caption num"><b>' + esc(range) + '</b>' + (o.note ? ' <span>' + esc(o.note) + '</span>' : '') + '</p>' + nav + '</div>' +
+      '<div class="timeline__grid">' + cells + '</div>' +
+    '</section>';
+  }
+
+  return '<section class="timeline" aria-label="Consistency, ' + esc(range) + '">' +
+    '<div class="row"><div class="timeline__head"><span class="eyebrow">Consistency</span><b class="num">' + esc(range) + '</b></div>' +
+    nav + '</div>' +
     '<div class="timeline__grid">' + cells + '</div>' +
     '<div class="timeline__labels num" aria-hidden="true">' + labels + '</div>' +
     '<p class="timeline__summary num">' + hits + ' of ' + real.length + ' weeks on goal</p>' +
