@@ -27,7 +27,7 @@ export function toneAttr(person){ return toneStyle(person.tone); }
 export function initial(person){ return (person.name || '?').charAt(0).toUpperCase(); }
 
 /* ---- Button ----
-   {label, variant:'primary'|'accent'|'tint'|'ghost'|'text', size:'lg', block,
+   {label, variant:'primary'|'accent'|'tint'|'danger'|'ghost'|'text', size:'lg', block,
     icon, iconSize, iconWeight, act, id, go, disabled, ariaLabel, type} */
 export function Button(o){
   o = o || {};

@@ -50,7 +50,7 @@ export const actions = {
       '<h2 class="h2" id="sheet-title">Delete this workout?</h2>' +
       '<p class="muted">It will stop counting toward this week.</p>' +
       '<div class="sheet__actions">' +
-        Button({label:'Delete', variant:'accent', act:'confirmdeletelog', id:id}) +
+        Button({label:'Delete', variant:'danger', act:'confirmdeletelog', id:id}) +
         Button({label:'Cancel', variant:'ghost', act:'close'}) +
       '</div>'
     );
