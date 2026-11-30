@@ -27,7 +27,7 @@ export function toneAttr(person){ return toneStyle(person.tone); }
 export function initial(person){ return (person.name || '?').charAt(0).toUpperCase(); }
 
 /* ---- Button ----
-   {label, variant:'primary'|'accent'|'tint'|'danger'|'ghost'|'text', size:'lg', block,
+   {label, variant:'primary'|'action'|'tint'|'danger'|'ghost'|'text', size:'lg', block,
     icon, iconSize, iconWeight, act, id, go, disabled, ariaLabel, type} */
 export function Button(o){
   o = o || {};
@@ -211,7 +211,7 @@ export function DeviceRow(device){
   }
   const trailing = state.connecting[device.id]
     ? Button({label:'Connecting', disabled:true})
-    : Button({label:'Connect', variant:'accent', icon:'plus', iconWeight:2.5, act:'connect', id:device.id, ariaLabel:'Connect ' + device.name});
+    : Button({label:'Connect', variant:'action', icon:'plus', iconWeight:2.5, act:'connect', id:device.id, ariaLabel:'Connect ' + device.name});
   return ListItem({title:device.name, titleDisplay:true, subtitle:'Nearby \u00b7 Ready to pair', trailing:trailing});
 }
 

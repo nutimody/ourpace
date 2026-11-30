@@ -88,7 +88,7 @@ export const actions = {
       '<h2 class="h2" id="sheet-title">' + esc(deviceName(id)) + '</h2>' +
       '<p class="muted">' + esc(lastSynced(state.devices[id])) + ' \u00b7 ' + deviceById(id).battery + '% battery</p>' +
       '<div class="sheet__actions">' +
-        Button({label:'Sync now', variant:'accent', act:'sync', id:id}) +
+        Button({label:'Sync now', variant:'action', act:'sync', id:id}) +
         Button({label:'Disconnect', variant:'ghost', act:'disconnect', id:id}) +
         Button({label:'Cancel', variant:'ghost', act:'close'}) +
       '</div>'

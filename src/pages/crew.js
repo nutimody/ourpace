@@ -13,7 +13,7 @@ function FriendRow(id){
   const label = hit ? 'Cheer' : 'Nudge';
   const trailing = paused ? Button({label:'Paused', disabled:true})
     : sent ? Button({label:'Sent', icon:'check', iconWeight:3, disabled:true})
-    : Button({label:label, variant:'accent', icon:hit ? 'heart' : 'bell', act:'nudge', id:id, ariaLabel:label + ' ' + p.name});
+    : Button({label:label, variant:'action', icon:hit ? 'heart' : 'bell', act:'nudge', id:id, ariaLabel:label + ' ' + p.name});
 
   return ListItem({tone:p.tone, leading:Avatar(p), title:p.name, subtitle:subtitle, trailing:trailing,
     go:'friend-' + id, goLabel:'Open ' + p.name + '\u2019s page, ' + subtitle});

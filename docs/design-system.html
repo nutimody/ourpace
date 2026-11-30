@@ -72,7 +72,7 @@ const sw = (n) => '<div class="sw"><i style="background:var(' + n + ')"></i><b>'
 $('#palette').innerHTML = ['white','ink','gray-600','gray-500','blue-50','blue-200','green-200','pink-200','cream-100','yellow-200','yellow-400','red-600'].map(n => sw('--palette-' + n)).join('');
 $('#c60').innerHTML = ['surface','surface-raised','surface-inverse','surface-inactive','text','text-muted','text-subtle'].map(n => sw('--color-' + n)).join('');
 $('#c30').innerHTML = ['surface-tint','selected','surface-celebrate'].map(n => sw('--color-' + n)).join('');
-$('#c10').innerHTML = ['accent','accent-soft'].map(n => sw('--color-' + n)).join('');
+$('#c10').innerHTML = ['accent','accent-soft','action'].map(n => sw('--color-' + n)).join('');
 $('#cmeta').innerHTML = ['border','track','focus','ring','success','cheer','on-tone'].map(n => sw('--color-' + n)).join('');
 $('#people').innerHTML = ['--color-person-me','--color-person-friend'].map(sw).join('');
 /* Show each token as the colour it resolves to (tokens reference the palette, so the raw value is a var()). */
@@ -89,11 +89,11 @@ $('#type').innerHTML = [
 ].map(([n,v,s]) => '<div class="row-demo"><small>' + n + ' · ' + css(v) + '</small><span style="font-size:var(' + v + ');font-family:var(' + (n.startsWith('display') ? '--font-display' : '--font-body') + ');font-weight:' + (n.startsWith('display') ? 800 : 400) + '">' + s + '</span></div>').join('');
 
 $('#space').innerHTML = [8,16,24,32].map(n => '<div class="row-demo"><small>--space-' + n + '</small><div class="bar" style="width:var(--space-' + n + ')"></div></div>').join('');
-$('#radius').innerHTML = ['sm','md','lg','xl','2xl','sheet','pill'].map(n => '<div class="sw"><i style="border-radius:var(--radius-' + n + ');background:var(--color-surface)"></i><b>radius-' + n + '</b></div>').join('');
+$('#radius').innerHTML = ['sm','md','lg','xl','2xl','sheet','pill','round'].map(n => '<div class="sw"><i style="border-radius:var(--radius-' + n + ');background:var(--color-surface)"></i><b>radius-' + n + '</b></div>').join('');
 
-$('#buttons').innerHTML = ['primary','accent','tint','danger','ghost','text'].map(v =>
+$('#buttons').innerHTML = ['primary','action','tint','danger','ghost','text'].map(v =>
   Button({label:v, variant:v}) + Button({label:'disabled', variant:v, disabled:true})
-).join('') + Button({label:'With icon', variant:'accent', icon:'plus'}) + Button({label:'Large (lg)', variant:'accent', size:'lg'}) + Button({label:'Block', block:true});
+).join('') + Button({label:'With icon', variant:'action', icon:'plus'}) + Button({label:'Large (lg)', variant:'action', size:'lg'}) + Button({label:'Block', block:true});
 
 $('#icons').innerHTML = ['home','crew','devices','me','back','down','check','plus','minus','close','heart','bell','search','settings'].map(n => IconButton({icon:n, ariaLabel:n})).join('') +
   Stepper({value:4, min:1, max:7, minusLabel:'Fewer', plusLabel:'More'}) + Stepper({value:1, min:1, max:7, minusLabel:'Fewer', plusLabel:'More'});
@@ -104,7 +104,7 @@ $('#rings').innerHTML = Object.values(PEOPLE).map(p => '<span' + toneAttr(p) + '
 $('#chips').innerHTML = '<div class="button-row">' + Chip({label:'Garmin'}) + Chip({label:'Synced', ok:true}) + Chip({label:'Nice work!', variant:'accent'}) + Chip({label:'6-week streak', variant:'accent-soft'}) + Chip({label:'Maya', tone:'--color-person-friend', remove:{act:'x', id:'maya', label:'Remove Maya'}}) + '</div>' +
   Banner({text:'Connect a device so your workouts count.'}) +
   Banner({text:'Sam is paused this week.', inactive:true}) +
-  Banner({text:'Dave has not moved today.', tone:'--color-person-friend', trailing:Button({label:'Nudge', variant:'accent'})});
+  Banner({text:'Dave has not moved today.', tone:'--color-person-friend', trailing:Button({label:'Nudge', variant:'action'})});
 
 $('#menurows').innerHTML = '<div class="card menu-list">' + MenuRow({title:'Personal details', hint:'Your name', go:'settings-profile'}) +
   SwitchRow({title:'Workout reminders', hint:'A little push to get moving', checked:true, toggle:'demo'}) +

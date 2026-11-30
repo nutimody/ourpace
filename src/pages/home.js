@@ -42,7 +42,7 @@ export function HomePage(){
   const noDevice = anyDevice() ? '' : Banner({
     tone: '--color-selected',
     text: 'No device connected yet. Connect one and workouts appear here on their own.',
-    trailing: Button({label:'Connect', variant:'accent', go:'devices'})
+    trailing: Button({label:'Connect', variant:'action', go:'devices'})
   });
 
   return PageHeader({eyebrow:TODAY_LABEL, title:'Your week', badge:streakBadge()}) +

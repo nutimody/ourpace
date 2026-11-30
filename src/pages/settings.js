@@ -30,7 +30,7 @@ function Header(title, lead){
   return '<header class="page-header"><h1 class="h1">' + esc(title) + '</h1>' + (lead ? '<p class="muted">' + esc(lead) + '</p>' : '') + '</header>';
 }
 function Save(){
-  return '<div class="cta-dock">' + Button({label:'Save', variant:'accent', size:'lg', block:true, act:'savesettings'}) + '</div>';
+  return '<div class="cta-dock">' + Button({label:'Save', variant:'action', size:'lg', block:true, act:'savesettings'}) + '</div>';
 }
 
 /* ---- main menu ---- */

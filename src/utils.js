@@ -11,7 +11,7 @@ export function esc(value){
   return String(value == null ? '' : value).replace(/[&<>"']/g, function(c){ return ESCAPES[c]; });
 }
 
-/* Join class names, skipping falsy ones: cx('button', isOn && 'button--accent') */
+/* Join class names, skipping falsy ones: cx('button', isOn && 'button--action') */
 export function cx(){
   return Array.prototype.filter.call(arguments, Boolean).join(' ');
 }
