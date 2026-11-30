@@ -92,9 +92,10 @@ export function Chip(o){
   return '<span class="' + cx('chip', o.ok && 'chip--ok', o.variant && 'chip--' + o.variant) + '"' + toneStyle(o.tone) + '>' + esc(o.label) + remove + '</span>';
 }
 
-/* ---- Banner ---- {text, tone, trailing} trailing is HTML, usually a Button */
+/* ---- Banner ---- {text, tone, trailing, inactive} trailing is HTML, usually a Button.
+   inactive: the gray paused look, no tinted edge. */
 export function Banner(o){
-  return '<div class="' + cx('banner', o.trailing && 'banner--action') + '"' + toneStyle(o.tone) + '><span>' + esc(o.text) + '</span>' + (o.trailing || '') + '</div>';
+  return '<div class="' + cx('banner', o.trailing && 'banner--action', o.inactive && 'banner--inactive') + '"' + toneStyle(o.tone) + '><span>' + esc(o.text) + '</span>' + (o.trailing || '') + '</div>';
 }
 
 /* ---- ListItem ---- {tone, leading, title, titleDisplay, subtitle, trailing}
@@ -176,7 +177,8 @@ export function DeviceRow(device){
 /* ---- WeekCard ---- ring + headline, seven day dots, three stats.
    mine = true shows the signed-in person's own wording and today marker.
    A paused person's card is greyed out (week-card--paused), even if the
-   goal was already hit before they paused. */
+   goal was already hit before they paused. Blue tint is yours only: a
+   friend's card is white, green when their goal is hit, gray when paused. */
 function Stat(value, label){
   return '<div class="stat"><b class="stat__value num">' + esc(value) + '</b><span class="stat__label">' + esc(label) + '</span></div>';
 }
@@ -208,7 +210,8 @@ export function WeekCard(person, mine){
       (done ? icon('check', 16, 3) : '') + '</span>' + DAYS[i] + '</div>';
   }
 
-  return '<section class="' + cx('card', 'card--tint', 'week-card', paused && 'week-card--paused') + '"' + toneAttr(person) + ' aria-label="Weekly stats' + (paused ? ', paused' : '') + '">' +
+  const hit = statusOf(person.id).kind === 'hit';
+  return '<section class="' + cx('card', mine && 'card--tint', 'week-card', !mine && 'week-card--friend', !mine && hit && 'week-card--hit', paused && 'week-card--paused') + '"' + toneAttr(person) + ' aria-label="Weekly stats' + (paused ? ', paused' : '') + '">' +
     '<div class="week-card__top"><div class="week-card__ring">' + Ring(person, 80, 8, 24) + '</div>' +
     '<div class="week-card__copy"><span class="eyebrow">' + WEEK_LABEL + '</span>' + copy + '</div></div>' +
     '<div class="day-strip">' + days + '</div>' +

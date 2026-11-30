@@ -121,6 +121,7 @@
   font-size:var(--text-md);
 }
 .banner--action{align-items:center;justify-content:space-between}
+.banner--inactive{background:var(--color-surface-inactive);border-color:transparent}   /* paused */
 
 /* ---- List + list item ---- */
 .list{display:flex;flex-direction:column;gap:var(--space-8)}

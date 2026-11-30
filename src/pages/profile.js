@@ -25,7 +25,7 @@ export function ProfilePage(pid){
     (mine ? IconButton({icon:'settings', go:'settings', ariaLabel:'Settings'}) : '') + '</header>';
 
   const pausedBanner = (p.paused && !mine)
-    ? Banner({tone:p.tone, text:'Paused this week. ' + p.name + ' is taking a break, so no goal and no nudges until they are back.'})
+    ? Banner({inactive:true, text:'Paused this week. ' + p.name + ' is taking a break, so no goal and no nudges until they are back.'})
     : '';
 
   const tools = mine

@@ -22,12 +22,25 @@
   line-height:var(--leading-snug);
 }
 
+/* Friend's card: colour means status, not identity (blue is yours only).
+   White by default, green when their goal is hit. Day dots are ink for
+   done and light gray for not yet, so they read on any of these surfaces. */
+.week-card--friend{background:var(--color-surface-raised)}
+.week-card--friend .stat{border-left-color:var(--color-border)}
+.week-card--friend .day__dot{background:var(--color-track)}
+.week-card--friend .day__dot--done{background:var(--color-text);color:var(--color-text-inverse)}
+.week-card--hit{
+  background:var(--color-surface-celebrate);
+  --color-text-muted:var(--color-text);   /* muted gray is 4.47:1 on green, just under AA */
+}
+
 /* Paused: same layout, greyed out like a paused crew tile */
 .week-card--paused{background:var(--color-surface-inactive)}
 .week-card--paused .week-card__headline,
 .week-card--paused .stat__value,
 .week-card--paused .ring text{color:var(--color-text-muted);fill:var(--color-text-muted)}
 .week-card--paused .ring__seg--on{stroke:var(--color-text-muted)}
+.week-card--paused .day__dot,
 .week-card--paused .day__dot--done{background:var(--color-surface-raised);color:var(--color-text-muted)}
 .week-card--paused .day__dot--today{border-color:var(--color-text-muted)}
 .week-card--paused .stat{border-left-color:var(--color-border)}

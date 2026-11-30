@@ -102,7 +102,7 @@ $('#rings').innerHTML = Object.values(PEOPLE).map(p => '<span' + toneAttr(p) + '
 
 $('#chips').innerHTML = '<div class="button-row">' + Chip({label:'Garmin'}) + Chip({label:'Synced', ok:true}) + Chip({label:'Nice work!', variant:'accent'}) + Chip({label:'6-week streak', variant:'accent-soft'}) + Chip({label:'Maya', tone:'--color-person-friend', remove:{act:'x', id:'maya', label:'Remove Maya'}}) + '</div>' +
   Banner({text:'Connect a device so your workouts count.'}) +
-  Banner({text:'Sam is paused this week.', tone:'--color-person-friend'}) +
+  Banner({text:'Sam is paused this week.', inactive:true}) +
   Banner({text:'Dev has not moved today.', tone:'--color-person-friend', trailing:Button({label:'Nudge', variant:'accent'})});
 
 $('#options').innerHTML = '<div class="card option-list">' + Option({label:'Let my crew nudge me', hint:'Friends can send one gentle nudge a day', checked:true}) + Option({label:'Average heart rate'}) + '</div>' +
