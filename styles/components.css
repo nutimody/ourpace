@@ -59,8 +59,8 @@
 
 /* ---- Avatar (reads --tone) ---- */
 .avatar{
-  width:var(--size-avatar);
-  height:var(--size-avatar);
+  width:var(--avatar-list);
+  height:var(--avatar-list);
   border-radius:50%;
   flex:none;
   display:grid;
@@ -73,7 +73,7 @@
 }
 .avatar--photo{overflow:hidden;background:var(--color-track)}   /* gray while the photo loads */
 .avatar__img{width:100%;height:100%;object-fit:cover;display:block}
-.avatar--lg{width:var(--avatar-profile);height:var(--avatar-profile);font-size:var(--display-sm)}
+.avatar--lg{width:var(--size-avatar-lg);height:var(--size-avatar-lg);font-size:var(--display-sm)}
 
 /* ---- Ring: one arc per goal workout (reads --tone) ---- */
 .ring{display:block}
