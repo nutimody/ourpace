@@ -7,9 +7,8 @@ function FriendRow(id){
   const p = PEOPLE[id], s = statusOf(id), w = weekOf(id);
   const hit = s.kind === 'hit', paused = s.kind === 'paused', sent = state.sent[id] === todayKey();
 
-  /* Stat first; only a hit goal gets a status word */
-  const subtitle = paused ? 'Paused this week'
-    : w.done + '/' + p.goal + ' workouts' + (hit ? ' \u00b7 Goal hit' : '');
+  /* Just the count; the button says cheer / nudge / paused */
+  const subtitle = paused ? 'Paused this week' : w.done + '/' + p.goal + ' workouts';
 
   const label = hit ? 'Cheer' : 'Nudge';
   const trailing = paused ? Button({label:'Paused', disabled:true})
