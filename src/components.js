@@ -224,7 +224,7 @@ export function WeekCard(person, mine){
 
   const hit = statusOf(person.id).kind === 'hit';
   return '<section class="' + cx('card', mine && 'card--tint', 'week-card', !mine && 'week-card--friend', !mine && hit && 'week-card--hit', paused && 'week-card--paused') + '"' + toneAttr(person) + ' aria-label="Weekly stats' + (paused ? ', paused' : '') + '">' +
-    '<div class="week-card__top"><div class="week-card__ring">' + Ring(person, 80, 8, 24) + '</div>' +
+    '<div class="week-card__top"><div class="week-card__ring">' + Ring(person, 80, 6, 24) + '</div>' +
     '<div class="week-card__copy"><span class="eyebrow">' + WEEK_LABEL + '</span>' + copy + '</div></div>' +
     '<div class="day-strip">' + days + '</div>' +
     '<div class="stat-grid">' +
