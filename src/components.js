@@ -107,12 +107,16 @@ export function Banner(o){
   return '<div class="' + cx('banner', o.trailing && 'banner--action', o.inactive && 'banner--inactive') + '"' + toneStyle(o.tone) + '><span>' + esc(o.text) + '</span>' + (o.trailing || '') + '</div>';
 }
 
-/* ---- ListItem ---- {tone, leading, title, titleDisplay, subtitle, trailing}
-   leading and trailing are HTML (an Avatar, a Button). */
+/* ---- ListItem ---- {tone, leading, title, titleDisplay, subtitle, trailing, go, goLabel}
+   leading and trailing are HTML (an Avatar, a Button). With go, the leading
+   + text part becomes one button that navigates there; trailing stays its own
+   button beside it (never nested). */
 export function ListItem(o){
-  return '<div class="list-item"' + toneStyle(o.tone) + '>' + (o.leading || '') +
+  const main = (o.leading || '') +
     '<div class="list-item__body"><span class="' + cx('list-item__title', o.titleDisplay && 'list-item__title--display') + '">' + esc(o.title) + '</span>' +
-    (o.subtitle ? '<span class="list-item__subtitle">' + esc(o.subtitle) + '</span>' : '') + '</div>' +
+    (o.subtitle ? '<span class="list-item__subtitle">' + esc(o.subtitle) + '</span>' : '') + '</div>';
+  return '<div class="list-item"' + toneStyle(o.tone) + '>' +
+    (o.go ? '<button class="list-item__link" type="button"' + attr('data-go', o.go) + attr('aria-label', o.goLabel) + '>' + main + '</button>' : main) +
     (o.trailing || '') + '</div>';
 }
 

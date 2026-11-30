@@ -15,7 +15,8 @@ function FriendRow(id){
     : sent ? Button({label:'Sent', icon:'check', iconWeight:3, disabled:true})
     : Button({label:label, variant:'accent', icon:hit ? 'heart' : 'bell', act:'nudge', id:id, ariaLabel:label + ' ' + p.name});
 
-  return ListItem({tone:p.tone, leading:Avatar(p), title:p.name, subtitle:subtitle, trailing:trailing});
+  return ListItem({tone:p.tone, leading:Avatar(p), title:p.name, subtitle:subtitle, trailing:trailing,
+    go:'friend-' + id, goLabel:'Open ' + p.name + '\u2019s page, ' + subtitle});
 }
 
 function InvitedRow(name){
