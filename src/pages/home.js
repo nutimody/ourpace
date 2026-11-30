@@ -1,8 +1,8 @@
 /* Home · your week at the top, your crew's rings below. */
 import {PEOPLE, CREW, TODAY_LABEL, STREAK_BEFORE_THIS_WEEK} from '../data.js';
-import {anyDevice, statusOf} from '../state.js';
+import {anyDevice, statusOf, nudgeable} from '../state.js';
 import {Banner, Button, Chip, PageHeader, Ring, WeekCard, toneAttr} from '../components.js';
-import {cx, esc} from '../utils.js';
+import {cx, esc, listNames} from '../utils.js';
 
 /* Short two-line status shown beside the ring */
 const TILE_STATUS = {
@@ -28,6 +28,16 @@ function streakBadge(){
   return weeks > 1 ? Chip({label:weeks + '-week streak', variant:'accent-soft'}) : '';
 }
 
+/* One tap nudges every friend who is behind and not nudged today.
+   Once nobody is left, it settles into a disabled "Nudged". */
+function NudgeAll(){
+  const ids = nudgeable();
+  return ids.length
+    ? Button({label:'Nudge', variant:'ghost', icon:'bell', act:'nudgeall',
+        ariaLabel:'Nudge ' + listNames(ids.map(function(id){ return PEOPLE[id].name; }))})
+    : Button({label:'Nudged', icon:'check', iconWeight:3, disabled:true, ariaLabel:'Everyone who can be nudged has been'});
+}
+
 export function HomePage(){
   const noDevice = anyDevice() ? '' : Banner({
     tone: '--color-selected',
@@ -39,7 +49,7 @@ export function HomePage(){
     noDevice +
     WeekCard(PEOPLE.me, true) +
     '<section class="stack" aria-label="Your crew">' +
-      '<div class="row"><h2 class="h2">Your crew</h2>' + Button({label:'Nudge', variant:'ghost', icon:'bell', go:'crew'}) + '</div>' +
+      '<div class="row"><h2 class="h2">Your crew</h2>' + NudgeAll() + '</div>' +
       '<div class="tile-grid">' + CREW.map(function(id){ return CrewTile(PEOPLE[id]); }).join('') + '</div>' +
     '</section>';
 }

@@ -6,14 +6,14 @@
      data-act="name" data-id="x"    actions[name](x)
    ========================================================================== */
 import {PEOPLE, DEFAULT_NAME} from './data.js';
-import {state, persist, todayKey, deviceById} from './state.js';
+import {state, persist, todayKey, deviceById, nudgeable} from './state.js';
 import {render} from './router.js';
 import {toast, openSheet, closeSheet} from './ui.js';
 import {ob, STEPS, GOAL_MIN, GOAL_MAX, inviteLink, resetOnboarding} from './pages/onboarding.js';
 import {DeviceListItems} from './pages/devices.js';
 import {draft} from './pages/settings.js';
 import {Button} from './components.js';
-import {$, esc} from './utils.js';
+import {$, esc, listNames} from './utils.js';
 
 const CONNECT_MS = 1300; /* pretend network delay */
 const MAX_INVITES = 8;
@@ -30,6 +30,14 @@ export const actions = {
   nudge: function(id){
     state.sent[id] = todayKey(); persist(); render(true);
     toast('Nudge sent to ' + PEOPLE[id].name + '. Gentle and private.');
+  },
+  /* Home: nudge everyone who can be nudged, in one tap */
+  nudgeall: function(){
+    const ids = nudgeable();
+    if (!ids.length) return;
+    ids.forEach(function(id){ state.sent[id] = todayKey(); });
+    persist(); render(true);
+    toast('Nudge sent to ' + listNames(ids.map(function(id){ return PEOPLE[id].name; })) + '. Gentle and private.');
   },
   cheerfriend: function(id){
     state.sent[id] = todayKey(); persist(); render(true);

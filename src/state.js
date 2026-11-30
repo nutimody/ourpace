@@ -2,7 +2,7 @@
    State · what the user has done, saved to localStorage, plus the selectors
    that derive week totals and goal status from the data.
    ========================================================================== */
-import {PEOPLE, DEVICE_LIST, WORKOUTS, DEFAULT_NAME} from './data.js';
+import {PEOPLE, CREW, DEVICE_LIST, WORKOUTS, DEFAULT_NAME} from './data.js';
 
 /* v3: earlier versions saved the default name and goal on every action, so a
    stale default could override data.js. Now only values the user chose are saved. */
@@ -98,4 +98,10 @@ export function statusOf(pid){
   if (p.paused && w.done < p.goal) return {text:'Paused this week', kind:'paused'};
   if (w.done >= p.goal) return {text:'Goal hit', kind:'hit'};
   return {text:(p.goal - w.done) + ' to go', kind:'behind'};
+}
+
+/* Friends a nudge can go to right now: behind on their goal (not hit, not
+   paused) and not already nudged or cheered today. */
+export function nudgeable(){
+  return CREW.filter(function(id){ return statusOf(id).kind === 'behind' && state.sent[id] !== todayKey(); });
 }

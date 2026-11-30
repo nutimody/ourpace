@@ -21,6 +21,11 @@ export function attr(name, value){
   return (value == null || value === false) ? '' : ' ' + name + '="' + esc(value) + '"';
 }
 
+/* 'Dev', 'Dev and Priya', 'Dev, Sam and Priya' */
+export function listNames(names){
+  return names.length < 2 ? (names[0] || '') : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+}
+
 export function fmtDate(week, dayIndex){
   const date = new Date(WEEK_YEAR, WEEK_MONTH, WEEK_START_DAY[week] + dayIndex);
   return date.toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'});
