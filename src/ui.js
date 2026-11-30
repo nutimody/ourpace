@@ -14,8 +14,10 @@ export function toast(message){
   toastTimer = setTimeout(function(){ el.classList.remove('is-visible'); }, TOAST_MS);
 }
 
-export function openSheet(html){
+/* o.danger: destructive confirmation, drawn with a pink edge */
+export function openSheet(html, o){
   $('#sheet').innerHTML = html;
+  $('#sheet').classList.toggle('sheet--danger', !!(o && o.danger));
   $('#scrim').classList.add('is-visible');
   const first = $('#sheet button');
   if (first) first.focus();

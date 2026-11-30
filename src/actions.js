@@ -52,7 +52,8 @@ export const actions = {
       '<div class="sheet__actions">' +
         Button({label:'Delete', variant:'danger', act:'confirmdeletelog', id:id}) +
         Button({label:'Cancel', variant:'ghost', act:'close'}) +
-      '</div>'
+      '</div>',
+      {danger:true}
     );
   },
   confirmdeletelog: function(id){
