@@ -1,31 +1,23 @@
-/* Home · your week at the top, your crew's rings below. */
+/* Home · your streak and timeline, this week, then your crew as ruled rows. */
 import {PEOPLE, CREW, TODAY_LABEL, STREAK_BEFORE_THIS_WEEK} from '../data.js';
-import {anyDevice, statusOf, nudgeable} from '../state.js';
-import {Banner, Button, Chip, PageHeader, Ring, Timeline, WeekCard, toneAttr} from '../components.js';
+import {anyDevice, statusOf, nudgeable, weekOf} from '../state.js';
+import {Avatar, Banner, Button, Meter, PageHeader, Streak, Timeline, WeekCard, toneAttr} from '../components.js';
 import {cx, esc, listNames} from '../utils.js';
 
-/* Short two-line status shown beside the ring */
-const TILE_STATUS = {
-  hit:    function(){ return ['Goal hit!', 'workouts']; },
-  paused: function(){ return ['Paused', 'this week']; },
-  behind: function(s){ return [s.text, 'workouts']; }
-};
-
-/* One friend: name, ring, status. The tile colour says how their week is going. Opens their profile. */
-export function CrewTile(person){
-  const s = statusOf(person.id), lines = TILE_STATUS[s.kind](s);
-  return '<button class="' + cx('tile', s.kind === 'hit' && 'tile--hit', s.kind === 'paused' && 'tile--paused') + '" type="button"' + toneAttr(person) +
-    ' data-go="friend-' + person.id + '" aria-label="' + esc(person.name + ', ' + s.text + '. Open workouts') + '">' +
-    '<span class="tile__name">' + esc(person.name) + '</span>' +
-    '<div class="tile__body"><div class="tile__ring">' + Ring(person, 48, 5, 16) + '</div>' +
-    '<div class="' + cx('tile__status', s.kind === 'hit' && 'tile__status--hit') + '"><b>' + esc(lines[0]) + '</b><span>' + esc(lines[1]) + '</span></div></div>' +
-    '</button>';
+/* One friend, one ruled row: photo, name, the week in words, the last five weeks as bars. Opens their page. */
+export function CrewRow(person){
+  const s = statusOf(person.id), w = weekOf(person.id);
+  const words = s.kind === 'paused' ? 'Paused this week' : s.kind === 'hit' ? w.done + '/' + person.goal + ' · Goal hit' : w.done + '/' + person.goal + ' · ' + s.text;
+  return '<button class="' + cx('crew-row', s.kind === 'paused' && 'crew-row--paused') + '" type="button"' + toneAttr(person) +
+    ' data-go="friend-' + person.id + '" aria-label="' + esc(person.name + ', ' + words + '. Open workouts') + '">' +
+    Avatar(person) +
+    '<span class="crew-row__body"><span class="crew-row__name">' + esc(person.name) + '</span><span class="crew-row__status num">' + esc(words) + '</span></span>' +
+    Meter(person) + '</button>';
 }
 
 /* Weeks in a row on goal, counting this week only once it is hit */
-function streakBadge(){
-  const weeks = STREAK_BEFORE_THIS_WEEK + (statusOf('me').kind === 'hit' ? 1 : 0);
-  return weeks > 1 ? Chip({label:weeks + '-week streak'}) : '';
+function streakWeeks(){
+  return STREAK_BEFORE_THIS_WEEK + (statusOf('me').kind === 'hit' ? 1 : 0);
 }
 
 /* One tap nudges every friend who is behind and not nudged today.
@@ -44,12 +36,13 @@ export function HomePage(){
     trailing: Button({label:'Connect', variant:'action', go:'devices'})
   });
 
-  return PageHeader({eyebrow:TODAY_LABEL, title:'Your week', badge:streakBadge()}) +
+  return PageHeader({eyebrow:TODAY_LABEL, title:'Your week'}) +
     noDevice +
-    WeekCard(PEOPLE.me, true) +
+    Streak(streakWeeks()) +
     Timeline(PEOPLE.me) +
+    WeekCard(PEOPLE.me, true) +
     '<section class="stack" aria-label="Your crew">' +
       '<div class="row"><h2 class="h2">Your crew</h2>' + NudgeAll() + '</div>' +
-      '<div class="tile-grid">' + CREW.map(function(id){ return CrewTile(PEOPLE[id]); }).join('') + '</div>' +
+      '<div class="crew-list">' + CREW.map(function(id){ return CrewRow(PEOPLE[id]); }).join('') + '</div>' +
     '</section>';
 }

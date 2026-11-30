@@ -10,7 +10,7 @@
 
 /* ---- Week card: ring + headline, seven day dots, three stats ----
    White. Done days are ink with a white check; today is yellow; a hit week turns the ring green. */
-.week-card{display:flex;flex-direction:column;gap:var(--space-16)}
+.week-card{display:flex;flex-direction:column;gap:var(--space-16);padding-top:var(--space-16);border-top:var(--border-width) solid var(--color-border)}
 .week-card__top{display:flex;align-items:center;gap:var(--space-16)}
 .week-card__ring{flex:none}
 .week-card__copy{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-8);min-width:0}
@@ -24,8 +24,7 @@
 
 .week-card--hit .ring__seg--on{stroke:var(--color-success-ring)}
 
-/* Paused: same layout, greyed out like a paused crew tile */
-.week-card--paused{background:var(--color-surface-inactive)}
+/* Paused: same layout, greyed out */
 .week-card--paused .week-card__headline,
 .week-card--paused .stat__value,
 .week-card--paused .ring text{color:var(--color-text-muted);fill:var(--color-text-muted)}
@@ -79,36 +78,30 @@
 .tl-week--current{border-color:var(--color-text)}
 .tl-week--none{border-style:dashed;background:transparent}
 
-/* ---- Crew tiles ----
-   Name on top, ring beside the status. Background says how the week is going:
-   raised (in progress) · --hit surface-celebrate · --paused surface-inactive
-   (greyed out: muted name and status, dotted ring) */
-.tile-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-8)}
-.tile{
-  background:var(--color-surface-raised);
-  border:var(--border-width-strong) solid transparent;
-  border-radius:var(--radius-lg);
-  padding:var(--space-16);
-  display:flex;
-  flex-direction:column;
-  gap:var(--space-8);
-  min-width:0;
-  transition:transform var(--duration-fast) var(--ease),border-color var(--duration-fast) var(--ease);
-}
-.tile--hit{background:var(--color-surface-celebrate)}
-.tile--hit .tile__status{color:var(--color-text)}
-.tile--hit .ring__total{fill:var(--color-text)}   /* text-muted is 4.47:1 on green; weight carries the hierarchy */
-.tile--paused{background:var(--color-surface-inactive)}
-.tile--paused .tile__name,.tile--paused .tile__status b{color:var(--color-text-muted)}
-.tile--paused .ring text{fill:var(--color-text-muted)}
-.tile:hover{border-color:var(--color-text-subtle)}
-.tile:active{transform:scale(.98)}
-.tile__name{font-family:var(--font-display);font-size:var(--display-xs);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-snug);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tile__body{display:flex;align-items:center;gap:var(--space-16)}
-.tile__ring{flex:none}
-.tile__status{display:flex;flex-direction:column;gap:0;min-width:0;font-size:var(--text-sm);color:var(--color-text-muted)}
-.tile__status b{color:var(--color-text);font-weight:var(--weight-semibold)}
-.tile__status--hit b{color:var(--color-success)}
+/* ---- Streak (the hero) ---- */
+.streak{display:flex;align-items:center;gap:var(--space-16);padding-top:var(--space-16);border-top:var(--border-width) solid var(--color-border)}
+.streak__n{font-family:var(--font-display);font-size:var(--display-xl);font-weight:var(--weight-bold);letter-spacing:var(--tracking-tight);line-height:var(--leading-tight)}
+.streak__label{display:flex;flex-direction:column}
+.streak__label b{font-size:var(--text-lg);font-weight:var(--weight-semibold)}
+.streak + .timeline{border-top:0;padding-top:0}
+
+/* ---- Crew rows (Home) + Meter ----
+   Ruled, not boxed: a hairline between rows. The meter is five small bars, the
+   last five weeks, oldest first; each fills with workouts / goal: gray when short of goal, solid ink when hit. */
+.crew-list{display:flex;flex-direction:column}
+.crew-row{display:flex;align-items:center;gap:var(--space-16);padding:var(--space-16) 0;border-top:var(--border-width) solid var(--color-border);width:100%;text-align:left;min-width:0}
+.crew-row:last-child{border-bottom:var(--border-width) solid var(--color-border)}
+.crew-row:hover .crew-row__name{text-decoration:underline}
+.crew-row__body{flex:1;min-width:0;display:flex;flex-direction:column}
+.crew-row__name{font-family:var(--font-display);font-size:var(--display-xs);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-snug);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crew-row__status{font-size:var(--text-sm);color:var(--color-text-muted)}
+.crew-row--paused .crew-row__name{color:var(--color-text-muted)}
+.meter{display:inline-flex;align-items:flex-end;gap:var(--space-8);flex:none}
+.meter__week{position:relative;display:block;width:var(--space-16);height:var(--space-24);background:var(--color-track);border-radius:var(--radius-sm);overflow:hidden}
+.meter__week::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--fill) * 100%);background:var(--color-text-subtle)}   /* partial week: gray */
+.meter__week--hit::after{background:var(--color-text)}   /* goal hit: solid ink */
+.meter__week--paused{background:transparent;box-shadow:inset 0 0 0 var(--border-width) var(--color-text-subtle)}
+.meter__week--current{box-shadow:inset 0 0 0 var(--border-width-strong) var(--color-text)}
 
 /* ---- Profile ---- */
 .top-bar{display:flex;align-items:center;gap:var(--space-8);margin:calc(-1 * var(--space-8)) 0}

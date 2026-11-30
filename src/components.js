@@ -107,14 +107,15 @@ export function Banner(o){
   return '<div class="' + cx('banner', o.trailing && 'banner--action', o.inactive && 'banner--inactive') + '"' + toneStyle(o.tone) + '><span>' + esc(o.text) + '</span>' + (o.trailing || '') + '</div>';
 }
 
-/* ---- ListItem ---- {tone, leading, title, titleDisplay, subtitle, trailing, go, goLabel}
+/* ---- ListItem ---- {tone, leading, title, titleDisplay, subtitle, extra, trailing, go, goLabel}
+   extra is HTML shown under the subtitle (a Meter).
    leading and trailing are HTML (an Avatar, a Button). With go, the leading
    + text part becomes one button that navigates there; trailing stays its own
    button beside it (never nested). */
 export function ListItem(o){
   const main = (o.leading || '') +
     '<div class="list-item__body"><span class="' + cx('list-item__title', o.titleDisplay && 'list-item__title--display') + '">' + esc(o.title) + '</span>' +
-    (o.subtitle ? '<span class="list-item__subtitle">' + esc(o.subtitle) + '</span>' : '') + '</div>';
+    (o.subtitle ? '<span class="list-item__subtitle">' + esc(o.subtitle) + '</span>' : '') + (o.extra || '') + '</div>';
   return '<div class="list-item"' + toneStyle(o.tone) + '>' +
     (o.go ? '<button class="list-item__link" type="button"' + attr('data-go', o.go) + attr('aria-label', o.goLabel) + '>' + main + '</button>' : main) +
     (o.trailing || '') + '</div>';
@@ -254,7 +255,7 @@ export function WeekCard(person, mine){
   }
 
   const hit = statusOf(person.id).kind === 'hit';
-  return '<section class="' + cx('card', 'week-card', hit && 'week-card--hit', paused && 'week-card--paused') + '"' + toneAttr(person) + ' aria-label="Weekly stats' + (paused ? ', paused' : '') + '">' +
+  return '<section class="' + cx('week-card', hit && 'week-card--hit', paused && 'week-card--paused') + '"' + toneAttr(person) + ' aria-label="Weekly stats' + (paused ? ', paused' : '') + '">' +
     '<div class="week-card__top"><div class="week-card__ring">' + Ring(person, 80, 6, 24) + '</div>' +
     '<div class="week-card__copy"><span class="eyebrow">' + WEEK_LABEL + '</span>' + copy + '</div></div>' +
     '<div class="day-strip">' + days + '</div>' +
@@ -263,6 +264,27 @@ export function WeekCard(person, mine){
       Stat(w.kcal.toLocaleString('en-US'), 'calories') +
       Stat(mine ? WEEKS_ON_GOAL : w.done + ' of ' + person.goal, mine ? 'weeks on goal' : 'workouts') +
     '</div></section>';
+}
+
+/* ---- Meter ---- last five weeks as five small bars, for lists.
+   Each bar fills with workouts / goal: gray when short, solid ink when the
+   goal is hit. Dashed = paused, outlined = this week. */
+export function Meter(person){
+  const weeks = timelineWeeks(person.id, 0);
+  const words = [];
+  const bars = weeks.map(function(w){
+    if (!w) return '';
+    const fill = w.kind === 'paused' ? 0 : Math.min(w.done / w.goal, 1);
+    words.push(w.kind === 'hit' ? 'goal hit' : w.kind === 'paused' ? 'paused' : w.done + ' of ' + w.goal);
+    return '<i class="meter__week meter__week--' + w.kind + (w.current ? ' meter__week--current' : '') + '" style="--fill:' + fill + '"></i>';
+  }).join('');
+  return '<span class="meter" role="img" aria-label="' + esc('Last five weeks, oldest first: ' + words.join(', ')) + '">' + bars + '</span>';
+}
+
+/* ---- Streak ---- the hero: weeks in a row on goal, as one big number */
+export function Streak(weeks){
+  return '<section class="streak" aria-label="Streak"><b class="streak__n num">' + weeks + '</b>' +
+    '<span class="streak__label"><b>' + (weeks === 1 ? 'week' : 'weeks') + ' on goal</b><span class="muted">in a row</span></span></section>';
 }
 
 /* ---- Timeline ---- a month of weeks, one cell per week with seven day segments.
