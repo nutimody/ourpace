@@ -27,7 +27,7 @@ export function toneAttr(person){ return toneStyle(person.tone); }
 export function initial(person){ return (person.name || '?').charAt(0).toUpperCase(); }
 
 /* ---- Button ----
-   {label, variant:'primary'|'action'|'tint'|'danger'|'ghost'|'text', size:'lg', block,
+   {label, variant:'primary'|'action'|'danger'|'ghost'|'text', size:'lg', block,
     icon, iconSize, iconWeight, act, id, go, disabled, ariaLabel, type} */
 export function Button(o){
   o = o || {};
@@ -92,7 +92,7 @@ export function Ring(person, size, stroke, labelSize){
     '" role="img" aria-label="' + esc(person.name + ': ' + done + ' of ' + n + ' workouts this week') + '">' + segs + label + '</svg>';
 }
 
-/* ---- Chip ---- {label, tone, ok, variant:'accent'|'accent-soft', remove:{act, id, label}} */
+/* ---- Chip ---- {label, tone, ok, remove:{act, id, label}} */
 export function Chip(o){
   const remove = o.remove
     ? '<button class="chip__remove" type="button"' + attr('data-act', o.remove.act) + attr('data-id', o.remove.id) +
@@ -218,18 +218,17 @@ export function DeviceRow(device){
 /* ---- WeekCard ---- ring + headline, seven day dots, three stats.
    mine = true shows the signed-in person's own wording and today marker.
    A paused person's card is greyed out (week-card--paused), even if the
-   goal was already hit before they paused. Blue tint is yours only: a
-   friend's card is white, with a green ring when their goal is hit, and
-   gray when paused. */
+   goal was already hit before they paused. Every card is white, with a
+   green ring when the goal is hit and gray when paused. */
 function Stat(value, label){
   return '<div class="stat"><b class="stat__value num">' + esc(value) + '</b><span class="stat__label">' + esc(label) + '</span></div>';
 }
 function headline(big, small){
   return '<span class="week-card__headline">' + esc(big) + '</span><span class="muted">' + esc(small) + '</span>';
 }
-/* Goal hit: the headline earns the yellow accent chip instead of a muted line */
+/* Goal hit: the headline earns a green chip instead of a muted line */
 function celebration(big, label){
-  return '<span class="week-card__headline">' + esc(big) + '</span>' + Chip({label:label, variant:'accent'});
+  return '<span class="week-card__headline">' + esc(big) + '</span>' + Chip({label:label, ok:true});
 }
 export function WeekCard(person, mine){
   const w = weekOf(person.id), left = person.goal - w.done, paused = !!person.paused;
@@ -255,7 +254,7 @@ export function WeekCard(person, mine){
   }
 
   const hit = statusOf(person.id).kind === 'hit';
-  return '<section class="' + cx('card', mine && 'card--tint', 'week-card', !mine && 'week-card--friend', !mine && hit && 'week-card--hit', paused && 'week-card--paused') + '"' + toneAttr(person) + ' aria-label="Weekly stats' + (paused ? ', paused' : '') + '">' +
+  return '<section class="' + cx('card', 'week-card', hit && 'week-card--hit', paused && 'week-card--paused') + '"' + toneAttr(person) + ' aria-label="Weekly stats' + (paused ? ', paused' : '') + '">' +
     '<div class="week-card__top"><div class="week-card__ring">' + Ring(person, 80, 6, 24) + '</div>' +
     '<div class="week-card__copy"><span class="eyebrow">' + WEEK_LABEL + '</span>' + copy + '</div></div>' +
     '<div class="day-strip">' + days + '</div>' +

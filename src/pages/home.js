@@ -25,7 +25,7 @@ export function CrewTile(person){
 /* Weeks in a row on goal, counting this week only once it is hit */
 function streakBadge(){
   const weeks = STREAK_BEFORE_THIS_WEEK + (statusOf('me').kind === 'hit' ? 1 : 0);
-  return weeks > 1 ? Chip({label:weeks + '-week streak', variant:'accent-soft'}) : '';
+  return weeks > 1 ? Chip({label:weeks + '-week streak'}) : '';
 }
 
 /* One tap nudges every friend who is behind and not nudged today.
@@ -40,7 +40,6 @@ function NudgeAll(){
 
 export function HomePage(){
   const noDevice = anyDevice() ? '' : Banner({
-    tone: '--color-selected',
     text: 'No device connected yet. Connect one and workouts appear here on their own.',
     trailing: Button({label:'Connect', variant:'action', go:'devices'})
   });
