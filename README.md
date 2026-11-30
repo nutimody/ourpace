@@ -1,6 +1,6 @@
 # OurPace
 
-A mobile-first prototype for a social weekly-workout tracker. Friends set a weekly goal, sync workouts from their wearables, and see how the crew is doing. Built for the Palantir design challenge with plain HTML, CSS and ES modules. There is no build step and no dependencies.
+A mobile-first prototype for a social weekly-workout tracker. Friends set a weekly goal, sync workouts from their wearables, and see how the crew is doing. Built for a design challenge with plain HTML, CSS and ES modules. There is no build step and no dependencies.
 
 ## Run it
 
