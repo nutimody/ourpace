@@ -7,9 +7,9 @@ function FriendRow(id){
   const p = PEOPLE[id], s = statusOf(id), w = weekOf(id);
   const hit = s.kind === 'hit', paused = s.kind === 'paused', sent = state.sent[id] === todayKey();
 
-  /* Stat first, then a short status in the same words as the Home tiles */
+  /* Stat first; only a hit goal gets a status word */
   const subtitle = paused ? 'Paused this week'
-    : w.done + '/' + p.goal + ' workouts \u00b7 ' + (hit ? 'Goal hit' : (p.goal - w.done) + ' to go');
+    : w.done + '/' + p.goal + ' workouts' + (hit ? ' \u00b7 Goal hit' : '');
 
   const label = hit ? 'Cheer' : 'Nudge';
   const trailing = paused ? Button({label:'Paused', disabled:true})
