@@ -6,7 +6,7 @@
 
 /* tone = the design token holding this person's colour (see styles/tokens.css) */
 export const PEOPLE = {
-  me:    {id:'me',    name:'Nuti',  goal:4, tone:'--color-person-me',    device:'Garmin'},
+  me:    {id:'me',    name:'Nuti',  goal:3, tone:'--color-person-me',    device:'Garmin'},
   maya:  {id:'maya',  name:'Maya',  goal:4, tone:'--color-person-maya',  device:'Apple Watch'},
   dev:   {id:'dev',   name:'Dev',   goal:4, tone:'--color-person-dev',   device:'Fitbit'},
   sam:   {id:'sam',   name:'Sam',   goal:3, tone:'--color-person-sam',   device:'Garmin', paused:true},

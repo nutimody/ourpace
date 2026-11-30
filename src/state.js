@@ -4,7 +4,9 @@
    ========================================================================== */
 import {PEOPLE, DEVICE_LIST, WORKOUTS} from './data.js';
 
-const STORAGE_KEY = 'crew-week-v1';
+/* v2: v1 always saved the goal, so a stale default would override data.js */
+const STORAGE_KEY = 'crew-week-v2';
+const DEFAULT_GOAL = PEOPLE.me.goal;
 
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; } catch (e) { saved = {}; }
@@ -33,7 +35,7 @@ export function persist(){
       invited: state.invited,
       onboarded: state.onboarded,
       meName: PEOPLE.me.name,
-      meGoal: PEOPLE.me.goal,
+      meGoal: PEOPLE.me.goal !== DEFAULT_GOAL ? PEOPLE.me.goal : undefined, /* only a goal the user chose */
       mePaused: !!PEOPLE.me.paused
     }));
   } catch (e) { /* storage can be blocked; the demo still works for the session */ }
