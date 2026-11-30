@@ -249,13 +249,14 @@ function weekCopy(person, mine){
   return copy;
 }
 
-/* ---- WeekNote ---- your week as a few words, no card: the date range, the
-   count (4/5), what is left, and the day. Sits above the circle on Home. */
+/* ---- WeekNote ---- your week as a few words, no card: the date range, what is
+   left and the day on the left; the count (4/5) in large type on the right.
+   Sits above the circle on Home. */
 export function WeekNote(person){
   const w = weekOf(person.id);
   return '<section class="week-note" aria-label="Your week">' +
-    '<b class="week-note__count num">' + w.done + '<span>/' + person.goal + '</span></b>' +
-    '<div class="week-card__copy"><span class="eyebrow">' + WEEK_LABEL + '</span>' + weekCopy(person, true) + '</div></section>';
+    '<div class="week-card__copy"><span class="eyebrow">' + WEEK_LABEL + '</span>' + weekCopy(person, true) + '</div>' +
+    '<b class="week-note__count num">' + w.done + '<span>/' + person.goal + '</span></b></section>';
 }
 
 export function WeekCard(person, mine){
