@@ -46,6 +46,7 @@
   <section><h2>Space &amp; radius</h2><div class="demo"><div class="grid" id="space" style="grid-template-columns:1fr"></div><div class="grid" id="radius"></div></div></section>
 
   <section><h2>Button</h2><div class="demo" id="buttons"></div></section>
+  <section><h2>Tab bar &amp; NavIcon</h2><p class="muted">Icons are PNGs in <code>assets/icons/</code>, drawn as a CSS mask so they take the tab's text colour.</p><div class="demo demo--col demo--bg" id="tabbar"></div></section>
   <section><h2>IconButton &amp; Stepper</h2><div class="demo" id="icons"></div></section>
   <section><h2>Avatar &amp; Ring</h2><div class="demo" id="rings"></div></section>
   <section><h2>Chip &amp; Banner</h2><div class="demo demo--col" id="chips"></div></section>
@@ -60,6 +61,7 @@
 import {PEOPLE, WORKOUTS, CREW, DEVICE_LIST} from '../src/data.js';
 import {Button, IconButton, Avatar, Ring, Chip, Banner, ListItem, ProgressBar, Stepper, PageHeader, DeviceRow, WeekCard, WorkoutCard, toneAttr} from '../src/components.js';
 import {CrewTile} from '../src/pages/home.js';
+import {TabBar} from '../src/router.js';
 const $ = s => document.querySelector(s);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const sw = (n) => '<div class="sw"><i style="background:var(' + n + ')"></i><b>' + n.replace('--color-','').replace('--palette-','') + '</b><span data-v="' + n + '"></span></div>';
@@ -106,6 +108,8 @@ $('#lists').innerHTML = ListItem({tone:'--color-person-maya', leading:Avatar(PEO
 
 $('#misc').innerHTML = ProgressBar({steps:5, current:0}) + ProgressBar({steps:5, current:2}) + ProgressBar({steps:5, current:4}) +
   PageHeader({eyebrow:'Sunday, Nov 29', title:'Good evening', lead:'Here is how your crew is doing.'});
+
+$('#tabbar').innerHTML = ['home','crew','me'].map(id => '<nav class="tab-bar" style="margin:0">' + TabBar(id) + '</nav>').join('');
 
 $('#tiles').innerHTML = CREW.map(id => CrewTile(PEOPLE[id])).join('');
 

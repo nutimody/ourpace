@@ -3,7 +3,7 @@
      #home  #crew  #devices  #me  #friend-<id>  #welcome
    ========================================================================== */
 import {PEOPLE} from './data.js';
-import {icon} from './icons.js';
+import {NavIcon} from './icons.js';
 import {$} from './utils.js';
 import {HomePage} from './pages/home.js';
 import {CrewPage} from './pages/crew.js';
@@ -42,7 +42,7 @@ export function route(){
 
 export function TabBar(activeId){
   return TABS.map(function(t){
-    return '<button class="tab" type="button" data-go="' + t.id + '"' + (activeId === t.id ? ' aria-current="page"' : '') + '>' + icon(t.icon, 22) + t.label + '</button>';
+    return '<button class="tab" type="button" data-go="' + t.id + '"' + (activeId === t.id ? ' aria-current="page"' : '') + '>' + NavIcon(t.icon) + t.label + '</button>';
   }).join('');
 }
 

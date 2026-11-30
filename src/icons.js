@@ -17,6 +17,15 @@ export const ICONS = {
   bell:    'M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15zM10 21h4'
 };
 
+/* NavIcon(name) · a tab-bar icon from assets/icons/<name>.png.
+   The PNG is used as a CSS mask, so only its shape counts and the colour
+   still comes from the surrounding text (see .nav-icon in components.css). */
+export const NAV_ICONS = ['home', 'crew', 'devices', 'me'];
+
+export function NavIcon(name){
+  return '<span class="nav-icon nav-icon--' + name + '" aria-hidden="true"></span>';
+}
+
 export function icon(name, size, strokeWidth){
   const s = size || 20;
   return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (strokeWidth || 2) +
