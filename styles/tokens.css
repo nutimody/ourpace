@@ -52,7 +52,6 @@
   --palette-blue-200:#AECBFA;
   --palette-blue-600:#2F5FD0;    /* the action colour (primary button), 5.7:1 with white */
   --palette-green-200:#B8D8BE;
-  --palette-green-600:#2A8F52;   /* progress: done days and ring arcs, 4.1:1 with white */
   --palette-red-600:#D32F2F;     /* destructive actions only */
   --palette-yellow-400:#FFCC00;
 
@@ -86,9 +85,7 @@
   --color-on-selected:var(--palette-ink);
   --color-ring:var(--palette-ink);               /* filled ring segments, progress */
   --color-success:var(--palette-ink);            /* "goal hit" text */
-  --color-success-ring:var(--palette-green-600);  /* progress: done days, ring arcs */
-  --color-on-progress:var(--palette-white);
-  --color-goal-ring:color-mix(in srgb,var(--palette-green-600) 70%,var(--palette-ink));      /* goal hit: the deepest shade of the same green */
+  --color-success-ring:color-mix(in srgb,var(--palette-green-200) 60%,var(--palette-ink));  /* goal-hit ring, ~3.5:1 on white */
   --color-danger:var(--palette-red-600);         /* destructive actions (delete), 4.98:1 on white */
   --color-on-danger:var(--palette-white);
   --color-on-tone:var(--palette-ink);            /* text on any person colour or pastel */
@@ -230,8 +227,6 @@
   --color-ring:var(--palette-white);
   --color-success:var(--palette-white);
   --color-success-ring:var(--palette-green-200);
-  --color-on-progress:var(--palette-ink);
-  --color-goal-ring:var(--palette-green-200);
   --color-action:var(--palette-blue-200);        /* light blue + ink text reads better on dark (10.7:1) */
   --color-on-action:var(--palette-ink);
   color-scheme:dark;
