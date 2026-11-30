@@ -17,7 +17,7 @@ export function CrewTile(person){
   return '<button class="' + cx('tile', s.kind === 'hit' && 'tile--hit', s.kind === 'paused' && 'tile--paused') + '" type="button"' + toneAttr(person) +
     ' data-go="friend-' + person.id + '" aria-label="' + esc(person.name + ', ' + s.text + '. Open workouts') + '">' +
     '<span class="tile__name">' + esc(person.name) + '</span>' +
-    '<div class="tile__body"><div class="tile__ring">' + Ring(person, 64, 7, 20) + '</div>' +
+    '<div class="tile__body"><div class="tile__ring">' + Ring(person, 48, 5, 16) + '</div>' +
     '<div class="' + cx('tile__status', s.kind === 'hit' && 'tile__status--hit') + '"><b>' + esc(lines[0]) + '</b><span>' + esc(lines[1]) + '</span></div></div>' +
     '</button>';
 }

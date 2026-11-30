@@ -10,14 +10,14 @@
 
 /* ---- Week card: ring + headline, seven day dots, three stats ----
    Sits on surface-tint (the 30%). Done days fill with the person's --tone. */
-.week-card{display:flex;flex-direction:column;gap:var(--space-24)}
+.week-card{display:flex;flex-direction:column;gap:var(--space-16)}
 .week-card__top{display:flex;align-items:center;gap:var(--space-16)}
 .week-card__ring{flex:none}
 .week-card__copy{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-8);min-width:0}
 .week-card__headline{
   font-family:var(--font-display);
-  font-weight:var(--weight-black);
-  font-size:var(--display-sm);
+  font-weight:var(--weight-bold);
+  font-size:var(--display-xs);
   letter-spacing:-.015em;
   line-height:var(--leading-snug);
 }
@@ -32,14 +32,14 @@
 .stat-grid{display:grid;grid-template-columns:repeat(3,1fr)}
 .stat{display:flex;flex-direction:column;gap:0;padding-left:var(--space-16);border-left:var(--border-width-strong) solid var(--color-selected)}
 .stat:first-child{padding-left:0;border-left:0}
-.stat__value{font-family:var(--font-display);font-size:var(--display-sm);font-weight:var(--weight-bold);letter-spacing:var(--tracking-snug)}
+.stat__value{font-family:var(--font-display);font-size:var(--display-xs);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-snug)}
 .stat__label{font-size:var(--text-sm);color:var(--color-text-muted)}
 
 /* ---- Crew tiles ----
    Name on top, ring beside the status. Background says how the week is going:
    raised (in progress) · --hit surface-celebrate · --paused surface-inactive
    (greyed out: muted name and status, dotted ring) */
-.tile-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-16)}
+.tile-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-8)}
 .tile{
   background:var(--color-surface-raised);
   border:var(--border-width-strong) solid transparent;
@@ -57,11 +57,11 @@
 .tile--paused .ring text{fill:var(--color-text-muted)}
 .tile:hover{border-color:var(--color-text-subtle)}
 .tile:active{transform:scale(.98)}
-.tile__name{font-family:var(--font-display);font-size:var(--display-xs);font-weight:var(--weight-bold);letter-spacing:var(--tracking-snug);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile__name{font-family:var(--font-display);font-size:var(--display-xs);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-snug);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile__body{display:flex;align-items:center;gap:var(--space-16)}
 .tile__ring{flex:none}
 .tile__status{display:flex;flex-direction:column;gap:0;min-width:0;font-size:var(--text-sm);color:var(--color-text-muted)}
-.tile__status b{color:var(--color-text);font-weight:var(--weight-bold)}
+.tile__status b{color:var(--color-text);font-weight:var(--weight-semibold)}
 .tile__status--hit b{color:var(--color-success)}
 
 /* ---- Profile ---- */

@@ -137,7 +137,7 @@
   --size-progress:8px;     /* progress step height */
   --size-chip:24px;        /* chip height, chip remove button */
   --size-avatar:32px;
-  --size-day-dot:40px;     /* max width of a day dot in the week strip */
+  --size-day-dot:32px;     /* max width of a day dot in the week strip */
   --size-avatar-lg:56px;
 
   /* ---- Shape ---- */

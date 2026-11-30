@@ -69,7 +69,7 @@
 
 /* ---- Ring: one arc per goal workout (reads --tone) ---- */
 .ring{display:block}
-.ring text{font-family:var(--font-display);font-weight:var(--weight-black);fill:var(--color-text)}
+.ring text{font-family:var(--font-display);font-weight:var(--weight-bold);fill:var(--color-text)}
 .ring__total{fill:var(--color-text-muted);font-weight:var(--weight-semibold)}
 .ring__seg{fill:none;stroke-linecap:round}
 .ring__seg--off{stroke:var(--color-track)}
